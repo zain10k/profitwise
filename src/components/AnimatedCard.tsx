@@ -8,6 +8,7 @@ interface AnimatedCardProps {
   delay?: number
   onClick?: () => void
   variant?: 'slideUp' | 'slideLeft' | 'slideRight' | 'scale' | 'rotate'
+  id?: string
 }
 
 const variants = {
@@ -40,11 +41,13 @@ export default function AnimatedCard({
   delay = 0,
   onClick,
   variant = 'slideUp',
+  id,
 }: AnimatedCardProps) {
   const animationVariant = variants[variant]
 
   return (
     <motion.div
+      id={id}
       initial={animationVariant.initial}
       whileInView={animationVariant.animate}
       viewport={{ once: true, margin: '-100px' }}

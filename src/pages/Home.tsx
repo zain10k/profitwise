@@ -16,19 +16,19 @@ const featuredServices = [
     title: 'Smart Strategy Solutions',
     description: 'Build future-focused strategies that drive growth and identify new expansion opportunities.',
     image: IMAGES.strategy,
-    link: '/services'
+    link: '/services#smart-strategy'
   },
   {
     title: 'Digital Upgrade Services',
     description: 'Modernize your business with seamless digital integration and automated workflows.',
     image: IMAGES.digital,
-    link: '/services'
+    link: '/services#digital-upgrade'
   },
   {
     title: 'Marketing & Growth',
     description: 'Understand customer behavior and craft compelling brand stories that convert.',
     image: IMAGES.growth,
-    link: '/services'
+    link: '/services#marketing-growth'
   }
 ]
 
@@ -145,9 +145,12 @@ export default function Home() {
                     <p className="text-pw-muted text-sm leading-relaxed mb-6 flex-grow">
                       {service.description}
                     </p>
-                    <div className="text-pw-primary font-semibold text-sm uppercase tracking-wide flex items-center gap-2">
+                    <button
+                      onClick={() => navigate(service.link)}
+                      className="text-pw-primary font-semibold text-sm uppercase tracking-wide flex items-center gap-2 hover:text-pw-primary-light transition-colors cursor-pointer"
+                    >
                       Learn More <span className="transform transition-transform group-hover:translate-x-1">→</span>
-                    </div>
+                    </button>
                   </div>
                 </div>
               </AnimatedCard>

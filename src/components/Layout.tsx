@@ -14,6 +14,8 @@ const navLinks = [
   { path: '/', label: 'Home' },
   { path: '/services', label: 'Capabilities' },
   { path: '/about', label: 'About Us' },
+  { path: '/resources', label: 'Resources' },
+  { path: '/faq', label: 'FAQ' },
   { path: '/contact', label: 'Contact' },
 ]
 

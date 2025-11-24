@@ -1,4 +1,5 @@
 import { motion } from 'framer-motion'
+import { useEffect } from 'react'
 import AnimatedButton from '../components/AnimatedButton'
 import AnimatedCard from '../components/AnimatedCard'
 import { useNavigate } from 'react-router-dom'
@@ -85,6 +86,26 @@ const services = [
 export default function Services() {
   const navigate = useNavigate()
 
+  // Scroll to service if hash is present
+  useEffect(() => {
+    const hash = window.location.hash.replace('#', '')
+    if (hash) {
+      setTimeout(() => {
+        const element = document.getElementById(hash)
+        if (element) {
+          const headerOffset = 180
+          const elementPosition = element.getBoundingClientRect().top
+          const offsetPosition = elementPosition + window.pageYOffset - headerOffset
+
+          window.scrollTo({
+            top: offsetPosition,
+            behavior: 'smooth'
+          })
+        }
+      }, 100)
+    }
+  }, [])
+
   return (
     <div className="min-h-screen px-6 py-20">
       <div className="max-w-7xl mx-auto">
@@ -113,13 +134,30 @@ export default function Services() {
 
         {/* Services Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mb-20">
-          {services.map((service, index) => (
+          {services.map((service, index) => {
+            // Generate ID that matches Home page links
+            let serviceId = ''
+            if (service.title === 'Smart Strategy Solutions') {
+              serviceId = 'smart-strategy'
+            } else if (service.title === 'Digital Upgrade Services') {
+              serviceId = 'digital-upgrade'
+            } else if (service.title === 'Marketing & Growth') {
+              serviceId = 'marketing-growth'
+            } else {
+              serviceId = service.title.toLowerCase()
+                .replace(/\s+/g, '-')
+                .replace(/&/g, '')
+                .replace(/[^a-z0-9-]/g, '')
+            }
+            
+            return (
               <AnimatedCard
                 key={index}
-              delay={index * 0.1}
-              variant="slideUp"
-              className="group overflow-hidden h-full !bg-pw-glass hover:!bg-transparent transition-colors duration-500"
-              style={{ backdropFilter: 'blur(10px)' }}
+                id={serviceId}
+                delay={index * 0.1}
+                variant="slideUp"
+                className="group overflow-hidden h-full !bg-pw-glass hover:!bg-transparent transition-colors duration-500 scroll-mt-44"
+                style={{ backdropFilter: 'blur(10px)' }}
               >
               <div className="h-full flex flex-col">
                 {/* Image Header */}
@@ -167,7 +205,8 @@ export default function Services() {
                 </div>
                 </div>
               </AnimatedCard>
-          ))}
+            )
+          })}
         </div>
 
         {/* CTA */}

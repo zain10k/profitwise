@@ -43,6 +43,8 @@ export default function Footer() {
             <nav className="flex flex-col space-y-2">
               <Link to="/about" className="hover:text-pw-primary transition-colors w-fit">About Us</Link>
               <Link to="/services" className="hover:text-pw-primary transition-colors w-fit">Services</Link>
+              <Link to="/resources" className="hover:text-pw-primary transition-colors w-fit">Resources</Link>
+              <Link to="/faq" className="hover:text-pw-primary transition-colors w-fit">FAQ</Link>
               <Link to="/contact" className="hover:text-pw-primary transition-colors w-fit">Contact</Link>
             </nav>
           </div>

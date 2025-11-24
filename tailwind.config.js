@@ -6,6 +6,22 @@ export default {
   ],
   theme: {
     extend: {
+      colors: {
+        'pw-primary': 'var(--pw-primary)',
+        'pw-primary-light': 'var(--pw-primary-light)',
+        'pw-primary-dark': 'var(--pw-primary-dark)',
+        'pw-secondary': 'var(--pw-secondary)',
+        'pw-secondary-light': 'var(--pw-secondary-light)',
+        'pw-text': 'var(--pw-text)',
+        'pw-text-muted': 'var(--pw-text-muted)',
+        'pw-text-subtle': 'var(--pw-text-subtle)',
+        'pw-bg': 'var(--pw-bg)',
+        'pw-bg-dark': 'var(--pw-bg-dark)',
+        'pw-glass': 'var(--pw-glass)',
+        'pw-glass-light': 'var(--pw-glass-light)',
+        'pw-glass-border': 'var(--pw-glass-border)',
+        'pw-glass-hover': 'var(--pw-glass-border-hover)',
+      },
       animation: {
         'fade-in': 'fadeIn 0.5s ease-in-out',
         'slide-up': 'slideUp 0.5s ease-out',
@@ -26,4 +42,3 @@ export default {
   plugins: [],
   darkMode: 'class',
 }
-

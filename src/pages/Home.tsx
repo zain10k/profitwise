@@ -1,177 +1,239 @@
 import { motion } from 'framer-motion'
-import AnimatedCard from '../components/AnimatedCard'
 import AnimatedButton from '../components/AnimatedButton'
+import AnimatedCard from '../components/AnimatedCard'
 import { useNavigate } from 'react-router-dom'
 
-const features = [
+// Placeholder images from Unsplash for a corporate aesthetic
+const IMAGES = {
+  strategy: "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?q=80&w=2070&auto=format&fit=crop",
+  digital: "https://images.unsplash.com/photo-1519389950473-47ba0277781c?q=80&w=2070&auto=format&fit=crop",
+  growth: "https://images.unsplash.com/photo-1552664730-d307ca884978?q=80&w=2070&auto=format&fit=crop",
+  meeting: "https://images.unsplash.com/photo-1600880292203-757bb62b4baf?q=80&w=2070&auto=format&fit=crop"
+}
+
+const featuredServices = [
   {
-    icon: '📊',
-    title: 'Analytics Dashboard',
-    description: 'Real-time insights and comprehensive data visualization for your business metrics.',
-    gradient: 'from-blue-500 to-cyan-500',
+    title: 'Smart Strategy Solutions',
+    description: 'Build future-focused strategies that drive growth and identify new expansion opportunities.',
+    image: IMAGES.strategy,
+    link: '/services'
   },
   {
-    icon: '💰',
-    title: 'Financial Planning',
-    description: 'Smart financial tools to help you plan, track, and optimize your business finances.',
-    gradient: 'from-purple-500 to-pink-500',
+    title: 'Digital Upgrade Services',
+    description: 'Modernize your business with seamless digital integration and automated workflows.',
+    image: IMAGES.digital,
+    link: '/services'
   },
   {
-    icon: '🚀',
-    title: 'Growth Tools',
-    description: 'Powerful automation and growth tools to scale your business efficiently.',
-    gradient: 'from-orange-500 to-red-500',
-  },
-  {
-    icon: '🔒',
-    title: 'Secure & Reliable',
-    description: 'Enterprise-grade security with 99.9% uptime guarantee for peace of mind.',
-    gradient: 'from-green-500 to-emerald-500',
-  },
-  {
-    icon: '📱',
-    title: 'Mobile Ready',
-    description: 'Access your dashboard anywhere, anytime with our fully responsive design.',
-    gradient: 'from-indigo-500 to-purple-500',
-  },
-  {
-    icon: '🤝',
-    title: 'Team Collaboration',
-    description: 'Work seamlessly with your team using our built-in collaboration features.',
-    gradient: 'from-pink-500 to-rose-500',
-  },
+    title: 'Marketing & Growth',
+    description: 'Understand customer behavior and craft compelling brand stories that convert.',
+    image: IMAGES.growth,
+    link: '/services'
+  }
 ]
 
 export default function Home() {
   const navigate = useNavigate()
 
   return (
-    <div className="min-h-screen">
+    <div className="relative min-h-screen overflow-hidden">
       {/* Hero Section */}
-      <section className="relative overflow-hidden px-4 sm:px-6 lg:px-8 py-20 lg:py-32">
-        <div className="max-w-7xl mx-auto">
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8 }}
-            className="text-center mb-16"
-          >
+      <section className="relative flex min-h-[90vh] items-center px-6 py-16 sm:px-12">
+        <div className="max-w-7xl mx-auto w-full">
+          <div className="space-y-8 z-10 max-w-4xl">
+            <motion.p
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.8 }}
+              className="tracking-[0.3em] uppercase text-sm text-pw-primary font-bold"
+            >
+              ProfitWise Consultancy
+            </motion.p>
+            
             <motion.h1
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, delay: 0.2 }}
-              className="text-5xl md:text-7xl font-bold mb-6 bg-gradient-to-r from-blue-600 via-purple-600 to-pink-600 bg-clip-text text-transparent"
+              transition={{ duration: 0.9, delay: 0.1 }}
+              className="text-5xl sm:text-6xl lg:text-7xl xl:text-8xl font-extrabold leading-[1.1] tracking-wide"
             >
-              Welcome to ProfitWise
+              <span className="text-transparent bg-gradient-to-r from-[#d4a037] via-[#eac97e] to-[#d4a037] bg-clip-text block">
+                Wisdom-Powered Business Solutions.
+              </span>
             </motion.h1>
+            
             <motion.p
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, delay: 0.4 }}
-              className="text-xl md:text-2xl text-gray-600 dark:text-gray-300 max-w-3xl mx-auto mb-8"
+              transition={{ duration: 0.9, delay: 0.2 }}
+              className="text-xl text-pw-muted leading-relaxed max-w-xl border-l-2 border-pw-primary pl-6"
             >
-              Transform your business with intelligent financial management and growth tools
+              Harness experience, insight, and innovation to drive your business forward.
             </motion.p>
+
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, delay: 0.6 }}
-              className="flex flex-wrap justify-center gap-4"
+              transition={{ duration: 0.9, delay: 0.4 }}
+              className="flex flex-wrap gap-4 pt-4"
             >
               <AnimatedButton onClick={() => navigate('/services')}>
-                Get Started
+                Our Services
               </AnimatedButton>
               <AnimatedButton variant="outline" onClick={() => navigate('/about')}>
-                Learn More
+                About Us
               </AnimatedButton>
             </motion.div>
-          </motion.div>
+          </div>
+          
+          {/* Empty div to balance grid if needed, or used for hero graphic placement */}
+          <div className="hidden lg:block"></div>
         </div>
+        
+        {/* Scroll Indicator */}
+        <motion.div 
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ delay: 1, duration: 1 }}
+          className="absolute bottom-10 left-1/2 transform -translate-x-1/2 text-pw-muted text-sm tracking-widest uppercase"
+        >
+          Scroll to Explore
+        </motion.div>
       </section>
 
-      {/* Features Grid */}
-      <section className="px-4 sm:px-6 lg:px-8 py-20">
+      {/* Featured Capabilities Section - Transparent Background */}
+      <section className="relative px-6 py-24 sm:px-12 border-t border-white/5 bg-transparent">
         <div className="max-w-7xl mx-auto">
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
-            className="text-center mb-16"
+            className="mb-16"
           >
-            <h2 className="text-4xl md:text-5xl font-bold text-gray-900 dark:text-white mb-4">
-              Powerful Features
+            <h2 className="text-3xl md:text-4xl font-bold mb-4 heading-primary">
+              Our Capabilities
             </h2>
-            <p className="text-lg text-gray-600 dark:text-gray-400 max-w-2xl mx-auto">
-              Everything you need to manage and grow your business
-            </p>
+            <div className="h-1 w-20 bg-pw-primary rounded-full"></div>
           </motion.div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {features.map((feature, index) => (
-              <AnimatedCard key={index} delay={index * 0.1}>
-                <div className="p-8">
-                  <motion.div
-                    whileHover={{ rotate: [0, -10, 10, -10, 0] }}
-                    transition={{ duration: 0.5 }}
-                    className="text-5xl mb-4"
-                  >
-                    {feature.icon}
-                  </motion.div>
-                  <h3 className="text-xl font-bold text-gray-900 dark:text-white mb-3">
-                    {feature.title}
-                  </h3>
-                  <p className="text-gray-600 dark:text-gray-400 leading-relaxed">
-                    {feature.description}
-                  </p>
-                  <motion.div
-                    className={`mt-6 h-1 w-20 bg-gradient-to-r ${feature.gradient} rounded-full`}
-                    initial={{ width: 0 }}
-                    whileInView={{ width: 80 }}
-                    viewport={{ once: true }}
-                    transition={{ duration: 0.6, delay: index * 0.1 + 0.3 }}
-                  />
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+            {featuredServices.map((service, index) => (
+              <AnimatedCard
+                key={index}
+                delay={index * 0.15}
+                variant="slideUp"
+                className="group overflow-hidden h-full !bg-pw-glass hover:!bg-transparent transition-colors duration-500"
+                style={{ backdropFilter: 'blur(10px)' }}
+              >
+                <div className="h-full flex flex-col">
+                  {/* Image Container */}
+                  <div className="relative h-48 overflow-hidden">
+                    {/* Removed the overlay that was making it b&w/tinted */}
+                    <img 
+                      src={service.image} 
+                      alt={service.title}
+                      className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+                    />
+                  </div>
+                  
+                  <div className="p-8 flex-grow flex flex-col">
+                    <h3 className="text-xl font-bold mb-3 text-pw-text group-hover:text-pw-primary transition-colors">
+                      {service.title}
+                    </h3>
+                    <p className="text-pw-muted text-sm leading-relaxed mb-6 flex-grow">
+                      {service.description}
+                    </p>
+                    <div className="text-pw-primary font-semibold text-sm uppercase tracking-wide flex items-center gap-2">
+                      Learn More <span className="transform transition-transform group-hover:translate-x-1">→</span>
+                    </div>
+                  </div>
                 </div>
               </AnimatedCard>
             ))}
           </div>
+          
+          <div className="mt-12 text-center">
+            <AnimatedButton variant="outline" onClick={() => navigate('/services')}>
+              View All Services
+            </AnimatedButton>
+          </div>
         </div>
       </section>
 
-      {/* CTA Section */}
-      <section className="px-4 sm:px-6 lg:px-8 py-20">
-        <div className="max-w-4xl mx-auto">
-          <AnimatedCard delay={0.2}>
-            <div className="p-12 text-center">
-              <motion.h2
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                className="text-3xl md:text-4xl font-bold text-gray-900 dark:text-white mb-4"
-              >
-                Ready to Get Started?
-              </motion.h2>
-              <motion.p
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: 0.2 }}
-                className="text-lg text-gray-600 dark:text-gray-400 mb-8"
-              >
-                Join thousands of businesses already using ProfitWise to grow their revenue
-              </motion.p>
-              <motion.div
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: 0.4 }}
-              >
-                <AnimatedButton onClick={() => navigate('/contact')}>
-                  Contact Us Today
-                </AnimatedButton>
-              </motion.div>
-            </div>
-          </AnimatedCard>
+      {/* "Why Choose Us" - Split Layout */}
+      <section className="relative px-6 py-24 sm:px-12">
+        <div className="max-w-7xl mx-auto">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+            {/* Text Side */}
+            <motion.div
+              initial={{ opacity: 0, x: -30 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.6 }}
+            >
+              <h2 className="text-3xl md:text-4xl font-bold mb-6 heading-primary">
+                Why Choose ProfitWise?
+              </h2>
+              <p className="text-lg text-pw-muted mb-8 leading-relaxed">
+                In a fast-changing world, you need more than tools—you need a trusted partner. We combine strategic thinking, modern technology, and data-driven insights to help you make smarter decisions.
+              </p>
+              
+              <div className="space-y-6">
+                {[
+                  { title: 'People First', desc: 'Your goals shape our direction.' },
+                  { title: 'Simplicity Matters', desc: 'Turning complex challenges into clear solutions.' },
+                  { title: 'Growth Through Guidance', desc: 'We teach, empower, and walk with you.' }
+                ].map((item, i) => (
+                  <div key={i} className="flex items-start gap-4">
+                    <div className="w-12 h-12 rounded-full bg-pw-glass border border-pw-glass-border flex items-center justify-center flex-shrink-0 text-pw-primary font-bold">
+                      {i + 1}
+                    </div>
+                    <div>
+                      <h4 className="text-lg font-bold text-pw-text">{item.title}</h4>
+                      <p className="text-sm text-pw-muted">{item.desc}</p>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </motion.div>
+
+            {/* Image Side */}
+            <motion.div
+              initial={{ opacity: 0, x: 30 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.6 }}
+              className="relative"
+            >
+              <div className="absolute -inset-4 border-2 border-pw-primary/20 rounded-3xl transform rotate-3"></div>
+              <div className="relative rounded-2xl overflow-hidden shadow-2xl">
+                <div className="absolute inset-0 bg-pw-primary/10 mix-blend-multiply z-10"></div>
+                <img 
+                  src={IMAGES.meeting}
+                  alt="Team meeting" 
+                  className="w-full h-full object-cover"
+                />
+              </div>
+            </motion.div>
+          </div>
+        </div>
+      </section>
+
+      {/* Impact / Vision Banner */}
+      <section className="relative px-6 py-32 sm:px-12 overflow-hidden">
+        <div className="absolute inset-0 bg-pw-primary/10 backdrop-blur-sm z-0"></div>
+        <div className="max-w-5xl mx-auto text-center relative z-10">
+          <motion.div
+            initial={{ opacity: 0, scale: 0.9 }}
+            whileInView={{ opacity: 1, scale: 1 }}
+            viewport={{ once: true }}
+          >
+            <h2 className="text-3xl md:text-5xl font-bold mb-8 heading-primary leading-tight">
+              "We transform challenges into opportunities <br/> and ideas into meaningful results."
+            </h2>
+            <AnimatedButton onClick={() => navigate('/contact')}>
+              Partner With Us
+            </AnimatedButton>
+          </motion.div>
         </div>
       </section>
     </div>

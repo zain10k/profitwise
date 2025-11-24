@@ -16,24 +16,69 @@ export default function AnimatedButton({
   className = '',
   type = 'button',
 }: AnimatedButtonProps) {
-  const baseClasses = 'px-6 py-3 rounded-xl font-semibold text-sm transition-all duration-300'
+  // Use CSS variables for colors to ensure consistency
+  const baseClasses = 'relative px-8 py-3 rounded-full font-semibold text-sm tracking-wide uppercase transition-all duration-300 overflow-hidden group'
+
+  // Define styles using the CSS variables from index.css
+  // Primary: Gold background, Dark text
+  // Secondary: Dark background, Gold text
+  // Outline: Transparent background, Gold border/text
   
-  const variantClasses = {
-    primary: 'bg-gradient-to-r from-blue-600 to-purple-600 text-white hover:from-blue-700 hover:to-purple-700 shadow-lg hover:shadow-xl',
-    secondary: 'bg-gray-100 dark:bg-gray-700 text-gray-900 dark:text-white hover:bg-gray-200 dark:hover:bg-gray-600',
-    outline: 'border-2 border-blue-600 text-blue-600 dark:border-blue-400 dark:text-blue-400 hover:bg-blue-50 dark:hover:bg-blue-900/20',
+  const getVariantStyles = () => {
+    switch (variant) {
+      case 'primary':
+        return {
+          background: 'var(--pw-primary)',
+          color: 'var(--pw-bg-dark)',
+          boxShadow: '0 4px 14px 0 rgba(212, 160, 55, 0.39)',
+        }
+      case 'secondary':
+        return {
+          background: 'var(--pw-glass)',
+          color: 'var(--pw-primary)',
+          border: '1px solid var(--pw-primary)',
+        }
+      case 'outline':
+        return {
+          background: 'transparent',
+          color: 'var(--pw-primary)',
+          border: '1px solid var(--pw-primary)',
+        }
+      default:
+        return {}
+    }
   }
 
   return (
     <motion.button
       type={type}
       onClick={onClick}
-      whileHover={{ scale: 1.05 }}
-      whileTap={{ scale: 0.95 }}
-      className={`${baseClasses} ${variantClasses[variant]} ${className}`}
+      whileHover={{ scale: 1.02, y: -2 }}
+      whileTap={{ scale: 0.98 }}
+      className={`${baseClasses} ${className}`}
+      style={getVariantStyles()}
     >
-      {children}
+      {/* Hover Glow Effect */}
+      <motion.div
+        className="absolute inset-0 opacity-0 group-hover:opacity-20 transition-opacity duration-300"
+        style={{
+          background: 'linear-gradient(to top, var(--pw-primary-light), transparent)',
+        }}
+          />
+      
+      {/* Text content with arrow on primary */}
+      <span className="relative z-10 flex items-center justify-center gap-2">
+        {children}
+        {variant === 'primary' && (
+          <motion.span
+            initial={{ x: 0 }}
+            whileHover={{ x: 3 }}
+            className="inline-block"
+          >
+            →
+          </motion.span>
+        )}
+      </span>
     </motion.button>
   )
 }
-

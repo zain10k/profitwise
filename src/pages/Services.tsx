@@ -1,55 +1,84 @@
 import { motion } from 'framer-motion'
-import AnimatedCard from '../components/AnimatedCard'
 import AnimatedButton from '../components/AnimatedButton'
+import AnimatedCard from '../components/AnimatedCard'
 import { useNavigate } from 'react-router-dom'
+
+// Placeholder images for services using corporate/business aesthetic
+const IMAGES = {
+  strategy: "https://images.unsplash.com/photo-1552664730-d307ca884978?q=80&w=2070&auto=format&fit=crop",
+  digital: "https://images.unsplash.com/photo-1519389950473-47ba0277781c?q=80&w=2070&auto=format&fit=crop",
+  data: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=2070&auto=format&fit=crop",
+  marketing: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?q=80&w=2015&auto=format&fit=crop",
+  custom: "https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?q=80&w=2070&auto=format&fit=crop",
+  training: "https://images.unsplash.com/photo-1524178232363-1fb2b075b655?q=80&w=2070&auto=format&fit=crop"
+}
 
 const services = [
   {
-    title: 'Financial Analytics',
-    description: 'Comprehensive financial reporting and analytics to track your business performance in real-time.',
-    features: ['Real-time dashboards', 'Custom reports', 'Data visualization', 'Export capabilities'],
-    price: '$99/mo',
-    gradient: 'from-blue-500 to-cyan-500',
-    popular: false,
+    title: 'Smart Strategy Solutions',
+    description: 'Build future-focused strategies that drive growth.',
+    image: IMAGES.strategy,
+    features: [
+      'Identify new expansion opportunities',
+      'Optimize operations for speed and efficiency',
+      'Detect risks early to stay prepared',
+      'Strategic roadmap development'
+    ],
   },
   {
-    title: 'Business Planning',
-    description: 'Advanced planning tools to forecast, budget, and strategize for your business growth.',
-    features: ['Forecasting models', 'Budget planning', 'Scenario analysis', 'Goal tracking'],
-    price: '$199/mo',
-    gradient: 'from-purple-500 to-pink-500',
-    popular: true,
+    title: 'Digital Upgrade Services',
+    description: 'Modernize your business with seamless digital integration.',
+    image: IMAGES.digital,
+    features: [
+      'Automate repetitive tasks for smoother workflows',
+      'Integrate systems for seamless operations',
+      'Shift to secure, scalable cloud platforms',
+      'Host innovation sessions for team adoption'
+    ],
   },
   {
-    title: 'Enterprise Suite',
-    description: 'Complete financial management solution with all features and dedicated support.',
-    features: ['All features included', 'Priority support', 'Custom integrations', 'Dedicated manager'],
-    price: '$499/mo',
-    gradient: 'from-orange-500 to-red-500',
-    popular: false,
-  },
-]
-
-const additionalServices = [
-  {
-    icon: '📈',
-    title: 'Market Analysis',
-    description: 'Deep insights into market trends and competitive analysis',
+    title: 'Data & Insights Services',
+    description: 'Use predictive analytics to guide smarter decisions.',
+    image: IMAGES.data,
+    features: [
+      'Access clear, real-time performance dashboards',
+      'Maintain accurate, secure, and reliable data',
+      'Track industry trends to stay ahead',
+      'Data-driven decision making'
+    ],
   },
   {
-    icon: '💳',
-    title: 'Payment Processing',
-    description: 'Seamless payment integration and transaction management',
+    title: 'Marketing & Growth',
+    description: 'Understand customer behavior for targeted growth.',
+    image: IMAGES.marketing,
+    features: [
+      'Strengthen and streamline the sales funnel',
+      'Build a powerful and consistent digital presence',
+      'Craft compelling brand stories that convert',
+      'Customer behavior analysis'
+    ],
   },
   {
-    icon: '🔐',
-    title: 'Security Audit',
-    description: 'Comprehensive security assessment and compliance checks',
+    title: 'Custom Solutions',
+    description: 'Develop tailored software and tools for unique needs.',
+    image: IMAGES.custom,
+    features: [
+      'Implement AI-driven solutions',
+      'Ensure systems work together smoothly',
+      'Create reporting tools for easy insights',
+      'Bespoke software development'
+    ],
   },
   {
-    icon: '🎓',
     title: 'Training & Support',
-    description: 'Expert training sessions and 24/7 customer support',
+    description: 'Equip leaders and teams for long-term success.',
+    image: IMAGES.training,
+    features: [
+      'Equip leaders with modern leadership skills',
+      'Train teams to work confidently with data',
+      'Guide organizations through digital transitions',
+      'Ongoing operational support'
+    ],
   },
 ]
 
@@ -57,7 +86,7 @@ export default function Services() {
   const navigate = useNavigate()
 
   return (
-    <div className="min-h-screen px-4 sm:px-6 lg:px-8 py-20">
+    <div className="min-h-screen px-6 py-20">
       <div className="max-w-7xl mx-auto">
         {/* Header */}
         <motion.div
@@ -66,147 +95,101 @@ export default function Services() {
           transition={{ duration: 0.6 }}
           className="text-center mb-20"
         >
-          <h1 className="text-5xl md:text-6xl font-bold text-gray-900 dark:text-white mb-6">
-            Our <span className="bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">Services</span>
+          <motion.p
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8 }}
+            className="tracking-[0.3em] uppercase text-sm text-pw-primary font-bold mb-4"
+          >
+            Our Capabilities
+          </motion.p>
+          <h1 className="text-5xl md:text-6xl font-extrabold mb-6 heading-primary">
+            Comprehensive Solutions
           </h1>
-          <p className="text-xl text-gray-600 dark:text-gray-400 max-w-3xl mx-auto">
-            Choose the perfect plan for your business needs
+          <p className="text-xl max-w-3xl mx-auto text-pw-muted leading-relaxed">
+            Designed to help your business grow with clarity and confidence.
           </p>
         </motion.div>
 
-        {/* Pricing Cards */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-20">
+        {/* Services Grid */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mb-20">
           {services.map((service, index) => (
-            <motion.div
+            <AnimatedCard
               key={index}
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5, delay: index * 0.1 }}
+              delay={index * 0.1}
+              variant="slideUp"
+              className="group overflow-hidden h-full !bg-pw-glass hover:!bg-transparent transition-colors duration-500"
+              style={{ backdropFilter: 'blur(10px)' }}
             >
-              <AnimatedCard
-                delay={index * 0.1}
-                className={service.popular ? 'ring-2 ring-blue-500 relative' : ''}
-              >
-                {service.popular && (
-                  <motion.div
-                    initial={{ opacity: 0, scale: 0 }}
-                    animate={{ opacity: 1, scale: 1 }}
-                    className="absolute -top-4 left-1/2 transform -translate-x-1/2 bg-gradient-to-r from-blue-600 to-purple-600 text-white px-4 py-1 rounded-full text-sm font-semibold"
-                  >
-                    Most Popular
-                  </motion.div>
-                )}
-                <div className="p-8">
-                  <div className={`w-16 h-16 rounded-xl bg-gradient-to-br ${service.gradient} mb-6 flex items-center justify-center text-2xl font-bold text-white`}>
-                    {service.title.charAt(0)}
+              <div className="h-full flex flex-col">
+                {/* Image Header */}
+                <div className="relative h-48 overflow-hidden">
+                  <img 
+                    src={service.image} 
+                    alt={service.title}
+                    className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+                  />
+                </div>
+
+                <div className="p-8 flex-grow flex flex-col">
+                  <div className="flex items-center gap-3 mb-4">
+                    <div 
+                      className="w-8 h-8 rounded-full flex items-center justify-center text-sm font-bold"
+                      style={{ backgroundColor: 'var(--pw-primary)', color: 'var(--pw-bg-dark)' }}
+                    >
+                      {index + 1}
+                    </div>
+                    <h3 className="text-xl font-bold text-pw-text group-hover:text-pw-primary transition-colors">
+                      {service.title}
+                    </h3>
                   </div>
-                  <h3 className="text-2xl font-bold text-gray-900 dark:text-white mb-3">
-                    {service.title}
-                  </h3>
-                  <p className="text-gray-600 dark:text-gray-400 mb-6">
+                  
+                  <p className="mb-6 text-pw-muted text-sm leading-relaxed flex-grow">
                     {service.description}
                   </p>
-                  <div className="mb-6">
-                    <span className="text-4xl font-bold text-gray-900 dark:text-white">
-                      {service.price}
-                    </span>
-                  </div>
-                  <ul className="space-y-3 mb-8">
+                  
+                  <ul className="space-y-3 mb-8 border-t border-white/5 pt-6">
                     {service.features.map((feature, idx) => (
-                      <motion.li
-                        key={idx}
-                        initial={{ opacity: 0, x: -10 }}
-                        whileInView={{ opacity: 1, x: 0 }}
-                        viewport={{ once: true }}
-                        transition={{ delay: index * 0.1 + idx * 0.05 }}
-                        className="flex items-center text-gray-600 dark:text-gray-400"
-                      >
-                        <span className="text-green-500 mr-2">✓</span>
+                      <li key={idx} className="flex items-start text-xs text-pw-muted">
+                        <span className="mr-2 text-pw-primary flex-shrink-0 mt-0.5">●</span>
                         {feature}
-                      </motion.li>
+                      </li>
                     ))}
                   </ul>
+                  
                   <AnimatedButton
-                    variant={service.popular ? 'primary' : 'outline'}
-                    className="w-full"
+                    variant="outline"
+                    className="w-full mt-auto text-xs"
                     onClick={() => navigate('/contact')}
                   >
                     Get Started
                   </AnimatedButton>
                 </div>
-              </AnimatedCard>
-            </motion.div>
+              </div>
+            </AnimatedCard>
           ))}
         </div>
 
-        {/* Additional Services */}
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          className="mb-20"
-        >
-          <h2 className="text-4xl font-bold text-gray-900 dark:text-white text-center mb-12">
-            Additional Services
-          </h2>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-            {additionalServices.map((service, index) => (
-              <AnimatedCard key={index} delay={index * 0.1}>
-                <div className="p-6 text-center">
-                  <motion.div
-                    whileHover={{ rotate: 360 }}
-                    transition={{ duration: 0.6 }}
-                    className="text-5xl mb-4"
-                  >
-                    {service.icon}
-                  </motion.div>
-                  <h3 className="text-lg font-bold text-gray-900 dark:text-white mb-2">
-                    {service.title}
-                  </h3>
-                  <p className="text-sm text-gray-600 dark:text-gray-400">
-                    {service.description}
-                  </p>
-                </div>
-              </AnimatedCard>
-            ))}
-          </div>
-        </motion.div>
-
         {/* CTA */}
-        <AnimatedCard delay={0.2}>
-          <div className="p-12 text-center">
-            <motion.h2
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              className="text-3xl md:text-4xl font-bold text-gray-900 dark:text-white mb-4"
-            >
-              Need a Custom Solution?
-            </motion.h2>
-            <motion.p
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: 0.2 }}
-              className="text-lg text-gray-600 dark:text-gray-400 mb-8"
-            >
-              We can create a tailored package that fits your specific business requirements
-            </motion.p>
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: 0.4 }}
-            >
-              <AnimatedButton onClick={() => navigate('/contact')}>
-                Contact Sales
-              </AnimatedButton>
-            </motion.div>
-          </div>
-        </AnimatedCard>
+        <div className="max-w-4xl mx-auto text-center">
+          <motion.div
+            initial={{ opacity: 0, scale: 0.95 }}
+            whileInView={{ opacity: 1, scale: 1 }}
+            viewport={{ once: true }}
+            className="p-12 rounded-3xl border border-pw-primary/20 bg-pw-glass backdrop-blur-xl"
+          >
+            <h2 className="text-3xl md:text-4xl font-bold mb-6 heading-primary">
+              Ready to Transform Your Business?
+            </h2>
+            <p className="text-lg text-pw-muted mb-8 max-w-2xl mx-auto">
+              Let's discuss how ProfitWise can help you achieve your specific goals.
+            </p>
+            <AnimatedButton onClick={() => navigate('/contact')}>
+              Contact Us
+            </AnimatedButton>
+          </motion.div>
+        </div>
       </div>
     </div>
   )
 }
-

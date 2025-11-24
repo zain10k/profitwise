@@ -6,41 +6,53 @@ import AnimatedButton from '../components/AnimatedButton'
 const contactMethods = [
   {
     icon: '📧',
-    title: 'Email',
+    title: 'General Inquiries',
     value: 'hello@profitwise.com',
+    desc: 'For general questions about our services.',
     link: 'mailto:hello@profitwise.com',
   },
   {
-    icon: '📞',
-    title: 'Phone',
-    value: '+1 (555) 123-4567',
-    link: 'tel:+15551234567',
+    icon: '💼',
+    title: 'Business Development',
+    value: 'growth@profitwise.com',
+    desc: 'Partner with us or explore opportunities.',
+    link: 'mailto:growth@profitwise.com',
   },
   {
     icon: '📍',
-    title: 'Address',
+    title: 'Headquarters',
     value: '123 Business St, Suite 100\nSan Francisco, CA 94105',
+    desc: 'Visit our main office.',
     link: null,
   },
 ]
 
 export default function Contact() {
   const [formData, setFormData] = useState({
-    name: '',
+    firstName: '',
+    lastName: '',
     email: '',
+    company: '',
+    role: '',
     subject: '',
     message: '',
   })
+  const [isSubmitting, setIsSubmitting] = useState(false)
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
-    // Handle form submission
+    setIsSubmitting(true)
+    
+    // Simulate form submission
+    await new Promise(resolve => setTimeout(resolve, 1000))
+    
     console.log('Form submitted:', formData)
     alert('Thank you for your message! We\'ll get back to you soon.')
-    setFormData({ name: '', email: '', subject: '', message: '' })
+    setFormData({ firstName: '', lastName: '', email: '', company: '', role: '', subject: '', message: '' })
+    setIsSubmitting(false)
   }
 
-  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
     setFormData({
       ...formData,
       [e.target.name]: e.target.value,
@@ -48,178 +60,227 @@ export default function Contact() {
   }
 
   return (
-    <div className="min-h-screen px-4 sm:px-6 lg:px-8 py-20">
+    <div className="min-h-screen px-6 py-20">
       <div className="max-w-7xl mx-auto">
         {/* Header */}
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6 }}
-          className="text-center mb-20"
+          className="text-center mb-24"
         >
-          <h1 className="text-5xl md:text-6xl font-bold text-gray-900 dark:text-white mb-6">
-            Get in <span className="bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">Touch</span>
+          <motion.p
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8 }}
+            className="tracking-[0.3em] uppercase text-sm text-pw-primary font-bold mb-4"
+          >
+            Contact Us
+          </motion.p>
+          <h1 className="text-5xl md:text-6xl font-extrabold mb-6 heading-primary">
+            Get in Touch
           </h1>
-          <p className="text-xl text-gray-600 dark:text-gray-400 max-w-3xl mx-auto">
-            Have a question? We'd love to hear from you. Send us a message and we'll respond as soon as possible.
+          <p className="text-xl max-w-3xl mx-auto text-pw-muted leading-relaxed">
+            Connect with our experts to discuss how we can help your business achieve sustainable growth.
           </p>
         </motion.div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 mb-20">
-          {/* Contact Methods */}
-          <div className="lg:col-span-1 space-y-6">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12">
+          {/* Sidebar / Contact Info */}
+          <div className="lg:col-span-4 space-y-8">
+            <motion.div
+              initial={{ opacity: 0, x: -20 }}
+              animate={{ opacity: 1, x: 0 }}
+              transition={{ duration: 0.6 }}
+            >
+              <h3 className="text-2xl font-bold mb-6 text-pw-text">Connect With Us</h3>
+              <p className="text-pw-muted mb-8 leading-relaxed">
+                Whether you have a specific challenge or want to learn more about our capabilities, our team is ready to assist you.
+              </p>
+            </motion.div>
+
             {contactMethods.map((method, index) => (
-              <motion.div
-                key={index}
-                initial={{ opacity: 0, x: -20 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.5, delay: index * 0.1 }}
+              <AnimatedCard 
+                key={index} 
+                delay={index * 0.15}
+                variant="slideLeft"
+                className="!bg-pw-glass hover:!bg-transparent transition-colors duration-300 border-none"
               >
-                <AnimatedCard delay={index * 0.1}>
-                  <div className="p-6">
-                    <motion.div
-                      whileHover={{ scale: 1.2, rotate: 5 }}
-                      className="text-4xl mb-4"
-                    >
-                      {method.icon}
-                    </motion.div>
-                    <h3 className="text-lg font-bold text-gray-900 dark:text-white mb-2">
-                      {method.title}
-                    </h3>
-                    {method.link ? (
-                      <a
-                        href={method.link}
-                        className="text-blue-600 dark:text-blue-400 hover:underline"
-                      >
-                        {method.value}
-                      </a>
-                    ) : (
-                      <p className="text-gray-600 dark:text-gray-400 whitespace-pre-line">
-                        {method.value}
-                      </p>
-                    )}
+                <div className="p-6">
+                  <div className="flex items-start gap-4">
+                    <div className="text-2xl mt-1">{method.icon}</div>
+                    <div>
+                      <h4 className="text-lg font-bold text-pw-primary mb-1">
+                        {method.title}
+                      </h4>
+                      <p className="text-sm text-pw-muted mb-2">{method.desc}</p>
+                      {method.link ? (
+                        <a
+                          href={method.link}
+                          className="text-pw-text hover:text-pw-primary transition-colors font-medium"
+                        >
+                          {method.value}
+                        </a>
+                      ) : (
+                        <p className="whitespace-pre-line text-pw-text font-medium">
+                          {method.value}
+                        </p>
+                      )}
+                    </div>
                   </div>
-                </AnimatedCard>
-              </motion.div>
+                </div>
+              </AnimatedCard>
             ))}
           </div>
 
-          {/* Contact Form */}
-          <div className="lg:col-span-2">
-            <AnimatedCard delay={0.2}>
-              <form onSubmit={handleSubmit} className="p-8">
-                <div className="space-y-6">
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                    <motion.div
-                      initial={{ opacity: 0, y: 20 }}
-                      whileInView={{ opacity: 1, y: 0 }}
-                      viewport={{ once: true }}
-                    >
-                      <label
-                        htmlFor="name"
-                        className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2"
-                      >
-                        Name
-                      </label>
-                      <input
-                        type="text"
-                        id="name"
-                        name="name"
-                        value={formData.name}
-                        onChange={handleChange}
-                        required
-                        className="w-full px-4 py-3 rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-700 text-gray-900 dark:text-white focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all"
-                        placeholder="Your name"
-                      />
-                    </motion.div>
-                    <motion.div
-                      initial={{ opacity: 0, y: 20 }}
-                      whileInView={{ opacity: 1, y: 0 }}
-                      viewport={{ once: true }}
-                      transition={{ delay: 0.1 }}
-                    >
-                      <label
-                        htmlFor="email"
-                        className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2"
-                      >
-                        Email
-                      </label>
-                      <input
-                        type="email"
-                        id="email"
-                        name="email"
-                        value={formData.email}
-                        onChange={handleChange}
-                        required
-                        className="w-full px-4 py-3 rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-700 text-gray-900 dark:text-white focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all"
-                        placeholder="your.email@example.com"
-                      />
-                    </motion.div>
-                  </div>
-                  <motion.div
-                    initial={{ opacity: 0, y: 20 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true }}
-                    transition={{ delay: 0.2 }}
-                  >
-                    <label
-                      htmlFor="subject"
-                      className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2"
-                    >
-                      Subject
+          {/* Main Form Area */}
+          <div className="lg:col-span-8">
+            <AnimatedCard delay={0.2} variant="slideRight" className="h-full !bg-pw-glass backdrop-blur-xl border border-pw-glass-border">
+              <form onSubmit={handleSubmit} className="p-8 md:p-12">
+                <h3 className="text-2xl font-bold mb-8 text-pw-text">Send a Message</h3>
+                
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                  <div>
+                    <label htmlFor="firstName" className="label-pw text-xs uppercase tracking-wide font-bold mb-2 block">
+                      First Name *
                     </label>
                     <input
                       type="text"
+                      id="firstName"
+                      name="firstName"
+                      value={formData.firstName}
+                      onChange={handleChange}
+                      required
+                      className="input-pw w-full bg-pw-bg/50 border-pw-glass-border focus:border-pw-primary transition-colors rounded-lg px-4 py-3 text-pw-text"
+                    />
+                  </div>
+                  <div>
+                    <label htmlFor="lastName" className="label-pw text-xs uppercase tracking-wide font-bold mb-2 block">
+                      Last Name *
+                    </label>
+                    <input
+                      type="text"
+                      id="lastName"
+                      name="lastName"
+                      value={formData.lastName}
+                      onChange={handleChange}
+                      required
+                      className="input-pw w-full bg-pw-bg/50 border-pw-glass-border focus:border-pw-primary transition-colors rounded-lg px-4 py-3 text-pw-text"
+                    />
+                  </div>
+                </div>
+
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                  <div>
+                    <label htmlFor="email" className="label-pw text-xs uppercase tracking-wide font-bold mb-2 block">
+                      Business Email *
+                    </label>
+                    <input
+                      type="email"
+                      id="email"
+                      name="email"
+                      value={formData.email}
+                      onChange={handleChange}
+                      required
+                      className="input-pw w-full bg-pw-bg/50 border-pw-glass-border focus:border-pw-primary transition-colors rounded-lg px-4 py-3 text-pw-text"
+                    />
+                  </div>
+                  <div>
+                    <label htmlFor="company" className="label-pw text-xs uppercase tracking-wide font-bold mb-2 block">
+                      Company
+                    </label>
+                    <input
+                      type="text"
+                      id="company"
+                      name="company"
+                      value={formData.company}
+                      onChange={handleChange}
+                      className="input-pw w-full bg-pw-bg/50 border-pw-glass-border focus:border-pw-primary transition-colors rounded-lg px-4 py-3 text-pw-text"
+                    />
+                  </div>
+                </div>
+
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                  <div>
+                    <label htmlFor="role" className="label-pw text-xs uppercase tracking-wide font-bold mb-2 block">
+                      Job Title
+                    </label>
+                    <input
+                      type="text"
+                      id="role"
+                      name="role"
+                      value={formData.role}
+                      onChange={handleChange}
+                      className="input-pw w-full bg-pw-bg/50 border-pw-glass-border focus:border-pw-primary transition-colors rounded-lg px-4 py-3 text-pw-text"
+                    />
+                  </div>
+                  <div>
+                    <label htmlFor="subject" className="label-pw text-xs uppercase tracking-wide font-bold mb-2 block">
+                      Inquiry Type *
+                    </label>
+                    <select
                       id="subject"
                       name="subject"
                       value={formData.subject}
                       onChange={handleChange}
                       required
-                      className="w-full px-4 py-3 rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-700 text-gray-900 dark:text-white focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all"
-                      placeholder="What's this about?"
-                    />
-                  </motion.div>
-                  <motion.div
-                    initial={{ opacity: 0, y: 20 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true }}
-                    transition={{ delay: 0.3 }}
-                  >
-                    <label
-                      htmlFor="message"
-                      className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2"
+                      className="input-pw w-full bg-pw-bg/50 border-pw-glass-border focus:border-pw-primary transition-colors rounded-lg px-4 py-3 text-pw-text appearance-none cursor-pointer"
                     >
-                      Message
-                    </label>
-                    <textarea
-                      id="message"
-                      name="message"
-                      value={formData.message}
-                      onChange={handleChange}
-                      required
-                      rows={6}
-                      className="w-full px-4 py-3 rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-700 text-gray-900 dark:text-white focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all resize-none"
-                      placeholder="Tell us more about your inquiry..."
-                    />
-                  </motion.div>
-                  <motion.div
-                    initial={{ opacity: 0, y: 20 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true }}
-                    transition={{ delay: 0.4 }}
+                      <option value="">Select an option</option>
+                      <option value="General Inquiry">General Inquiry</option>
+                      <option value="Services">Services & Capabilities</option>
+                      <option value="Partnership">Partnership Opportunities</option>
+                      <option value="Careers">Careers</option>
+                      <option value="Media">Media & Press</option>
+                    </select>
+                  </div>
+                </div>
+                
+                <div className="mb-8">
+                  <label htmlFor="message" className="label-pw text-xs uppercase tracking-wide font-bold mb-2 block">
+                    How can we help you? *
+                  </label>
+                  <textarea
+                    id="message"
+                    name="message"
+                    value={formData.message}
+                    onChange={handleChange}
+                    required
+                    rows={6}
+                    className="input-pw w-full bg-pw-bg/50 border-pw-glass-border focus:border-pw-primary transition-colors rounded-lg px-4 py-3 text-pw-text resize-none"
+                  />
+                </div>
+                
+                <div className="flex items-center justify-between">
+                  <p className="text-xs text-pw-muted hidden md:block">
+                    * Indicates required fields
+                  </p>
+                  <AnimatedButton 
+                    type="submit" 
+                    className="w-full md:w-auto px-10"
+                    onClick={isSubmitting ? () => {} : undefined}
                   >
-                    <AnimatedButton type="submit" className="w-full md:w-auto">
-                      Send Message
-                    </AnimatedButton>
-                  </motion.div>
+                    {isSubmitting ? 'Sending...' : 'Submit Inquiry'}
+                  </AnimatedButton>
                 </div>
               </form>
             </AnimatedCard>
           </div>
         </div>
+        
+        {/* Global Office Map Placeholder / Additional Info */}
+        <motion.div 
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          className="mt-24 p-12 rounded-3xl border border-pw-glass-border bg-pw-glass backdrop-blur-sm text-center"
+        >
+          <h3 className="text-2xl font-bold mb-4 text-pw-text">Global Presence</h3>
+          <p className="text-pw-muted max-w-2xl mx-auto">
+            ProfitWise operates globally, with experts positioned in key markets to serve our international clientele with local insights and global strategies.
+          </p>
+        </motion.div>
       </div>
     </div>
   )
 }
-

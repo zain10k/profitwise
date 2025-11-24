@@ -9,27 +9,6 @@ const IMAGES = {
   office: "https://images.unsplash.com/photo-1497366216548-37526070297c?q=80&w=2069&auto=format&fit=crop"
 }
 
-const team = [
-  {
-    name: 'Sarah Johnson',
-    role: 'CEO & Founder',
-    description: '10+ years in fintech strategy.',
-    image: IMAGES.team1
-  },
-  {
-    name: 'Michael Chen',
-    role: 'CTO',
-    description: 'Former Google engineer.',
-    image: IMAGES.team2
-  },
-  {
-    name: 'Emily Rodriguez',
-    role: 'Head of Design',
-    description: 'Award-winning product designer.',
-    image: IMAGES.team3
-  },
-]
-
 const coreValues = [
   {
     title: 'Wisdom in Action',

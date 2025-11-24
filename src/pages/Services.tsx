@@ -176,7 +176,7 @@ export default function Services() {
             initial={{ opacity: 0, scale: 0.95 }}
             whileInView={{ opacity: 1, scale: 1 }}
               viewport={{ once: true }}
-            className="p-12 rounded-3xl border border-pw-primary/20 bg-pw-glass backdrop-blur-xl"
+            className="p-12 rounded-3xl border border-pw-glass-border bg-pw-glass backdrop-blur-xl"
           >
             <h2 className="text-3xl md:text-4xl font-bold mb-6 heading-primary">
               Ready to Transform Your Business?

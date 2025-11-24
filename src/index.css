@@ -73,12 +73,12 @@ html {
 }
 
 ::-webkit-scrollbar-thumb {
-  background: var(--pw-secondary);
+  background: var(--pw-primary);
   border-radius: 5px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: var(--pw-primary);
+  background: var(--pw-secondary-light);
 }
 
 /* Selection color */

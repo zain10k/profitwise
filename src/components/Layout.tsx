@@ -4,7 +4,7 @@ import { motion } from 'framer-motion'
 import NavButton from './NavButton'
 import SaturnBackground from './SaturnBackground'
 import Footer from './Footer'
-import logoImage from '../assets/business card-01.jpg'
+import logoImage from '../assets/tabLogo.png'
 
 interface LayoutProps {
   children: ReactNode
@@ -72,19 +72,13 @@ export default function Layout({ children }: LayoutProps) {
               <Link 
                 to="/" 
                 onClick={() => handleNavClick('/')}
-                className="flex items-center gap-3 group relative"
+                className="flex items-center group relative"
               >
-                <div className="relative">
-                  <img 
-                    src={logoImage} 
-                    alt="ProfitWise Consultancy Logo" 
-                    className="h-16 sm:h-20 object-contain"
-                    style={{
-                      maskImage: 'radial-gradient(circle at center, black 30%, transparent 100%)',
-                      WebkitMaskImage: 'radial-gradient(circle at center, black 30%, transparent 100%)',
-                    }}
-                  />
-                </div>
+                <img 
+                  src={logoImage} 
+                  alt="ProfitWise Consultancy Logo" 
+                  className="h-16 sm:h-20 object-contain"
+                />
                 <div className="flex flex-col">
                   <span className="text-xl sm:text-2xl font-bold tracking-wider text-pw-text group-hover:text-pw-primary transition-colors duration-300 leading-none">
                     ProfitWise

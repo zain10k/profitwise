@@ -282,31 +282,6 @@ export default function SaturnBackground() {
     ringGroup.rotation.z = 0.1
     scene.add(ringGroup)
 
-    // 3. Starfield Background
-    const starGeometry = new THREE.BufferGeometry()
-    const starCount = 3000
-    const starPositions = new Float32Array(starCount * 3)
-    const starSizes = new Float32Array(starCount)
-
-    for (let i = 0; i < starCount * 3; i += 3) {
-      starPositions[i] = (Math.random() - 0.5) * 600
-      starPositions[i + 1] = (Math.random() - 0.5) * 600
-      starPositions[i + 2] = (Math.random() - 0.5) * 600
-      starSizes[i/3] = Math.random() * 0.7
-    }
-    starGeometry.setAttribute('position', new THREE.BufferAttribute(starPositions, 3))
-    starGeometry.setAttribute('size', new THREE.BufferAttribute(starSizes, 1))
-    
-    const starMaterial = new THREE.PointsMaterial({
-      color: 0xffffff,
-      size: 0.5,
-      transparent: true,
-      opacity: 0.6,
-      sizeAttenuation: true,
-    })
-    const starField = new THREE.Points(starGeometry, starMaterial)
-    scene.add(starField)
-
     const clock = new THREE.Clock()
 
     const handleMouseMove = (event: MouseEvent) => {
@@ -332,7 +307,6 @@ export default function SaturnBackground() {
       planet.rotation.y = time * 0.05
       atmosphere.rotation.y = time * 0.03
       ringGroup.rotation.z = time * 0.002
-      starField.rotation.y = time * 0.005
 
       const { x, y } = mouseRef.current
       camera.position.x += (x * 100 - camera.position.x) * 0.05
@@ -366,8 +340,6 @@ export default function SaturnBackground() {
              }
          }
       })
-      starGeometry.dispose()
-      starMaterial.dispose()
       mount.removeChild(renderer.domElement)
     }
   }, [])

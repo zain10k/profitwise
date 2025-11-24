@@ -24,7 +24,7 @@ export default function Footer() {
                 />
               </div>
               <div className="flex flex-col">
-                <span className="text-lg font-bold tracking-wide text-pw-text group-hover:text-pw-primary transition-colors duration-300 leading-none">
+                <span className="text-2xl font-bold tracking-wide text-pw-text group-hover:text-pw-primary transition-colors duration-300 leading-none">
                   ProfitWise
                 </span>
                 <span className="text-[10px] uppercase tracking-[0.2em] text-pw-text-muted font-medium leading-tight mt-1">
@@ -33,7 +33,7 @@ export default function Footer() {
               </div>
             </Link>
             <p className="max-w-xs leading-relaxed text-pw-muted">
-              To empower every business with clarity, confidence, and smart guidance.
+              Harness experience, insight, and innovation to drive your business forward.
             </p>
           </div>
 
@@ -52,8 +52,8 @@ export default function Footer() {
             <h4 className="font-semibold text-pw-text tracking-wide">Contact</h4>
             <div className="space-y-2 text-pw-muted">
               <p>hello@profitwise.com</p>
-              <p>123 Business Avenue</p>
-              <p>New York, NY 10001</p>
+              <p>+44 (0) 20 8150 1689</p>
+              <p>Unit 6A, Firtree House, 4 Creek Road, IG11 0JH</p>
             </div>
           </div>
         </div>

@@ -46,6 +46,9 @@ export default function Home() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8 }}
               className="tracking-[0.3em] uppercase text-sm text-pw-primary font-bold"
+              style={{
+                textShadow: '0 0 10px rgba(212, 160, 55, 0.8), 0 0 20px rgba(212, 160, 55, 0.6), 0 0 30px rgba(212, 160, 55, 0.4)'
+              }}
             >
               ProfitWise Consultancy
             </motion.p>

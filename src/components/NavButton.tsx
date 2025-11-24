@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom'
+import { Link, useLocation } from 'react-router-dom'
 import { motion } from 'framer-motion'
 
 interface NavButtonProps {
@@ -8,60 +8,44 @@ interface NavButtonProps {
 }
 
 export default function NavButton({ to, label, isActive }: NavButtonProps) {
+  const location = useLocation()
+
+  const handleClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
+    // If we're already on this page, scroll to top
+    if (location.pathname === to) {
+      e.preventDefault()
+      window.scrollTo({ top: 0, behavior: 'smooth' })
+    }
+  }
+
   return (
-    <motion.div
-      whileHover={{ scale: 1.05 }}
-      whileTap={{ scale: 0.95 }}
-      transition={{ type: 'spring', stiffness: 400, damping: 17 }}
+    <Link
+      to={to}
+      onClick={handleClick}
+      className="relative px-5 py-2.5 group"
     >
-      <Link
-        to={to}
-        className="relative px-4 py-2 rounded-lg text-sm font-medium transition-all duration-300 group"
+      {/* Text with updated styling */}
+      <span
+        className={`relative z-10 text-xs font-bold uppercase tracking-widest transition-colors duration-300 ${
+          isActive ? 'text-pw-primary' : 'text-pw-text-muted group-hover:text-pw-text'
+        }`}
       >
-        {/* Underline effect on hover */}
-        <motion.div
-          className="absolute bottom-0 left-0 right-0 h-0.5 origin-left"
-          style={{ backgroundColor: 'rgba(195, 132, 29, 1)' }}
-          initial={{ scaleX: 0 }}
-          animate={{ scaleX: isActive ? 1 : 0 }}
-          whileHover={{ scaleX: 1 }}
-          transition={{ duration: 0.3, ease: 'easeOut' }}
-        />
+        {label}
+      </span>
 
-        {/* Subtle background on hover */}
+      {/* Top highlight bar (active state) */}
+      {isActive && (
         <motion.div
-          className="absolute inset-0 rounded-lg opacity-0 group-hover:opacity-100"
-          style={{ backgroundColor: 'rgba(28, 20, 1, 0.5)' }}
-          transition={{ duration: 0.2 }}
+          layoutId="navbar-active"
+          className="absolute top-0 left-0 right-0 h-[2px] bg-pw-primary shadow-[0_0_10px_rgba(212,160,55,0.5)]"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: 0.3 }}
         />
+      )}
 
-        {/* Text */}
-        <span
-          className="relative z-10 font-medium"
-          style={{
-            color: isActive 
-              ? 'rgba(195, 132, 29, 1)' 
-              : 'rgba(195, 132, 29, 0.7)',
-            fontWeight: isActive ? 600 : 400
-          }}
-          onMouseEnter={(e) => {
-            if (!isActive) e.currentTarget.style.color = 'rgba(195, 132, 29, 1)'
-          }}
-          onMouseLeave={(e) => {
-            if (!isActive) e.currentTarget.style.color = 'rgba(195, 132, 29, 0.7)'
-          }}
-        >
-          {label}
-        </span>
-
-        {/* Pop-out shadow effect */}
-        <motion.div
-          className="absolute inset-0 rounded-lg shadow-lg opacity-0 group-hover:opacity-100 -z-10"
-          initial={{ scale: 0.95 }}
-          whileHover={{ scale: 1.05 }}
-          transition={{ duration: 0.2 }}
-        />
-      </Link>
-    </motion.div>
+      {/* Hover effect - subtle glow */}
+      <div className="absolute inset-0 bg-pw-primary/5 opacity-0 group-hover:opacity-100 transition-opacity duration-300 rounded-md" />
+    </Link>
   )
 }

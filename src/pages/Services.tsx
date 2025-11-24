@@ -114,13 +114,13 @@ export default function Services() {
         {/* Services Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mb-20">
           {services.map((service, index) => (
-            <AnimatedCard
-              key={index}
+              <AnimatedCard
+                key={index}
               delay={index * 0.1}
               variant="slideUp"
               className="group overflow-hidden h-full !bg-pw-glass hover:!bg-transparent transition-colors duration-500"
               style={{ backdropFilter: 'blur(10px)' }}
-            >
+              >
               <div className="h-full flex flex-col">
                 {/* Image Header */}
                 <div className="relative h-48 overflow-hidden">
@@ -133,10 +133,10 @@ export default function Services() {
 
                 <div className="p-8 flex-grow flex flex-col">
                   <div className="flex items-center gap-3 mb-4">
-                    <div 
+                  <div 
                       className="w-8 h-8 rounded-full flex items-center justify-center text-sm font-bold"
-                      style={{ backgroundColor: 'var(--pw-primary)', color: 'var(--pw-bg-dark)' }}
-                    >
+                    style={{ backgroundColor: 'var(--pw-primary)', color: 'var(--pw-bg-dark)' }}
+                  >
                       {index + 1}
                     </div>
                     <h3 className="text-xl font-bold text-pw-text group-hover:text-pw-primary transition-colors">
@@ -165,17 +165,17 @@ export default function Services() {
                     Get Started
                   </AnimatedButton>
                 </div>
-              </div>
-            </AnimatedCard>
+                </div>
+              </AnimatedCard>
           ))}
         </div>
 
         {/* CTA */}
         <div className="max-w-4xl mx-auto text-center">
-          <motion.div
+            <motion.div
             initial={{ opacity: 0, scale: 0.95 }}
             whileInView={{ opacity: 1, scale: 1 }}
-            viewport={{ once: true }}
+              viewport={{ once: true }}
             className="p-12 rounded-3xl border border-pw-primary/20 bg-pw-glass backdrop-blur-xl"
           >
             <h2 className="text-3xl md:text-4xl font-bold mb-6 heading-primary">
@@ -184,11 +184,11 @@ export default function Services() {
             <p className="text-lg text-pw-muted mb-8 max-w-2xl mx-auto">
               Let's discuss how ProfitWise can help you achieve your specific goals.
             </p>
-            <AnimatedButton onClick={() => navigate('/contact')}>
+              <AnimatedButton onClick={() => navigate('/contact')}>
               Contact Us
-            </AnimatedButton>
-          </motion.div>
-        </div>
+              </AnimatedButton>
+            </motion.div>
+          </div>
       </div>
     </div>
   )

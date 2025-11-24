@@ -88,23 +88,23 @@ export default function About() {
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center mb-24">
           <motion.div
             initial={{ opacity: 0, x: -30 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
+                whileInView={{ opacity: 1, x: 0 }}
+                viewport={{ once: true }}
             className="space-y-6 text-lg leading-relaxed text-pw-muted"
           >
             <h2 className="text-3xl font-bold mb-6 heading-primary">Our Story</h2>
             <p>
               ProfitWise Consultancy is dedicated to helping businesses grow with clarity, confidence, and practical guidance. In a fast-changing world, organizations need more than tools—they need a trusted partner who simplifies challenges and turns opportunities into real results.
-            </p>
-            <p>
+                </p>
+                <p>
               We combine strategic thinking, modern technology, and data-driven insights to help businesses improve performance, streamline operations, and make smarter decisions. Our solutions are simple, effective, and tailored to your needs.
-            </p>
+                </p>
             <div className="border-l-4 border-pw-primary pl-6 py-2 my-6">
               <p className="text-pw-text italic font-medium">
                 "Growth should feel achievable. With the right guidance, every challenge becomes manageable—and every business can build the future it deserves."
               </p>
             </div>
-          </motion.div>
+              </motion.div>
           
           <motion.div
             initial={{ opacity: 0, x: 30 }}
@@ -178,29 +178,29 @@ export default function About() {
         </div>
 
         {/* Team Section */}
-        <div className="mb-20">
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
+        {/* <div className="mb-20">
+        <motion.div
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
             className="text-center mb-16"
-          >
+        >
             <h2 className="text-4xl font-bold heading-primary mb-4">
               Leadership Team
-            </h2>
+          </h2>
             <p className="text-pw-muted">Experts dedicated to your success</p>
           </motion.div>
           
           <div className="grid grid-cols-1 md:grid-cols-3 gap-10">
             {team.map((member, index) => (
               <motion.div
-                key={index}
+                  key={index} 
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: index * 0.2 }}
                 className="group"
-              >
+                >
                 <div className="relative overflow-hidden rounded-xl mb-6 aspect-[3/4]">
                   <img 
                     src={member.image} 
@@ -216,14 +216,14 @@ export default function About() {
                       {member.role}
                     </p>
                   </div>
-                </div>
+          </div>
                 <p className="text-pw-muted text-sm">
                   {member.description}
-                </p>
-              </motion.div>
-            ))}
-          </div>
-        </div>
+                  </p>
+                </motion.div>
+              ))}
+            </div>
+          </div> */}
       </div>
     </div>
   )

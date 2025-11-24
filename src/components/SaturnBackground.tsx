@@ -44,9 +44,9 @@ export default function SaturnBackground() {
     // 1. The Planet (J1407b)
     const geometry = new THREE.SphereGeometry(10, 64, 64)
     const material = new THREE.MeshStandardMaterial({
-        color: 0x8c4b28, 
-        roughness: 0.7,
-        metalness: 0.1,
+      color: 0x8c4b28,
+      roughness: 0.7,
+      metalness: 0.1,
     })
     const planet = new THREE.Mesh(geometry, material)
     planet.castShadow = true
@@ -55,7 +55,7 @@ export default function SaturnBackground() {
 
     // 2. The Rings
     const ringGroup = new THREE.Group()
-    const ringCount = 60 
+    const ringCount = 60
 
     // Changed colors to include more darker transparent bands to reduce visual clutter behind text
     // and reduced the overall opacity multipliers
@@ -63,9 +63,9 @@ export default function SaturnBackground() {
 
     for (let i = 0; i < ringCount; i++) {
         const innerR = 16 + (i * 1.2) + (Math.random() * 2)
-        const width = 0.5 + Math.random()
-        const outerR = innerR + width
-        const ringGeo = new THREE.RingGeometry(innerR, outerR, 128)
+      const width = 0.5 + Math.random()
+      const outerR = innerR + width
+      const ringGeo = new THREE.RingGeometry(innerR, outerR, 128)
 
         const pos = ringGeo.attributes.position
         const v3 = new THREE.Vector3()
@@ -73,23 +73,23 @@ export default function SaturnBackground() {
             v3.fromBufferAttribute(pos, j)
             const radius = v3.length()
             ringGeo.attributes.uv.setXY(j, radius < (innerR+outerR)/2 ? 0 : 1, 1)
-        }
+      }
 
-        const color = ringColors[Math.floor(Math.random() * ringColors.length)]
+      const color = ringColors[Math.floor(Math.random() * ringColors.length)]
         // REDUCED OPACITY: Changed 0.3 + 0.5 (max 0.8) to 0.1 + 0.3 (max 0.4)
         const opacity = 0.1 + Math.random() * 0.3 
         
-        const ringMat = new THREE.MeshBasicMaterial({
+      const ringMat = new THREE.MeshBasicMaterial({
             color: color,
-            side: THREE.DoubleSide,
-            transparent: true,
+        side: THREE.DoubleSide,
+        transparent: true,
             opacity: opacity,
-            depthWrite: false, 
+        depthWrite: false,
             blending: THREE.AdditiveBlending 
-        })
-        const ring = new THREE.Mesh(ringGeo, ringMat)
-        ring.rotation.x = Math.PI / 2
-        ringGroup.add(ring)
+      })
+      const ring = new THREE.Mesh(ringGeo, ringMat)
+      ring.rotation.x = Math.PI / 2
+      ringGroup.add(ring)
     }
 
     ringGroup.rotation.x = 0.4

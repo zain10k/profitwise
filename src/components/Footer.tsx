@@ -1,5 +1,6 @@
 import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
+import logoImage from '../assets/business card-01.jpg';
 
 export default function Footer() {
   const currentYear = new Date().getFullYear();
@@ -10,7 +11,27 @@ export default function Footer() {
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
           {/* Brand Section */}
           <div className="space-y-4">
-            <h3 className="text-lg font-bold tracking-[0.2em] text-pw-primary">ProfitWise</h3>
+            <Link to="/" className="flex items-center gap-3 group">
+              <div className="relative">
+                <img 
+                  src={logoImage} 
+                  alt="ProfitWise Consultancy Logo" 
+                  className="h-16 object-contain"
+                  style={{
+                    maskImage: 'radial-gradient(circle at center, black 30%, transparent 100%)',
+                    WebkitMaskImage: 'radial-gradient(circle at center, black 30%, transparent 100%)',
+                  }}
+                />
+              </div>
+              <div className="flex flex-col">
+                <span className="text-lg font-bold tracking-wide text-pw-text group-hover:text-pw-primary transition-colors duration-300 leading-none">
+                  ProfitWise
+                </span>
+                <span className="text-[10px] uppercase tracking-[0.2em] text-pw-text-muted font-medium leading-tight mt-1">
+                  Consultancy
+                </span>
+              </div>
+            </Link>
             <p className="max-w-xs leading-relaxed text-pw-muted">
               To empower every business with clarity, confidence, and smart guidance.
             </p>

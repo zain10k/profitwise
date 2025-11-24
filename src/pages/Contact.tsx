@@ -100,36 +100,36 @@ export default function Contact() {
             </motion.div>
 
             {contactMethods.map((method, index) => (
-              <AnimatedCard 
-                key={index} 
-                delay={index * 0.15}
+                <AnimatedCard 
+                  key={index} 
+                  delay={index * 0.15}
                 variant="slideLeft"
                 className="!bg-pw-glass hover:!bg-transparent transition-colors duration-300 border-none"
-              >
-                <div className="p-6">
+                >
+                  <div className="p-6">
                   <div className="flex items-start gap-4">
                     <div className="text-2xl mt-1">{method.icon}</div>
                     <div>
                       <h4 className="text-lg font-bold text-pw-primary mb-1">
-                        {method.title}
+                      {method.title}
                       </h4>
                       <p className="text-sm text-pw-muted mb-2">{method.desc}</p>
-                      {method.link ? (
-                        <a
-                          href={method.link}
+                    {method.link ? (
+                      <a
+                        href={method.link}
                           className="text-pw-text hover:text-pw-primary transition-colors font-medium"
-                        >
-                          {method.value}
-                        </a>
-                      ) : (
+                      >
+                        {method.value}
+                      </a>
+                    ) : (
                         <p className="whitespace-pre-line text-pw-text font-medium">
-                          {method.value}
-                        </p>
-                      )}
+                        {method.value}
+                      </p>
+                    )}
                     </div>
                   </div>
-                </div>
-              </AnimatedCard>
+                  </div>
+                </AnimatedCard>
             ))}
           </div>
 
@@ -157,16 +157,16 @@ export default function Contact() {
                   <div>
                     <label htmlFor="lastName" className="label-pw text-xs uppercase tracking-wide font-bold mb-2 block">
                       Last Name *
-                    </label>
-                    <input
-                      type="text"
+                      </label>
+                      <input
+                        type="text"
                       id="lastName"
                       name="lastName"
                       value={formData.lastName}
-                      onChange={handleChange}
-                      required
+                        onChange={handleChange}
+                        required
                       className="input-pw w-full bg-pw-bg/50 border-pw-glass-border focus:border-pw-primary transition-colors rounded-lg px-4 py-3 text-pw-text"
-                    />
+                      />
                   </div>
                 </div>
 
@@ -174,14 +174,14 @@ export default function Contact() {
                   <div>
                     <label htmlFor="email" className="label-pw text-xs uppercase tracking-wide font-bold mb-2 block">
                       Business Email *
-                    </label>
-                    <input
-                      type="email"
-                      id="email"
-                      name="email"
-                      value={formData.email}
-                      onChange={handleChange}
-                      required
+                      </label>
+                      <input
+                        type="email"
+                        id="email"
+                        name="email"
+                        value={formData.email}
+                        onChange={handleChange}
+                        required
                       className="input-pw w-full bg-pw-bg/50 border-pw-glass-border focus:border-pw-primary transition-colors rounded-lg px-4 py-3 text-pw-text"
                     />
                   </div>
@@ -198,8 +198,8 @@ export default function Contact() {
                       className="input-pw w-full bg-pw-bg/50 border-pw-glass-border focus:border-pw-primary transition-colors rounded-lg px-4 py-3 text-pw-text"
                     />
                   </div>
-                </div>
-
+                  </div>
+                  
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
                   <div>
                     <label htmlFor="role" className="label-pw text-xs uppercase tracking-wide font-bold mb-2 block">
@@ -239,29 +239,29 @@ export default function Contact() {
                 <div className="mb-8">
                   <label htmlFor="message" className="label-pw text-xs uppercase tracking-wide font-bold mb-2 block">
                     How can we help you? *
-                  </label>
-                  <textarea
-                    id="message"
-                    name="message"
-                    value={formData.message}
-                    onChange={handleChange}
-                    required
-                    rows={6}
+                    </label>
+                    <textarea
+                      id="message"
+                      name="message"
+                      value={formData.message}
+                      onChange={handleChange}
+                      required
+                      rows={6}
                     className="input-pw w-full bg-pw-bg/50 border-pw-glass-border focus:border-pw-primary transition-colors rounded-lg px-4 py-3 text-pw-text resize-none"
-                  />
+                    />
                 </div>
-                
+                  
                 <div className="flex items-center justify-between">
                   <p className="text-xs text-pw-muted hidden md:block">
                     * Indicates required fields
                   </p>
-                  <AnimatedButton 
-                    type="submit" 
+                    <AnimatedButton 
+                      type="submit" 
                     className="w-full md:w-auto px-10"
-                    onClick={isSubmitting ? () => {} : undefined}
-                  >
+                      onClick={isSubmitting ? () => {} : undefined}
+                    >
                     {isSubmitting ? 'Sending...' : 'Submit Inquiry'}
-                  </AnimatedButton>
+                    </AnimatedButton>
                 </div>
               </form>
             </AnimatedCard>

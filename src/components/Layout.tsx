@@ -86,7 +86,7 @@ export default function Layout({ children }: LayoutProps) {
                   />
                 </div>
                 <div className="flex flex-col">
-                  <span className="text-lg font-bold tracking-wide text-pw-text group-hover:text-pw-primary transition-colors duration-300 leading-none">
+                  <span className="text-xl sm:text-2xl font-bold tracking-wider text-pw-text group-hover:text-pw-primary transition-colors duration-300 leading-none">
                     ProfitWise
                   </span>
                   <span className="text-[10px] uppercase tracking-[0.2em] text-pw-text-muted font-medium leading-tight mt-1">

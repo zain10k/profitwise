@@ -2,21 +2,77 @@ import { Link, useLocation } from 'react-router-dom'
 import { ReactNode, useEffect, useState } from 'react'
 import { motion } from 'framer-motion'
 import NavButton from './NavButton'
-import SaturnBackground from './SaturnBackground'
+import NavDropdown from './NavDropdown'
+import StaticBackground from './StaticBackground'
 import Footer from './Footer'
+import CookieBanner from './CookieBanner'
 import logoImage from '../assets/tabLogo.png'
 
 interface LayoutProps {
   children: ReactNode
 }
 
-const navLinks = [
-  { path: '/', label: 'Home' },
-  { path: '/services', label: 'Capabilities' },
-  { path: '/about', label: 'About Us' },
-  { path: '/resources', label: 'Resources' },
-  { path: '/faq', label: 'FAQ' },
-  { path: '/contact', label: 'Contact' },
+// Extensive Navigation Structure matching L.E.K. depth
+const navStructure = [
+  { 
+    type: 'dropdown', 
+    label: 'Capabilities', 
+    path: '/services',
+    items: [
+      { label: 'Strategy Solutions', path: '/services/strategy-solutions' },
+      { label: 'Digital Transformation', path: '/services/digital-transformation' },
+      { label: 'Data & Analytics', path: '/services/data-analytics' },
+      { label: 'Marketing Growth', path: '/services/marketing-growth' },
+      { label: 'Mergers & Acquisitions', path: '/services/mergers-acquisitions' },
+      { label: 'Sustainability', path: '/services/sustainability' },
+    ]
+  },
+  { 
+    type: 'dropdown', 
+    label: 'Industries', 
+    path: '/industries',
+    items: [
+      { label: 'Consumer Products', path: '/industries/consumer-products' },
+      { label: 'Financial Services', path: '/industries/financial-services' },
+      { label: 'Healthcare & Life Sciences', path: '/industries/healthcare-life-sciences' },
+      { label: 'Industrials', path: '/industries/industrials' },
+      { label: 'Technology & Media', path: '/industries/technology-media' },
+      { label: 'Energy', path: '/industries/energy' },
+    ]
+  },
+  { 
+    type: 'dropdown', 
+    label: 'Insights', 
+    path: '/articles',
+    items: [
+      { label: 'Latest Articles', path: '/articles' },
+      { label: 'Case Studies', path: '/case-studies' },
+      { label: 'Events & Webinars', path: '/events' },
+      { label: 'Client Testimonials', path: '/testimonials' },
+      { label: 'Resources / Reports', path: '/resources' },
+    ]
+  },
+  { 
+    type: 'dropdown', 
+    label: 'Careers', 
+    path: '/careers',
+    items: [
+      { label: 'Why Join Us', path: '/careers' },
+      { label: 'Open Roles', path: '/careers' },
+      { label: 'Life at ProfitWise', path: '/careers' },
+    ]
+  },
+  { 
+    type: 'dropdown', 
+    label: 'About', 
+    path: '/about',
+    items: [
+      { label: 'Who We Are', path: '/about' },
+      { label: 'Leadership', path: '/leadership' },
+      { label: 'Global Locations', path: '/locations' },
+      { label: 'Contact Us', path: '/contact' },
+    ]
+  }
 ]
 
 export default function Layout({ children }: LayoutProps) {
@@ -34,24 +90,26 @@ export default function Layout({ children }: LayoutProps) {
 
   // Scroll to top on route change
   useEffect(() => {
-    window.scrollTo({ top: 0, behavior: 'smooth' })
-  }, [location.pathname])
+    if (!location.hash) {
+      window.scrollTo({ top: 0, behavior: 'smooth' })
+    }
+  }, [location.pathname, location.hash])
 
   const handleNavClick = (path: string) => {
-    if (location.pathname === path) {
+    if (location.pathname === path && !path.includes('#')) {
       window.scrollTo({ top: 0, behavior: 'smooth' })
     }
   }
 
   // Dynamic header styling based on scroll state
-  const headerBackground = isScrolled ? 'rgba(10, 8, 6, 0.85)' : 'transparent'
+  const headerBackground = isScrolled ? 'rgba(10, 8, 6, 0.95)' : 'transparent'
   const headerBorder = isScrolled ? 'rgba(255, 255, 255, 0.08)' : 'transparent'
   const headerBackdrop = isScrolled ? 'blur(16px)' : 'blur(0px)'
   const headerHeight = isScrolled ? '4.5rem' : '6rem'
 
   return (
     <div className="relative min-h-screen overflow-x-hidden bg-pw-bg text-pw-text selection:bg-pw-primary/30 selection:text-white">
-      <SaturnBackground />
+      <StaticBackground />
       
       <motion.nav
         initial={{ y: -100 }}
@@ -92,22 +150,39 @@ export default function Layout({ children }: LayoutProps) {
               </Link>
             </motion.div>
             
-            <div className="hidden md:flex items-center space-x-1">
-              {navLinks.map((link) => (
-                <NavButton
-                  key={link.path}
-                  to={link.path}
-                  label={link.label}
-                  isActive={location.pathname === link.path}
-                />
+            {/* Desktop Navigation */}
+            <div className="hidden lg:flex items-center space-x-2">
+              {navStructure.map((item, index) => (
+                item.type === 'dropdown' ? (
+                  <NavDropdown
+                    key={index}
+                    label={item.label}
+                    items={item.items || []}
+                    basePath={item.path}
+                  />
+                ) : (
+                  <NavButton
+                    key={item.path}
+                    to={item.path || '/'}
+                    label={item.label}
+                    isActive={location.pathname === item.path}
+                  />
+                )
               ))}
               
               {/* Call to Action Button in Navbar */}
               <motion.div
                 whileHover={{ scale: 1.05 }}
                 whileTap={{ scale: 0.95 }}
-                className="ml-6 pl-6 border-l border-white/10"
+                className="ml-4 pl-4 border-l border-white/10 flex items-center gap-4"
               >
+                {/* Search Icon Placeholder */}
+                <button className="text-pw-text-muted hover:text-pw-primary transition-colors">
+                  <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                  </svg>
+                </button>
+
                 <Link
                   to="/contact"
                   onClick={() => handleNavClick('/contact')}
@@ -118,22 +193,11 @@ export default function Layout({ children }: LayoutProps) {
               </motion.div>
             </div>
             
-            {/* Mobile Menu - Simplified */}
-            <div className="flex md:hidden items-center space-x-4">
-              {navLinks.map((link) => (
-                <Link
-                  key={link.path}
-                  to={link.path}
-                  onClick={() => handleNavClick(link.path)}
-                  className={`text-xs font-bold uppercase tracking-wider ${
-                    location.pathname === link.path
-                      ? 'text-pw-primary'
-                      : 'text-pw-text-muted'
-                  }`}
-                >
-                  {link.label}
-                </Link>
-              ))}
+            {/* Mobile Menu - Simplified (Flattened for access) */}
+            <div className="flex lg:hidden items-center space-x-4">
+               {/* Just showing top level for now to save space, or use a hamburger menu in future */}
+              <Link to="/services" className="text-xs font-bold uppercase text-pw-text-muted">Services</Link>
+              <Link to="/contact" className="text-xs font-bold uppercase text-pw-primary">Contact</Link>
             </div>
           </div>
         </div>
@@ -150,6 +214,7 @@ export default function Layout({ children }: LayoutProps) {
       </main>
       
       <Footer />
+      <CookieBanner />
     </div>
   )
 }

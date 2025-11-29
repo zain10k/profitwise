@@ -20,7 +20,7 @@ export default function NavDropdown({ label, items, basePath }: NavDropdownProps
   // Check if any child is active
   const isActive = items.some(item => location.pathname === item.path) || (basePath && location.pathname === basePath)
 
-  const handleParentClick = (e: React.MouseEvent) => {
+  const handleParentClick = () => {
     if (basePath && location.pathname === basePath) {
       window.scrollTo({ top: 0, behavior: 'smooth' })
     }

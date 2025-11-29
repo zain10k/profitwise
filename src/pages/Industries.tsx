@@ -1,6 +1,5 @@
 import { motion } from 'framer-motion'
 import { Link } from 'react-router-dom'
-import AnimatedButton from '../components/AnimatedButton'
 
 const industries = [
   {
@@ -85,5 +84,3 @@ export default function Industries() {
     </div>
   )
 }
-
-

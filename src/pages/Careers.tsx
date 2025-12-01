@@ -1,33 +1,6 @@
 import { motion } from 'framer-motion'
 import AnimatedButton from '../components/AnimatedButton'
 
-const roles = [
-  {
-    title: "Strategy Consultant",
-    location: "New York, NY",
-    type: "Full-time",
-    dept: "Strategy"
-  },
-  {
-    title: "Data Scientist",
-    location: "London, UK",
-    type: "Full-time",
-    dept: "Analytics"
-  },
-  {
-    title: "Digital Transformation Manager",
-    location: "Singapore",
-    type: "Full-time",
-    dept: "Digital"
-  },
-  {
-    title: "Associate Consultant",
-    location: "Remote / Hybrid",
-    type: "Internship",
-    dept: "Generalist"
-  }
-]
-
 export default function Careers() {
   return (
     <div className="min-h-screen py-20 px-6">
@@ -38,7 +11,7 @@ export default function Careers() {
             initial={{ opacity: 0, x: -20 }}
             animate={{ opacity: 1, x: 0 }}
           >
-            <p className="text-pw-primary font-bold uppercase tracking-widest mb-4">Join Us</p>
+            <p className="text-pw-primary font-bold uppercase tracking-widest mb-4">Why Join Us</p>
             <h1 className="text-5xl md:text-6xl font-extrabold text-white mb-6">
               Build the Future of Business
             </h1>
@@ -46,7 +19,9 @@ export default function Careers() {
               At ProfitWise, you won't just watch from the sidelines. You'll work on high-impact projects 
               that shape industries and transform organizations. We value curiosity, rigour, and bold thinking.
             </p>
-            <AnimatedButton>View Open Positions</AnimatedButton>
+            <AnimatedButton onClick={() => window.location.href='/careers/roles'}>
+              View Open Positions
+            </AnimatedButton>
           </motion.div>
           <motion.div
             initial={{ opacity: 0, scale: 0.95 }}
@@ -77,39 +52,7 @@ export default function Careers() {
             ))}
           </div>
         </div>
-
-        {/* Open Roles */}
-        <div>
-          <h2 className="text-3xl font-bold text-white mb-8">Open Roles</h2>
-          <div className="space-y-4">
-            {roles.map((role, i) => (
-              <motion.div 
-                key={i}
-                initial={{ opacity: 0, y: 10 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                className="bg-pw-glass border border-pw-glass-border p-6 rounded-xl flex flex-col md:flex-row md:items-center justify-between hover:border-pw-primary transition-colors cursor-pointer group"
-              >
-                <div>
-                  <h3 className="text-xl font-bold text-white group-hover:text-pw-primary transition-colors">{role.title}</h3>
-                  <div className="flex gap-4 mt-2 text-sm text-pw-text-subtle">
-                    <span>{role.dept}</span>
-                    <span>•</span>
-                    <span>{role.location}</span>
-                    <span>•</span>
-                    <span>{role.type}</span>
-                  </div>
-                </div>
-                <div className="mt-4 md:mt-0">
-                  <span className="text-pw-primary text-sm font-bold uppercase tracking-wider">Apply Now →</span>
-                </div>
-              </motion.div>
-            ))}
-          </div>
-        </div>
       </div>
     </div>
   )
 }
-
-

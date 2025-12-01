@@ -46,7 +46,7 @@ const CAPABILITY_DATA: Record<string, any> = {
   },
   'sustainability': {
     title: "Sustainability",
-    heroImage: "https://images.unsplash.com/photo-1473341304170-5799a233adb2?q=80&w=2069",
+    heroImage: "https://images.unsplash.com/photo-1466611653911-95081537e5b7?q=80&w=2070&auto=format&fit=crop",
     subtitle: "Building a resilient and responsible future.",
     content: "Sustainability is now a core driver of value. We help clients navigate the transition to net-zero, ensuring regulatory compliance while uncovering new opportunities for efficiency and innovation.",
     features: ["ESG Strategy", "Decarbonization", "Supply Chain Resilience", "Social Impact"],
@@ -120,7 +120,7 @@ export default function ServiceDetail() {
               ))}
             </div>
 
-            <AnimatedButton onClick={() => window.location.href='/contact'}>
+            <AnimatedButton onClick={() => window.location.href='/book-consultation'}>
               Speak with an Expert
             </AnimatedButton>
           </div>

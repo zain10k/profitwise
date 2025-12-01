@@ -1,36 +1,43 @@
 import { motion } from 'framer-motion'
 import { Link } from 'react-router-dom'
 
+// Match the IDs in Layout.tsx routes to ensure deep linking works
 const industries = [
   {
+    id: 'consumer-products',
     title: "Consumer Products",
     description: "Navigating shifting consumer behaviors and digital disruption.",
     image: "https://images.unsplash.com/photo-1556740738-b6a63e27c4df?q=80&w=2070&auto=format&fit=crop"
   },
   {
+    id: 'financial-services',
     title: "Financial Services",
     description: "Resilience and innovation in a regulated global market.",
-    image: "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?q=80&w=2070&auto=format&fit=crop"
+    image: "https://images.unsplash.com/photo-1559526324-4b87b5e36e44?q=80&w=2071&auto=format&fit=crop"
   },
   {
+    id: 'healthcare-life-sciences',
     title: "Healthcare & Life Sciences",
     description: "Improving outcomes through operational excellence and strategy.",
     image: "https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?q=80&w=2070&auto=format&fit=crop"
   },
   {
+    id: 'industrials',
     title: "Industrials",
     description: "Optimizing supply chains and manufacturing for the future.",
     image: "https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?q=80&w=2070&auto=format&fit=crop"
   },
   {
+    id: 'technology-media',
     title: "Technology & Media",
     description: "Scaling platforms and monetizing digital assets effectively.",
     image: "https://images.unsplash.com/photo-1519389950473-47ba0277781c?q=80&w=2070&auto=format&fit=crop"
   },
   {
+    id: 'energy',
     title: "Energy & Sustainability",
     description: "Transitioning to green energy while maintaining profitability.",
-    image: "https://images.unsplash.com/photo-1473341304170-5799a233adb2?q=80&w=2069&auto=format&fit=crop"
+    image: "https://images.unsplash.com/photo-1466611653911-95081537e5b7?q=80&w=2070&auto=format&fit=crop"
   }
 ]
 
@@ -51,33 +58,41 @@ export default function Industries() {
           </p>
         </motion.div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        {/* Tight Grid Layout matching Services Page */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-1">
           {industries.map((ind, i) => (
-            <motion.div
+            <Link 
+              to={`/industries/${ind.id}`}
               key={i}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ delay: i * 0.1 }}
-              className="group bg-pw-glass border border-pw-glass-border rounded-2xl overflow-hidden hover:border-pw-primary/50 transition-all"
+              className="group relative h-80 overflow-hidden block"
             >
-              <div className="h-48 overflow-hidden relative">
-                <div className="absolute inset-0 bg-pw-bg-dark/20 group-hover:bg-transparent transition-colors z-10" />
-                <img 
-                  src={ind.image} 
-                  alt={ind.title}
-                  className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
-                />
-              </div>
-              <div className="p-8">
-                <h3 className="text-2xl font-bold text-white mb-3 group-hover:text-pw-primary transition-colors">
+              {/* Background Image */}
+              <img 
+                src={ind.image} 
+                alt={ind.title}
+                className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+              />
+              
+              {/* Overlay */}
+              <div className="absolute inset-0 bg-pw-bg-dark/80 group-hover:bg-pw-bg-dark/60 transition-colors" />
+              
+              {/* Content */}
+              <div className="absolute inset-0 p-8 flex flex-col justify-end">
+                <div className="w-12 h-1 bg-pw-primary mb-6 transform origin-left scale-x-100 group-hover:scale-x-150 transition-transform" />
+                
+                <h3 className="text-2xl font-bold text-white group-hover:text-pw-primary transition-colors mb-3">
                   {ind.title}
                 </h3>
-                <p className="text-pw-text-muted mb-6">{ind.description}</p>
-                <Link to={`/contact`} className="text-sm font-bold text-pw-primary uppercase tracking-wider hover:text-white transition-colors">
-                  Learn More →
-                </Link>
+                
+                <p className="text-pw-text-muted text-sm opacity-90 leading-relaxed">
+                  {ind.description}
+                </p>
+
+                <div className="mt-6 flex items-center text-xs font-bold text-white uppercase tracking-widest opacity-0 group-hover:opacity-100 transform translate-y-4 group-hover:translate-y-0 transition-all duration-300">
+                  View Sector <span className="ml-2">→</span>
+                </div>
               </div>
-            </motion.div>
+            </Link>
           ))}
         </div>
       </div>

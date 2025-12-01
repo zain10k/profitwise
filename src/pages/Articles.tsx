@@ -22,7 +22,7 @@ const articles = [
     category: "Sustainability",
     date: "Sep 15, 2024",
     readTime: "6 min read",
-    image: "https://images.unsplash.com/photo-1473341304170-5799a233adb2?q=80&w=2069&auto=format&fit=crop",
+    image: "https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?q=80&w=2070&auto=format&fit=crop",
     excerpt: "Why ESG compliance is moving from a 'nice-to-have' to a critical component of operational resilience."
   },
   {
@@ -30,7 +30,7 @@ const articles = [
     category: "Finance",
     date: "Aug 30, 2024",
     readTime: "8 min read",
-    image: "https://images.unsplash.com/photo-1611974765270-ca12586343bb?q=80&w=2070&auto=format&fit=crop",
+    image: "https://images.unsplash.com/photo-1590283603385-17ffb3a7f29f?q=80&w=2070&auto=format&fit=crop",
     excerpt: "Advanced modeling techniques to predict cash flow and manage risk during economic uncertainty."
   }
 ]

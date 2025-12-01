@@ -38,7 +38,7 @@ const SERVICES = [
     id: 'sustainability',
     title: "Sustainability",
     description: "Navigate the transition to net-zero while maintaining profitability.",
-    image: "https://images.unsplash.com/photo-1473341304170-5799a233adb2?q=80&w=2069"
+    image: "https://images.unsplash.com/photo-1466611653911-95081537e5b7?q=80&w=2070&auto=format&fit=crop"
   }
 ]
 
@@ -106,7 +106,7 @@ export default function Services() {
           <p className="text-lg text-pw-text-muted mb-8">
             We’ll solve your business challenges fast.
           </p>
-          <AnimatedButton onClick={() => window.location.href='/contact'}>
+          <AnimatedButton onClick={() => window.location.href='/book-consultation'}>
             Book a Consultation
           </AnimatedButton>
         </div>

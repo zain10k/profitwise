@@ -120,11 +120,11 @@ export default function Home() {
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-1">
             {[
               { name: "Consumer Products", img: "https://images.unsplash.com/photo-1556740738-b6a63e27c4df?q=80&w=2070", desc: "Retail, Fashion, FMCG" },
-              { name: "Financial Services", img: "https://images.unsplash.com/photo-1565514020176-87ac76427013?q=80&w=2071", desc: "Banking, Insurance, Fintech" },
+              { name: "Financial Services", img: "https://images.unsplash.com/photo-1559526324-4b87b5e36e44?q=80&w=2071", desc: "Banking, Insurance, Fintech" },
               { name: "Industrials", img: "https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?q=80&w=2070", desc: "Manufacturing, Logistics" },
               { name: "Healthcare", img: "https://images.unsplash.com/photo-1516549655169-df83a0774514?q=80&w=2070", desc: "Pharma, MedTech, Providers" },
               { name: "Technology", img: "https://images.unsplash.com/photo-1519389950473-47ba0277781c?q=80&w=2070", desc: "Software, Media, Telecom" },
-              { name: "Energy", img: "https://images.unsplash.com/photo-1473341304170-5799a233adb2?q=80&w=2069", desc: "Oil & Gas, Renewables, Utilities" }
+              { name: "Energy", img: "https://images.unsplash.com/photo-1466611653911-95081537e5b7?q=80&w=2070", desc: "Oil & Gas, Renewables, Utilities" }
             ].map((ind, i) => (
               <Link to="/industries" key={i} className="group relative h-80 overflow-hidden block">
                 <img 

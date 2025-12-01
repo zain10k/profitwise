@@ -17,7 +17,7 @@ const INDUSTRY_DATA: Record<string, any> = {
   },
   'financial-services': {
     title: "Financial Services",
-    heroImage: "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?q=80&w=2070",
+    heroImage: "https://images.unsplash.com/photo-1559526324-4b87b5e36e44?q=80&w=2071&auto=format&fit=crop",
     subtitle: "Resilience and innovation in a regulated market.",
     content: "The financial sector is undergoing a fundamental restructuring driven by fintech challengers and changing regulatory landscapes. We assist banks, insurers, and asset managers in modernizing their legacy infrastructure and exploring new revenue streams.",
     stats: [
@@ -65,7 +65,7 @@ const INDUSTRY_DATA: Record<string, any> = {
   },
   'energy': {
     title: "Energy & Sustainability",
-    heroImage: "https://images.unsplash.com/photo-1473341304170-5799a233adb2?q=80&w=2069",
+    heroImage: "https://images.unsplash.com/photo-1466611653911-95081537e5b7?q=80&w=2070&auto=format&fit=crop",
     subtitle: "Powering the transition to a net-zero future.",
     content: "The energy transition is the defining challenge of our time. We guide energy majors and utilities in diversifying their portfolios, investing in renewables, and operationalizing their decarbonization commitments.",
     stats: [
@@ -143,7 +143,7 @@ export default function IndustryDetail() {
               ))}
             </div>
 
-            <AnimatedButton onClick={() => window.location.href='/contact'}>
+            <AnimatedButton onClick={() => window.location.href='/book-consultation'}>
               Consult Our Experts
             </AnimatedButton>
           </div>

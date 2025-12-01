@@ -58,8 +58,8 @@ const navStructure = [
     path: '/careers',
     items: [
       { label: 'Why Join Us', path: '/careers' },
-      { label: 'Open Roles', path: '/careers' },
-      { label: 'Life at ProfitWise', path: '/careers' },
+      { label: 'Open Roles', path: '/careers/roles' },
+      { label: 'Life at ProfitWise', path: '/careers/life' },
     ]
   },
   { 
@@ -108,7 +108,7 @@ export default function Layout({ children }: LayoutProps) {
   const headerHeight = isScrolled ? '4.5rem' : '6rem'
 
   return (
-    <div className="relative min-h-screen overflow-x-hidden bg-pw-bg text-pw-text selection:bg-pw-primary/30 selection:text-white">
+    <div className="relative min-h-screen overflow-x-hidden bg-pw-bg text-pw-text selection:bg-pw-primary/30 selection:text-white font-sans antialiased">
       <StaticBackground />
       
       <motion.nav
@@ -161,12 +161,12 @@ export default function Layout({ children }: LayoutProps) {
                     basePath={item.path}
                   />
                 ) : (
-                  <NavButton
+                <NavButton
                     key={item.path}
                     to={item.path || '/'}
                     label={item.label}
                     isActive={location.pathname === item.path}
-                  />
+                />
                 )
               ))}
               
@@ -176,17 +176,10 @@ export default function Layout({ children }: LayoutProps) {
                 whileTap={{ scale: 0.95 }}
                 className="ml-4 pl-4 border-l border-white/10 flex items-center gap-4"
               >
-                {/* Search Icon Placeholder */}
-                <button className="text-pw-text-muted hover:text-pw-primary transition-colors">
-                  <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
-                  </svg>
-                </button>
-
                 <Link
                   to="/contact"
                   onClick={() => handleNavClick('/contact')}
-                  className="px-5 py-2 rounded-full bg-pw-primary text-pw-bg-dark text-xs font-bold uppercase tracking-wider hover:bg-pw-primary-light transition-colors shadow-lg shadow-pw-primary/20"
+                  className="px-6 py-2.5 rounded-full bg-pw-primary text-pw-bg-dark text-xs font-bold uppercase tracking-wider hover:bg-pw-primary-light transition-colors shadow-lg shadow-pw-primary/20"
                 >
                   Get Started
                 </Link>
@@ -203,11 +196,12 @@ export default function Layout({ children }: LayoutProps) {
         </div>
       </motion.nav>
       
-      <main className="relative z-10 pt-24">
+      <main className="relative z-10 pt-24 min-h-[calc(100vh-80px)] flex flex-col">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5, delay: 0.2 }}
+          className="flex-grow"
         >
           {children}
         </motion.div>

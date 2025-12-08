@@ -19,14 +19,12 @@ const navStructure = [
     label: 'Capabilities', 
     path: '/services',
     items: [
-      { label: 'Strategy & Business Planning', path: '/services/strategy-business-planning' },
-      { label: 'Operations & Process Improvement', path: '/services/operations-process-improvement' },
-      { label: 'HR & People Development', path: '/services/hr-people-development' },
-      { label: 'Market Research & Growth', path: '/services/market-research-growth' },
-      { label: 'Digital Transformation & Technology', path: '/services/digital-transformation-technology' },
-      { label: 'Change Management & Transformation', path: '/services/change-management-transformation' },
-      { label: 'Marketing Consultancy', path: '/services/marketing-consultancy' },
-      { label: 'Sustainability & ESG', path: '/services/sustainability-esg' },
+      { label: 'Strategy Solutions', path: '/services/strategy-solutions' },
+      { label: 'Digital Transformation', path: '/services/digital-transformation' },
+      { label: 'Data & Analytics', path: '/services/data-analytics' },
+      { label: 'Marketing Growth', path: '/services/marketing-growth' },
+      { label: 'Mergers & Acquisitions', path: '/services/mergers-acquisitions' },
+      { label: 'Sustainability', path: '/services/sustainability' },
     ]
   },
   { 

@@ -74,7 +74,7 @@ export default function Industries() {
               />
               
               {/* Overlay */}
-              <div className="absolute inset-0 bg-pw-bg-dark/80 group-hover:bg-pw-bg-dark/60 transition-colors" />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-pw-bg-dark/50 to-pw-bg-dark/20 group-hover:via-pw-bg-dark/40 transition-all duration-500" />
               
               {/* Content */}
               <div className="absolute inset-0 p-8 flex flex-col justify-end">

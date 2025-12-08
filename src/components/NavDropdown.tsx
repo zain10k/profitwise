@@ -82,25 +82,35 @@ export default function NavDropdown({ label, items, basePath }: NavDropdownProps
       <AnimatePresence>
         {isOpen && (
           <motion.div
-            initial={{ opacity: 0, y: 10 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: 10 }}
-            transition={{ duration: 0.2 }}
-            className="absolute top-full left-0 w-56 bg-black/98 backdrop-blur-md border border-white/20 rounded-xl overflow-hidden shadow-2xl py-2"
+            initial={{ opacity: 0, y: 12, x: "-50%" }}
+            animate={{ opacity: 1, y: 0, x: "-50%" }}
+            exit={{ opacity: 0, y: 10, x: "-50%" }}
+            transition={{ duration: 0.18 }}
+            className="absolute left-1/2 top-full z-20 min-w-[220px] rounded-xl border border-white/10 mt-2 overflow-hidden ring-1 ring-black/5 backdrop-blur-xl bg-black/80 shadow-2xl"
+            style={{
+              boxShadow: "0 10px 40px -10px rgba(212, 160, 55, 0.2)",
+            }}
           >
-            {items.map((item) => (
-              <Link
-                key={item.path}
-                to={item.path}
-                className={`block px-6 py-3 text-base font-medium transition-colors hover:bg-white/10 ${
-                  location.pathname === item.path 
-                    ? 'text-pw-primary font-bold' 
-                    : 'text-pw-primary hover:text-pw-primary-light'
-                }`}
-              >
-                {item.label}
-              </Link>
-            ))}
+            <div className="py-1.5 px-1.5 flex flex-col">
+              {items.map((item) => (
+                <Link
+                  key={item.path}
+                  to={item.path}
+                  className={`
+                    relative block px-4 py-2.5 text-sm rounded-lg
+                    font-medium tracking-wide
+                    transition-all duration-200
+                    ${
+                      location.pathname === item.path
+                        ? 'text-pw-primary bg-white/10'
+                        : 'text-gray-300 hover:text-white hover:bg-white/5'
+                    }
+                  `}
+                >
+                  {item.label}
+                </Link>
+              ))}
+            </div>
           </motion.div>
         )}
       </AnimatePresence>

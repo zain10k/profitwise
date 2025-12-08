@@ -12,9 +12,9 @@ export default function Home() {
             <img 
               src="https://images.unsplash.com/photo-1497366216548-37526070297c?q=80&w=2069&auto=format&fit=crop" 
               alt="Corporate Architecture" 
-              className="w-full h-full object-cover opacity-40"
+              className="w-full h-full object-cover"
             />
-            <div className="absolute inset-0 bg-gradient-to-r from-pw-bg-dark via-pw-bg-dark/80 to-transparent" />
+            <div className="absolute inset-0 bg-gradient-to-r from-pw-bg-dark/60 via-pw-bg-dark/40 to-transparent" />
         </div>
 
         <div className="max-w-7xl w-full mx-auto relative z-10 text-center md:text-left">
@@ -47,7 +47,7 @@ export default function Home() {
       </div>
 
       {/* What's New / Insights Grid (Simon-Kucher Style) */}
-      <div className="bg-pw-bg-dark py-24 border-t border-white/5">
+      <div className="bg-transparent py-24 border-t border-white/5">
         <div className="max-w-7xl mx-auto px-6">
           <div className="flex justify-between items-end mb-12">
             <div>
@@ -108,7 +108,7 @@ export default function Home() {
       </div>
 
       {/* Industries We Serve - "Our Industries" Block */}
-      <div className="py-24 px-6 bg-pw-bg">
+      <div className="py-24 px-6 bg-transparent">
         <div className="max-w-7xl mx-auto">
           <div className="mb-16 text-center md:text-left">
             <h2 className="text-4xl font-bold text-white mb-6">Industries We Serve</h2>
@@ -192,9 +192,9 @@ export default function Home() {
              <img 
               src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?q=80&w=2070" 
               alt="Team" 
-              className="w-full h-full object-cover opacity-20 grayscale"
+              className="w-full h-full object-cover"
             />
-             <div className="absolute inset-0 bg-pw-bg-dark/90" />
+             <div className="absolute inset-0 bg-pw-bg-dark/40" />
         </div>
         
         <div className="relative z-10 max-w-4xl mx-auto">

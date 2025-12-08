@@ -5,39 +5,51 @@ import AnimatedButton from '../components/AnimatedButton'
 // Matches the routes defined in Layout.tsx / App.tsx
 const SERVICES = [
   {
-    id: 'strategy-solutions',
-    title: "Strategy Solutions",
-    description: "Build future-focused roadmaps that drive sustainable growth.",
+    id: 'strategy-business-planning',
+    title: "Strategy & Business Planning",
+    description: "Create clear, actionable and evidence-based strategies that guide every major decision.",
     image: "https://images.unsplash.com/photo-1552664730-d307ca884978?q=80&w=2070"
   },
   {
-    id: 'digital-transformation',
-    title: "Digital Transformation",
-    description: "Modernize legacy systems and adopt AI-driven workflows.",
-    image: "https://images.unsplash.com/photo-1519389950473-47ba0277781c?q=80&w=2070"
-  },
-  {
-    id: 'data-analytics',
-    title: "Data & Analytics",
-    description: "Turn raw information into predictive intelligence.",
-    image: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=2070"
-  },
-  {
-    id: 'marketing-growth',
-    title: "Marketing & Growth",
-    description: "Optimize customer acquisition and retention strategies.",
+    id: 'operations-process-improvement',
+    title: "Operations & Process Improvement",
+    description: "Redesign processes, eliminate inefficiencies and operate at optimal performance.",
     image: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?q=80&w=2015"
   },
   {
-    id: 'mergers-acquisitions',
-    title: "Mergers & Acquisitions",
-    description: "Maximize value throughout the entire deal lifecycle.",
+    id: 'hr-people-development',
+    title: "HR & People Development",
+    description: "Build strong organisational cultures where staff feel valued, supported and equipped to excel.",
+    image: "https://images.unsplash.com/photo-1521737604893-d14cc237f11d?q=80&w=2084"
+  },
+  {
+    id: 'market-research-growth',
+    title: "Market Research & Growth",
+    description: "Clear insights that drive successful expansion and identify new revenue streams.",
+    image: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=2070"
+  },
+  {
+    id: 'digital-transformation-technology',
+    title: "Digital Transformation & Technology",
+    description: "Select and implement solutions that accelerate performance and enhance customer experience.",
+    image: "https://images.unsplash.com/photo-1519389950473-47ba0277781c?q=80&w=2070"
+  },
+  {
+    id: 'change-management-transformation',
+    title: "Change Management & Transformation",
+    description: "Ensure that change is smooth, strategic and successful.",
     image: "https://images.unsplash.com/photo-1507679799987-c73779587ccf?q=80&w=2071"
   },
   {
-    id: 'sustainability',
-    title: "Sustainability",
-    description: "Navigate the transition to net-zero while maintaining profitability.",
+    id: 'marketing-consultancy',
+    title: "Marketing Consultancy",
+    description: "Build powerful brands, reach new customers and accelerate growth.",
+    image: "https://images.unsplash.com/photo-1551434678-e076c223a692?q=80&w=2070"
+  },
+  {
+    id: 'sustainability-esg',
+    title: "Sustainability & ESG",
+    description: "Embed responsible practices into every level of operations for long-term growth and resilience.",
     image: "https://images.unsplash.com/photo-1466611653911-95081537e5b7?q=80&w=2070&auto=format&fit=crop"
   }
 ]
@@ -104,7 +116,7 @@ export default function Services() {
         <div className="mt-24 text-center bg-pw-glass border border-pw-glass-border rounded-3xl p-12">
           <h2 className="text-3xl font-bold text-white mb-4">Hello results.</h2>
           <p className="text-lg text-pw-text-muted mb-8">
-            We’ll solve your business challenges fast.
+            We'll solve your business challenges fast.
           </p>
           <AnimatedButton onClick={() => window.location.href='/book-consultation'}>
             Book a Consultation

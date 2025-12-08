@@ -20,8 +20,8 @@
   --pw-text-subtle: #94a3b8;   /* Darker Grey */
   
   /* Backgrounds - Deep Espresso/Dark Chocolate */
-  --pw-bg: #16110d;            /* Rich Dark Brown/Black */
-  --pw-bg-dark: #0a0806;       /* Almost Black */
+  --pw-bg: #3d3630;            /* Much Brighter Dark Brown */
+  --pw-bg-dark: #2f2a25;       /* Much Brighter Dark */
   
   /* Glass Effects */
   --pw-glass: rgba(30, 25, 20, 0.7);         /* Warm dark glass */

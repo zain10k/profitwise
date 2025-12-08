@@ -86,16 +86,16 @@ export default function NavDropdown({ label, items, basePath }: NavDropdownProps
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: 10 }}
             transition={{ duration: 0.2 }}
-            className="absolute top-full left-0 w-56 bg-pw-bg-dark/95 backdrop-blur-md border border-pw-glass-border rounded-xl overflow-hidden shadow-2xl py-2"
+            className="absolute top-full left-0 w-56 bg-black/98 backdrop-blur-md border border-white/20 rounded-xl overflow-hidden shadow-2xl py-2"
           >
             {items.map((item) => (
               <Link
                 key={item.path}
                 to={item.path}
-                className={`block px-6 py-3 text-sm transition-colors hover:bg-pw-glass-light ${
+                className={`block px-6 py-3 text-base font-medium transition-colors hover:bg-white/10 ${
                   location.pathname === item.path 
-                    ? 'text-pw-primary font-semibold' 
-                    : 'text-pw-text-muted hover:text-white'
+                    ? 'text-pw-primary font-bold' 
+                    : 'text-pw-primary hover:text-pw-primary-light'
                 }`}
               >
                 {item.label}

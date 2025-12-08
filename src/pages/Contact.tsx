@@ -14,7 +14,7 @@ const contactMethods = [
   {
     icon: '📧',
     title: 'Email Address',
-    value: 'hello@profitwise.com',
+    value: 'info@profitwiseconsultants.com',
     desc: 'Send us an email anytime.',
     link: null,
   },

@@ -21,6 +21,7 @@ import PrivacyPolicy from './pages/PrivacyPolicy'
 import TermsOfService from './pages/TermsOfService'
 import CookieSettings from './pages/CookieSettings'
 import BookConsultation from './pages/BookConsultation'
+import JobApplication from './pages/JobApplication'
 import Layout from './components/Layout'
 
 function App() {
@@ -40,6 +41,7 @@ function App() {
 
         <Route path="/contact" element={<Contact />} />
         <Route path="/book-consultation" element={<BookConsultation />} />
+        <Route path="/apply" element={<JobApplication />} />
         <Route path="/faq" element={<FAQ />} />
         <Route path="/resources" element={<Resources />} />
         <Route path="/testimonials" element={<Testimonials />} />

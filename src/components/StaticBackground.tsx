@@ -17,20 +17,20 @@ export default function StaticBackground() {
         <img 
           src={BACKGROUND_IMAGE} 
           alt="Modern Corporate Architecture"
-          className="w-full h-full object-cover opacity-40"
+          className="w-full h-full object-cover opacity-75"
         />
       </motion.div>
       
       {/* Overlays for Texture and Readability */}
       
       {/* 1. Base Darkener - Ensures text pops */}
-      <div className="absolute inset-0 bg-pw-bg-dark/80" />
+      <div className="absolute inset-0 bg-pw-bg-dark/30" />
       
       {/* 2. Gold/Warm Tint - Subtle gradient to tie in brand colors */}
       <div className="absolute inset-0 bg-gradient-to-tr from-pw-bg-dark via-transparent to-pw-primary/10 mix-blend-overlay" />
       
       {/* 3. Vignette - Focuses attention to center */}
-      <div className="absolute inset-0 bg-radial-gradient-to-t from-pw-bg-dark/90 via-transparent to-transparent" />
+      <div className="absolute inset-0 bg-radial-gradient-to-t from-pw-bg-dark/40 via-transparent to-transparent" />
 
       {/* 4. Cinematic Grain - Adds professional polish */}
       <div className="absolute inset-0 opacity-[0.04] pointer-events-none mix-blend-overlay"

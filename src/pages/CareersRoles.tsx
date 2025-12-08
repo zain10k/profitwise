@@ -1,34 +1,126 @@
-import { motion } from 'framer-motion'
+import { motion, AnimatePresence } from 'framer-motion'
+import { useState } from 'react'
 import AnimatedButton from '../components/AnimatedButton'
 
 const roles = [
   {
-    title: "Strategy Consultant",
-    location: "New York, NY",
+    title: "Intelligence Analyst",
+    location: "Hybrid / On-site",
     type: "Full-time",
-    dept: "Strategy"
+    salary: "Competitive + Performance Bonus",
+    dept: "Intelligence & Analysis",
+    expanded: false,
+    about: "At Profitwise, we are a growing consultancy and solutions-driven startup focused on helping businesses operate smarter through insight, technology, and strategic guidance. We support organisations in identifying opportunities, managing risks, and making informed decisions, all while strengthening our own internal capabilities as we scale.",
+    overview: "As an Intelligence Analyst, you will gather and analyse information that supports strategic planning for our clients and the company itself. You will monitor market developments, assess risks, and prepare reports that guide our decision-making and service delivery. This role is ideal for someone curious, analytical, and detail-oriented — someone who enjoys turning information into meaningful insights that drive growth and value.",
+    responsibilities: [
+      "Collect and organise data from internal systems, client information, market research, and external sources.",
+      "Analyse trends, risks, competitor activity, and industry behaviour to support strategic decisions for both the company and its clients.",
+      "Prepare clear intelligence briefs, insights, and reports tailored for internal teams as well as client projects.",
+      "Monitor industry news, regulatory updates, and market events that may impact client operations or the company's growth strategy.",
+      "Support risk assessments by identifying potential threats, vulnerabilities, and opportunities for clients and the business.",
+      "Assist with forecasting and scenario planning to help clients and the company prepare for future developments.",
+      "Work closely with management to guide internal planning, service improvement, and the development of new business offerings.",
+      "Use CRM systems, dashboards, and research tools to organise information, track findings, and support client deliverables.",
+      "Ensure all intelligence work is accurate, confidential, and aligned with the needs of both the business and its clients."
+    ],
+    qualifications: [
+      "Strong analytical, research, and problem-solving skills.",
+      "Ability to interpret data and identify trends or patterns.",
+      "Clear written and verbal communication, especially for reporting and presentations.",
+      "Comfortable using digital tools such as Excel, dashboards, or research platforms.",
+      "High attention to detail and the ability to manage and organise large amounts of information.",
+      "Understanding of business, risk, or market analysis (can be developed on the job).",
+      "Ability to work independently and handle multiple tasks with accuracy.",
+      "A degree in Business, International Management, Engineering, Technology, Data Analysis, or a related field."
+    ],
+    benefits: [
+      "Competitive salary with performance-based bonuses.",
+      "A chance to contribute directly to a fast-growing startup where your work has visible impact.",
+      "Opportunities to advance into senior analysis, strategy, or service development roles.",
+      "Flexible working options (remote/hybrid).",
+      "A supportive and collaborative work environment.",
+      "Involvement in shaping new intelligence services, tools, and internal systems."
+    ]
   },
   {
-    title: "Data Scientist",
+    title: "Application Developer Intern (Associate Level)",
+    location: "Remote / Hybrid",
+    type: "Internship (Part-time or Full-time)",
+    salary: "Internship",
+    dept: "Technology & Development",
+    expanded: false,
+    about: "We are looking for a motivated and detail-oriented Associate Application Developer Intern to join our development team. This role is ideal for students or early-career developers who want hands-on experience working on real projects for both internal company systems and external client applications. You will work alongside experienced developers and project managers to build, enhance, and support a variety of software solutions.",
+    overview: null,
+    responsibilities: [
+      "Company Projects: Support development of internal applications, tools, dashboards, and automated workflows",
+      "Company Projects: Assist in building new product features and enhancing existing internal systems",
+      "Company Projects: Contribute to UI/UX improvements for company platforms",
+      "Client Services: Participate in developing client applications and technical solutions",
+      "Client Services: Help gather client requirements and implement requested features",
+      "Client Services: Assist with debugging, testing, and delivering updates for client-facing projects",
+      "Client Services: Communicate with project leads to understand client needs and timelines",
+      "Client Services: Contribute to documentation for client deliverables",
+      "General: Write clean, modular, and maintainable code",
+      "General: Collaborate with developers, designers, and project managers",
+      "General: Participate in code reviews, sprint planning, and daily stand-ups",
+      "General: Troubleshoot and resolve issues in both internal and client systems"
+    ],
+    qualifications: [
+      "Required: Basic knowledge of programming languages (JavaScript, Python, Java, or similar)",
+      "Required: Understanding of web development (HTML, CSS, APIs, or frameworks)",
+      "Required: Problem-solving mindset and eagerness to learn",
+      "Required: Ability to work in a collaborative team environment",
+      "Required: Good communication and documentation skills",
+      "Preferred: Familiarity with React, Node.js, or any modern framework",
+      "Preferred: Experience with Git or version control",
+      "Preferred: Basic UI/UX understanding",
+      "Preferred: Interest in automation or full-stack development"
+    ],
+    benefits: [
+      "Hands-on experience with real-world client and company projects",
+      "Mentorship from experienced developers and team leads",
+      "Opportunity to build a strong project portfolio",
+      "Flexible work schedule (student-friendly)",
+      "Exposure to full development lifecycle—planning to deployment",
+      "Letter of recommendation and potential full-time opportunity based on performance"
+    ]
+  },
+  {
+    title: "Advertising & Marketing Associate",
     location: "London, UK",
     type: "Full-time",
-    dept: "Analytics"
-  },
-  {
-    title: "Digital Transformation Manager",
-    location: "Singapore",
-    type: "Full-time",
-    dept: "Digital"
-  },
-  {
-    title: "Associate Consultant",
-    location: "Remote / Hybrid",
-    type: "Internship",
-    dept: "Generalist"
+    salary: null,
+    dept: "Marketing & Advertising",
+    expanded: false,
+    about: null,
+    overview: "We are seeking a strategic and hands-on Advertising & Marketing Associate to drive our campaigns. You will take the lead on client-facing projects while supporting Visionary's internal brand growth.",
+    responsibilities: [
+      "Develop marketing strategies & campaigns",
+      "Manage paid advertising (Google/Meta)",
+      "Conduct market research & analysis",
+      "Oversee social media & content",
+      "Analyze performance & report to clients"
+    ],
+    qualifications: [
+      "Master's degree in relevant field",
+      "Experience in digital marketing/ads",
+      "Strong analytical & creative skills",
+      "Excellent communication skills",
+      "Proactive & organized mindset"
+    ],
+    benefits: [
+      "Ideally positioned for someone who wants to blend strategy with execution and see the direct impact of their work on client success."
+    ]
   }
 ]
 
 export default function CareersRoles() {
+  const [expandedIndex, setExpandedIndex] = useState<number | null>(null)
+
+  const toggleExpand = (index: number) => {
+    setExpandedIndex(expandedIndex === index ? null : index)
+  }
+
   return (
     <div className="min-h-screen py-20 px-6">
       <div className="max-w-7xl mx-auto">
@@ -52,21 +144,130 @@ export default function CareersRoles() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ delay: i * 0.1 }}
-              className="bg-pw-glass border border-pw-glass-border p-8 rounded-2xl flex flex-col md:flex-row md:items-center justify-between hover:border-pw-primary transition-colors cursor-pointer group"
+              className="bg-pw-glass border border-pw-glass-border rounded-2xl overflow-hidden hover:border-pw-primary transition-colors"
             >
-              <div>
-                <h3 className="text-2xl font-bold text-white group-hover:text-pw-primary transition-colors mb-2">{role.title}</h3>
-                <div className="flex gap-4 text-sm text-pw-text-muted">
-                  <span className="bg-white/5 px-3 py-1 rounded-full">{role.dept}</span>
-                  <span className="bg-white/5 px-3 py-1 rounded-full">{role.location}</span>
-                  <span className="bg-white/5 px-3 py-1 rounded-full">{role.type}</span>
+              {/* Job Header - Always Visible */}
+              <div 
+                className="p-8 cursor-pointer"
+                onClick={() => toggleExpand(i)}
+              >
+                <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
+                  <div className="flex-1">
+                    <h3 className="text-2xl font-bold text-white mb-3">{role.title}</h3>
+                    <div className="flex flex-wrap gap-3 text-sm text-pw-text-muted">
+                      <span className="bg-white/5 px-3 py-1 rounded-full">{role.dept}</span>
+                      <span className="bg-white/5 px-3 py-1 rounded-full">{role.location}</span>
+                      <span className="bg-white/5 px-3 py-1 rounded-full">{role.type}</span>
+                      {role.salary && role.salary !== "Internship" && (
+                        <span className="bg-white/5 px-3 py-1 rounded-full">{role.salary}</span>
+                      )}
+                    </div>
+                  </div>
+                  <motion.div
+                    animate={{ rotate: expandedIndex === i ? 180 : 0 }}
+                    transition={{ duration: 0.3 }}
+                    className="text-pw-primary text-2xl flex-shrink-0"
+                  >
+                    ▼
+                  </motion.div>
                 </div>
               </div>
-              <div className="mt-6 md:mt-0">
-                <AnimatedButton variant="outline" className="text-sm">
-                  View Details
-                </AnimatedButton>
-              </div>
+
+              {/* Expanded Details */}
+              <AnimatePresence>
+                {expandedIndex === i && (
+                  <motion.div
+                    initial={{ height: 0, opacity: 0 }}
+                    animate={{ height: 'auto', opacity: 1 }}
+                    exit={{ height: 0, opacity: 0 }}
+                    transition={{ duration: 0.3 }}
+                    className="overflow-hidden"
+                  >
+                    <div className="px-8 pb-8 border-t border-white/10 pt-8 space-y-8">
+                      {/* About Us / About the Role */}
+                      {role.about && (
+                        <div>
+                          <h4 className="text-xl font-bold text-white mb-3">
+                            {role.overview ? "About Us" : "About the Role"}
+                          </h4>
+                          <p className="text-pw-text-muted leading-relaxed">{role.about}</p>
+                        </div>
+                      )}
+
+                      {/* Role Overview */}
+                      {role.overview && (
+                        <div>
+                          <h4 className="text-xl font-bold text-white mb-3">Role Overview</h4>
+                          <p className="text-pw-text-muted leading-relaxed">{role.overview}</p>
+                        </div>
+                      )}
+
+                      {/* Key Responsibilities */}
+                      <div>
+                        <h4 className="text-xl font-bold text-white mb-4">Key Responsibilities</h4>
+                        <ul className="space-y-2">
+                          {role.responsibilities.map((responsibility, idx) => (
+                            <li key={idx} className="text-pw-text-muted leading-relaxed flex items-start">
+                              <span className="text-pw-primary mr-2 mt-1">•</span>
+                              <span>{responsibility}</span>
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+
+                      {/* Skills & Qualifications / Requirements */}
+                      <div>
+                        <h4 className="text-xl font-bold text-white mb-4">
+                          {role.qualifications.some(q => q.includes("Master's degree")) ? "Requirements" : "Skills & Qualifications"}
+                        </h4>
+                        <ul className="space-y-2">
+                          {role.qualifications.map((qualification, idx) => {
+                            const isPreferred = qualification.startsWith("Preferred:");
+                            const isRequired = qualification.startsWith("Required:");
+                            const text = qualification.replace(/^(Required:|Preferred:)\s*/, "");
+                            return (
+                              <li key={idx} className={`leading-relaxed flex items-start ${isPreferred ? 'text-pw-text-subtle' : 'text-pw-text-muted'}`}>
+                                <span className="text-pw-primary mr-2 mt-1">•</span>
+                                <span>
+                                  {isRequired && <span className="font-semibold">Required: </span>}
+                                  {isPreferred && <span className="font-semibold">Preferred: </span>}
+                                  {text}
+                                </span>
+                              </li>
+                            );
+                          })}
+                        </ul>
+                      </div>
+
+                      {/* What We Offer / Why This Role? */}
+                      <div>
+                        <h4 className="text-xl font-bold text-white mb-4">
+                          {role.benefits.length === 1 && role.benefits[0].includes("Ideally positioned") ? "Why This Role?" : "What We Offer"}
+                        </h4>
+                        {role.benefits.length === 1 && role.benefits[0].includes("Ideally positioned") ? (
+                          <p className="text-pw-text-muted leading-relaxed">{role.benefits[0]}</p>
+                        ) : (
+                          <ul className="space-y-2">
+                            {role.benefits.map((benefit, idx) => (
+                              <li key={idx} className="text-pw-text-muted leading-relaxed flex items-start">
+                                <span className="text-pw-primary mr-2 mt-1">•</span>
+                                <span>{benefit}</span>
+                              </li>
+                            ))}
+                          </ul>
+                        )}
+                      </div>
+
+                      {/* Apply Button */}
+                      <div className="pt-4">
+                        <AnimatedButton onClick={() => window.location.href=`/apply?position=${encodeURIComponent(role.title)}`}>
+                          Apply for this Position
+                        </AnimatedButton>
+                      </div>
+                    </div>
+                  </motion.div>
+                )}
+              </AnimatePresence>
             </motion.div>
           ))}
         </div>
@@ -76,7 +277,7 @@ export default function CareersRoles() {
           <p className="text-pw-text-muted mb-8">
             We are always looking for talented individuals. Send us your resume and we'll keep it on file.
           </p>
-          <AnimatedButton onClick={() => window.location.href='/contact'}>
+          <AnimatedButton onClick={() => window.location.href='/apply?position=General Application'}>
             Send General Application
           </AnimatedButton>
         </div>
@@ -84,4 +285,3 @@ export default function CareersRoles() {
     </div>
   )
 }
-

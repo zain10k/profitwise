@@ -52,7 +52,7 @@ const faqs = [
     questions: [
       {
         question: 'How do I get in touch with ProfitWise?',
-        answer: 'You can reach us by email at hello@profitwise.com, call us at +44 (0) 20 8150 1689, or visit our office at Unit 6A, Firtree House, 4 Creek Road, IG11 0JH. Alternatively, use our contact form to send a detailed message, and we\'ll respond promptly to discuss your needs.'
+        answer: 'You can reach us by email at info@profitwiseconsultants.com, call us at +44 (0) 20 8150 1689, or visit our office at Unit 6A, Firtree House, 4 Creek Road, IG11 0JH. Alternatively, use our contact form to send a detailed message, and we\'ll respond promptly to discuss your needs.'
       },
       {
         question: 'What happens after I contact you?',

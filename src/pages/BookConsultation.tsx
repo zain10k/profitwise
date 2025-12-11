@@ -19,15 +19,6 @@ export default function BookConsultation() {
     setSelectedDate(e.target.value)
   }
 
-  const handleFormSubmit = (e: React.FormEvent) => {
-    // This handles the visual step transition only, the actual submission happens via Formspree
-    if (step === 2) {
-        // We don't prevent default here because Formspree's handleSubmit handles it
-        // But we need to wrap it to update our UI state
-        handleSubmit(e)
-    }
-  }
-
   if (state.succeeded) {
     return (
         <div className="min-h-screen pt-32 px-6 pb-20 flex items-center justify-center">
@@ -126,7 +117,7 @@ export default function BookConsultation() {
           )}
 
           {step === 2 && (
-            <form onSubmit={handleSubmit} className="space-y-6">
+            <form onSubmit={(e) => handleSubmit(e as React.FormEvent<HTMLFormElement>)} className="space-y-6">
               <h3 className="text-2xl font-bold text-white mb-6">2. Your Details</h3>
               
               {/* Hidden inputs for custom data */}

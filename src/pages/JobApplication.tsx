@@ -74,6 +74,8 @@ export default function JobApplication() {
   useEffect(() => {
     if (state.errors) {
       console.error('Formspree submission error:', state.errors)
+      // Log the error object to see the structure
+      console.error('Error details:', JSON.stringify(state.errors, null, 2))
     }
   }, [state.errors])
 
@@ -153,7 +155,15 @@ export default function JobApplication() {
                   </div>
                   <div className="flex-1">
                     <p className="text-red-400 font-medium mb-2">Failed to submit application. Please try again.</p>
-                    <p className="text-red-300 text-sm">An error occurred. Please check your connection and try again.</p>
+                    <p className="text-red-300 text-sm">
+                      Please check the browser console for error details. Common issues: email not verified, domain not whitelisted, or file size too large.
+                    </p>
+                    <details className="mt-2 text-xs text-red-300/80">
+                      <summary className="cursor-pointer">View error details</summary>
+                      <pre className="mt-2 p-2 bg-red-900/20 rounded overflow-auto text-xs">
+                        {JSON.stringify(state.errors, null, 2)}
+                      </pre>
+                    </details>
                   </div>
                 </motion.div>
               )}

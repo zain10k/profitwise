@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { motion } from 'framer-motion'
+import { motion, AnimatePresence } from 'framer-motion'
 import { useForm } from '@formspree/react'
 import AnimatedCard from '../components/AnimatedCard'
 import AnimatedButton from '../components/AnimatedButton'
@@ -45,7 +45,10 @@ export default function Contact() {
     return (
       <div className="min-h-screen px-6 py-20 flex items-center justify-center">
         <div className="max-w-2xl w-full">
-          <AnimatedCard className="!bg-pw-glass backdrop-blur-xl border border-pw-glass-border p-12 text-center">
+          <AnimatedCard className="!bg-pw-glass backdrop-blur-xl border border-green-500/50 p-12 text-center">
+            <div className="w-20 h-20 bg-green-500/20 rounded-full flex items-center justify-center mx-auto mb-6 border-2 border-green-500/50">
+              <span className="text-4xl text-green-400">✓</span>
+            </div>
             <h3 className="text-3xl font-bold text-white mb-4">Message Sent!</h3>
             <p className="text-pw-text-muted mb-8 leading-relaxed">
               Thank you for reaching out. We have received your inquiry and will be in touch shortly.
@@ -145,6 +148,43 @@ export default function Contact() {
             <AnimatedCard delay={0.2} variant="slideRight" className="h-full !bg-pw-glass backdrop-blur-xl border border-pw-glass-border">
               <form onSubmit={handleSubmit} className="p-8 md:p-12">
                 <h3 className="text-2xl font-bold mb-8 text-pw-text">Send a Message</h3>
+                
+                {/* Success Message Indicator */}
+                <AnimatePresence>
+                  {state.succeeded && (
+                    <motion.div
+                      initial={{ opacity: 0, y: -20 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      exit={{ opacity: 0, y: -20 }}
+                      className="mb-6 p-4 rounded-lg bg-green-500/20 border border-green-500/50 flex items-center gap-3"
+                    >
+                      <div className="w-6 h-6 rounded-full bg-green-500 flex items-center justify-center flex-shrink-0">
+                        <span className="text-white text-sm font-bold">✓</span>
+                      </div>
+                      <p className="text-green-400 font-medium">Form submitted successfully! Your message has been received.</p>
+                    </motion.div>
+                  )}
+                </AnimatePresence>
+
+                {/* Error Message Indicator */}
+                <AnimatePresence>
+                  {state.errors && (
+                    <motion.div
+                      initial={{ opacity: 0, y: -20 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      exit={{ opacity: 0, y: -20 }}
+                      className="mb-6 p-4 rounded-lg bg-red-500/20 border border-red-500/50 flex items-start gap-3"
+                    >
+                      <div className="w-6 h-6 rounded-full bg-red-500 flex items-center justify-center flex-shrink-0 mt-0.5">
+                        <span className="text-white text-sm font-bold">✕</span>
+                      </div>
+                      <div className="flex-1">
+                        <p className="text-red-400 font-medium mb-2">Failed to submit form. Please try again.</p>
+                        <p className="text-red-300 text-sm">An error occurred. Please check your connection and try again.</p>
+                      </div>
+                    </motion.div>
+                  )}
+                </AnimatePresence>
                 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
                   <div>

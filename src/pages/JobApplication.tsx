@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { motion } from 'framer-motion'
+import { motion, AnimatePresence } from 'framer-motion'
 import { useLocation, useNavigate } from 'react-router-dom'
 import AnimatedCard from '../components/AnimatedCard'
 import AnimatedButton from '../components/AnimatedButton'
@@ -31,6 +31,7 @@ export default function JobApplication() {
 
   const [isSubmitting, setIsSubmitting] = useState(false)
   const [cvFileName, setCvFileName] = useState('')
+  const [submitStatus, setSubmitStatus] = useState<'idle' | 'success' | 'error'>('idle')
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
     setFormData({
@@ -53,35 +54,48 @@ export default function JobApplication() {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
     setIsSubmitting(true)
+    setSubmitStatus('idle')
     
-    // Simulate form submission
-    await new Promise(resolve => setTimeout(resolve, 1500))
-    
-    console.log('Application submitted:', formData)
-    alert('Thank you for your application! We will review your submission and get back to you soon.')
-    
-    // Reset form
-    setFormData({
-      fullName: '',
-      email: '',
-      phone: '',
-      location: '',
-      eligibleToWork: '',
-      commutableDistance: '',
-      position: '',
-      hearAbout: '',
-      currentlyEmployed: '',
-      noticePeriod: '',
-      employmentType: '',
-      salaryExpectations: '',
-      whyWorkHere: '',
-      attractedToPosition: '',
-      companyValues: '',
-      lookingFor: '',
-      cv: null
-    })
-    setCvFileName('')
-    setIsSubmitting(false)
+    try {
+      // Simulate form submission
+      await new Promise(resolve => setTimeout(resolve, 1500))
+      
+      console.log('Application submitted:', formData)
+      
+      // Set success status
+      setSubmitStatus('success')
+      
+      // Reset form after showing success message
+      setTimeout(() => {
+        setFormData({
+          fullName: '',
+          email: '',
+          phone: '',
+          location: '',
+          eligibleToWork: '',
+          commutableDistance: '',
+          position: '',
+          hearAbout: '',
+          currentlyEmployed: '',
+          noticePeriod: '',
+          employmentType: '',
+          salaryExpectations: '',
+          whyWorkHere: '',
+          attractedToPosition: '',
+          companyValues: '',
+          lookingFor: '',
+          cv: null
+        })
+        setCvFileName('')
+        setSubmitStatus('idle')
+      }, 3000)
+    } catch (error) {
+      // Set error status
+      setSubmitStatus('error')
+      console.error('Error submitting application:', error)
+    } finally {
+      setIsSubmitting(false)
+    }
   }
 
   return (
@@ -101,6 +115,43 @@ export default function JobApplication() {
 
         <AnimatedCard delay={0.2} variant="slideUp" className="!bg-pw-glass backdrop-blur-xl border border-pw-glass-border">
           <form onSubmit={handleSubmit} className="p-8 md:p-12">
+            
+            {/* Success Message Indicator */}
+            <AnimatePresence>
+              {submitStatus === 'success' && (
+                <motion.div
+                  initial={{ opacity: 0, y: -20 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -20 }}
+                  className="mb-6 p-4 rounded-lg bg-green-500/20 border border-green-500/50 flex items-center gap-3"
+                >
+                  <div className="w-6 h-6 rounded-full bg-green-500 flex items-center justify-center flex-shrink-0">
+                    <span className="text-white text-sm font-bold">✓</span>
+                  </div>
+                  <p className="text-green-400 font-medium">Application submitted successfully! We will review your submission and get back to you soon.</p>
+                </motion.div>
+              )}
+            </AnimatePresence>
+
+            {/* Error Message Indicator */}
+            <AnimatePresence>
+              {submitStatus === 'error' && (
+                <motion.div
+                  initial={{ opacity: 0, y: -20 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -20 }}
+                  className="mb-6 p-4 rounded-lg bg-red-500/20 border border-red-500/50 flex items-start gap-3"
+                >
+                  <div className="w-6 h-6 rounded-full bg-red-500 flex items-center justify-center flex-shrink-0 mt-0.5">
+                    <span className="text-white text-sm font-bold">✕</span>
+                  </div>
+                  <div className="flex-1">
+                    <p className="text-red-400 font-medium mb-2">Failed to submit application. Please try again.</p>
+                    <p className="text-red-300 text-sm">An error occurred. Please check your connection and try again.</p>
+                  </div>
+                </motion.div>
+              )}
+            </AnimatePresence>
             
             {/* Personal Information Section */}
             <div className="mb-12">

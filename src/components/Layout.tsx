@@ -80,6 +80,7 @@ const navStructure = [
 export default function Layout({ children }: LayoutProps) {
   const location = useLocation()
   const [isScrolled, setIsScrolled] = useState(false)
+  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false)
 
   // Update header background on scroll
   useEffect(() => {
@@ -95,18 +96,20 @@ export default function Layout({ children }: LayoutProps) {
     if (!location.hash) {
       window.scrollTo({ top: 0, behavior: 'smooth' })
     }
+    setIsMobileMenuOpen(false)
   }, [location.pathname, location.hash])
 
   const handleNavClick = (path: string) => {
     if (location.pathname === path && !path.includes('#')) {
       window.scrollTo({ top: 0, behavior: 'smooth' })
     }
+    setIsMobileMenuOpen(false)
   }
 
   // Dynamic header styling based on scroll state
-  const headerBackground = isScrolled ? 'rgba(10, 8, 6, 0.95)' : 'transparent'
-  const headerBorder = isScrolled ? 'rgba(255, 255, 255, 0.08)' : 'transparent'
-  const headerBackdrop = isScrolled ? 'blur(16px)' : 'blur(0px)'
+  const headerBackground = isScrolled || isMobileMenuOpen ? 'rgba(10, 8, 6, 0.95)' : 'transparent'
+  const headerBorder = isScrolled || isMobileMenuOpen ? 'rgba(255, 255, 255, 0.08)' : 'transparent'
+  const headerBackdrop = isScrolled || isMobileMenuOpen ? 'blur(16px)' : 'blur(0px)'
   const headerHeight = isScrolled ? '4.5rem' : '6rem'
 
   return (
@@ -188,14 +191,91 @@ export default function Layout({ children }: LayoutProps) {
               </motion.div>
             </div>
             
-            {/* Mobile Menu - Simplified (Flattened for access) */}
-            <div className="flex lg:hidden items-center space-x-4">
-               {/* Just showing top level for now to save space, or use a hamburger menu in future */}
-              <Link to="/services" className="text-xs font-bold uppercase text-pw-text-muted">Services</Link>
-              <Link to="/contact" className="text-xs font-bold uppercase text-pw-primary">Contact</Link>
+            {/* Mobile Menu Toggle */}
+            <div className="flex lg:hidden items-center">
+              <button
+                onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+                className="p-2 text-white hover:text-pw-primary transition-colors focus:outline-none"
+                aria-label="Toggle Menu"
+              >
+                <div className="w-6 h-5 relative flex flex-col justify-between">
+                  <motion.span 
+                    animate={{ rotate: isMobileMenuOpen ? 45 : 0, y: isMobileMenuOpen ? 9 : 0 }}
+                    className="w-full h-0.5 bg-current origin-left transition-all duration-300"
+                  />
+                  <motion.span 
+                    animate={{ opacity: isMobileMenuOpen ? 0 : 1 }}
+                    className="w-full h-0.5 bg-current transition-all duration-300"
+                  />
+                  <motion.span 
+                    animate={{ rotate: isMobileMenuOpen ? -45 : 0, y: isMobileMenuOpen ? -9 : 0 }}
+                    className="w-full h-0.5 bg-current origin-left transition-all duration-300"
+                  />
+                </div>
+              </button>
             </div>
           </div>
         </div>
+
+        {/* Mobile Menu Overlay */}
+        <motion.div
+          initial={false}
+          animate={{ 
+            height: isMobileMenuOpen ? '100vh' : 0,
+            opacity: isMobileMenuOpen ? 1 : 0
+          }}
+          transition={{ duration: 0.3, ease: 'easeInOut' }}
+          className="lg:hidden absolute top-full left-0 right-0 bg-pw-bg-dark border-t border-white/10 overflow-y-auto overflow-x-hidden"
+          style={{ height: isMobileMenuOpen ? 'calc(100vh - 4.5rem)' : 0 }}
+        >
+          <div className="px-6 py-8 flex flex-col space-y-6 pb-32">
+            {navStructure.map((item, index) => (
+              <div key={index} className="border-b border-white/5 pb-6 last:border-0">
+                {item.type === 'dropdown' ? (
+                  <div className="space-y-4">
+                    <Link
+                      to={item.path || '#'}
+                      onClick={() => handleNavClick(item.path || '#')}
+                      className="text-xl font-bold text-white block"
+                    >
+                      {item.label}
+                    </Link>
+                    <div className="pl-4 border-l border-white/10 space-y-3">
+                      {item.items?.map((subItem, subIndex) => (
+                        <Link
+                          key={subIndex}
+                          to={subItem.path}
+                          onClick={() => handleNavClick(subItem.path)}
+                          className="block text-pw-text-muted hover:text-pw-primary transition-colors text-sm"
+                        >
+                          {subItem.label}
+                        </Link>
+                      ))}
+                    </div>
+                  </div>
+                ) : (
+                  <Link
+                    to={item.path || '/'}
+                    onClick={() => handleNavClick(item.path || '/')}
+                    className="text-xl font-bold text-white block"
+                  >
+                    {item.label}
+                  </Link>
+                )}
+              </div>
+            ))}
+            
+            <div className="pt-6">
+              <Link
+                to="/contact"
+                onClick={() => handleNavClick('/contact')}
+                className="block w-full text-center py-4 rounded-lg bg-pw-primary text-pw-bg-dark font-bold uppercase tracking-wider hover:bg-pw-primary-light transition-colors"
+              >
+                Get Started
+              </Link>
+            </div>
+          </div>
+        </motion.div>
       </motion.nav>
       
       <main className="relative z-10 pt-24 min-h-[calc(100vh-80px)] flex flex-col">

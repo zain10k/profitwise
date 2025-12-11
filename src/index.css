@@ -140,16 +140,21 @@ button, a {
   box-shadow: 0 15px 35px rgba(0, 0, 0, 0.45);
 }
 
-/* Responsive improvements */
-@media (max-width: 640px) {
-  :root {
-    font-size: 14px;
+  /* Responsive improvements */
+  @media (max-width: 640px) {
+    :root {
+      font-size: 14px;
+    }
+    
+    h1 {
+      font-size: 2.5rem !important;
+    }
+
+    /* Prevent iOS zoom on inputs */
+    input, select, textarea, .input-pw {
+      font-size: 16px !important;
+    }
   }
-  
-  h1 {
-    font-size: 2.5rem !important;
-  }
-}
 
 /* Prevent layout shift */
 img, video {

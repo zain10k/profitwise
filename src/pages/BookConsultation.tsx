@@ -7,9 +7,9 @@ export default function BookConsultation() {
   const [step, setStep] = useState(1)
   const [selectedDate, setSelectedDate] = useState('')
   const [selectedTime, setSelectedTime] = useState('')
-  const [showSuccess, setShowSuccess] = useState(false)
-  // Replace with your actual Formspree ID
-  const [state, _handleSubmit] = useForm("YOUR_CONSULTATION_FORM_ID"); // Will be used when connecting backend
+  // Formspree form endpoint
+  // Form ID: xldqowwy
+  const [state, handleSubmit] = useForm("xldqowwy")
   
   const availableTimes = [
     "09:00 AM", "10:00 AM", "11:30 AM", 
@@ -20,14 +20,14 @@ export default function BookConsultation() {
     setSelectedDate(e.target.value)
   }
 
-  // Show success/error messages
+  // Log errors for debugging
   useEffect(() => {
-    if (state.succeeded || showSuccess) {
-      // Success is already handled by the full-screen success view
+    if (state.errors) {
+      console.error('Formspree submission error:', state.errors)
     }
-  }, [state.succeeded, state.errors, showSuccess])
+  }, [state.errors])
 
-  if (state.succeeded || showSuccess) {
+  if (state.succeeded) {
     return (
         <div className="min-h-screen pt-32 px-6 pb-20 flex items-center justify-center">
             <div className="max-w-3xl w-full">
@@ -78,7 +78,7 @@ export default function BookConsultation() {
         >
           {/* Success Message Indicator */}
           <AnimatePresence>
-            {(state.succeeded || showSuccess) && (
+            {state.succeeded && (
               <motion.div
                 initial={{ opacity: 0, y: -20 }}
                 animate={{ opacity: 1, y: 0 }}
@@ -107,7 +107,9 @@ export default function BookConsultation() {
                 </div>
                 <div className="flex-1">
                   <p className="text-red-400 font-medium mb-2">Failed to submit form. Please try again.</p>
-                  <p className="text-red-300 text-sm">An error occurred. Please check your connection and try again.</p>
+                  <p className="text-red-300 text-sm">
+                    An error occurred. Please check your connection and try again.
+                  </p>
                 </div>
               </motion.div>
             )}
@@ -162,11 +164,7 @@ export default function BookConsultation() {
           )}
 
           {step === 2 && (
-            <form onSubmit={(e) => {
-              e.preventDefault()
-              setShowSuccess(true)
-              // handleSubmit(e as React.FormEvent<HTMLFormElement>) // Will connect later
-            }} className="space-y-6">
+            <form onSubmit={handleSubmit} className="space-y-6">
               <h3 className="text-2xl font-bold text-white mb-6">2. Your Details</h3>
               
               {/* Hidden inputs for custom data */}

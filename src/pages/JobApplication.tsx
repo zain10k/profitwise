@@ -89,6 +89,14 @@ export default function JobApplication() {
   const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0]
     if (file) {
+      // Check file size (5MB limit)
+      const maxSize = 5 * 1024 * 1024 // 5MB in bytes
+      if (file.size > maxSize) {
+        alert('File size exceeds 5MB limit. Please choose a smaller file.')
+        e.target.value = '' // Reset the input
+        return
+      }
+      
       setFormData({
         ...formData,
         cv: file
@@ -101,9 +109,14 @@ export default function JobApplication() {
     e.preventDefault()
     setSubmitStatus('idle')
     
-    // Formspree's handleSubmit will automatically serialize the form
-    // Make sure all inputs have proper name attributes
-    await handleSubmit(e)
+    try {
+      // Formspree's handleSubmit will automatically serialize the form
+      // Make sure all inputs have proper name attributes
+      await handleSubmit(e)
+    } catch (error) {
+      console.error('Form submission error:', error)
+      setSubmitStatus('error')
+    }
   }
 
   return (
@@ -155,8 +168,10 @@ export default function JobApplication() {
                   </div>
                   <div className="flex-1">
                     <p className="text-red-400 font-medium mb-2">Failed to submit application. Please try again.</p>
-                    <p className="text-red-300 text-sm">
-                      Please check the browser console for error details. Common issues: email not verified, domain not whitelisted, or file size too large.
+                    <p className="text-red-300 text-sm mb-2">
+                      {state.errors && JSON.stringify(state.errors).includes('Failed to fetch') 
+                        ? 'Network error: Please check your internet connection. If the file is large, try a smaller file or try again later.'
+                        : 'Please check the browser console for error details. Common issues: email not verified, domain not whitelisted, or file size too large.'}
                     </p>
                     <details className="mt-2 text-xs text-red-300/80">
                       <summary className="cursor-pointer">View error details</summary>

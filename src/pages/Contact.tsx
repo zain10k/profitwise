@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { useForm } from '@formspree/react'
 import AnimatedCard from '../components/AnimatedCard'
@@ -30,6 +30,7 @@ const contactMethods = [
 
 export default function Contact() {
   // Formspree form endpoint for project-based form
+  // Format: p/{projectId}/f/{formKey}
   const [state, handleSubmit] = useForm("p/2889903189895675495/f/contactForm");
 
   const [formData, setFormData] = useState({
@@ -41,6 +42,13 @@ export default function Contact() {
     subject: '',
     message: '',
   })
+
+  // Log errors when they occur
+  useEffect(() => {
+    if (state.errors) {
+      console.error('Formspree submission error:', state.errors);
+    }
+  }, [state.errors]);
 
   if (state.succeeded) {
     return (
@@ -181,7 +189,11 @@ export default function Contact() {
                       </div>
                       <div className="flex-1">
                         <p className="text-red-400 font-medium mb-2">Failed to submit form. Please try again.</p>
-                        <p className="text-red-300 text-sm">An error occurred. Please check your connection and try again.</p>
+                        <p className="text-red-300 text-sm">
+                          {state.errors && Array.isArray(state.errors) 
+                            ? state.errors.map((e: any) => e.message).join(', ') 
+                            : (state.errors as any)?.message || 'An error occurred. Please check your connection and try again.'}
+                        </p>
                       </div>
                     </motion.div>
                   )}

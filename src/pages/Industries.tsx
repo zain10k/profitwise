@@ -5,38 +5,50 @@ import { Link } from 'react-router-dom'
 const industries = [
   {
     id: 'consumer-products',
-    title: "Consumer Products",
-    description: "Navigating shifting consumer behaviors and digital disruption.",
+    title: "Consumer Products & Retail",
+    description: "Navigating shifting consumer behaviors and digital disruption in retail markets.",
     image: "https://images.unsplash.com/photo-1556740738-b6a63e27c4df?q=80&w=2070&auto=format&fit=crop"
   },
   {
-    id: 'financial-services',
-    title: "Financial Services",
-    description: "Resilience and innovation in a regulated global market.",
-    image: "https://images.unsplash.com/photo-1559526324-4b87b5e36e44?q=80&w=2071&auto=format&fit=crop"
+    id: 'technology-digital-services',
+    title: "Technology & Digital Services",
+    description: "Scaling platforms, digital transformation, and monetizing digital assets effectively.",
+    image: "https://images.unsplash.com/photo-1519389950473-47ba0277781c?q=80&w=2070&auto=format&fit=crop"
+  },
+  {
+    id: 'manufacturing-industrial',
+    title: "Manufacturing & Industrial",
+    description: "Optimizing supply chains, manufacturing processes, and industrial operations for the future.",
+    image: "https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?q=80&w=2070&auto=format&fit=crop"
   },
   {
     id: 'healthcare-life-sciences',
     title: "Healthcare & Life Sciences",
-    description: "Improving outcomes through operational excellence and strategy.",
+    description: "Improving outcomes through operational excellence and strategic healthcare solutions.",
     image: "https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?q=80&w=2070&auto=format&fit=crop"
   },
   {
-    id: 'industrials',
-    title: "Industrials",
-    description: "Optimizing supply chains and manufacturing for the future.",
-    image: "https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?q=80&w=2070&auto=format&fit=crop"
+    id: 'hospitality-travel',
+    title: "Hospitality & Travel",
+    description: "Enhancing guest experiences and optimizing operations in the hospitality and travel sectors.",
+    image: "https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?q=80&w=2070&auto=format&fit=crop"
   },
   {
-    id: 'technology-media',
-    title: "Technology & Media",
-    description: "Scaling platforms and monetizing digital assets effectively.",
-    image: "https://images.unsplash.com/photo-1519389950473-47ba0277781c?q=80&w=2070&auto=format&fit=crop"
+    id: 'professional-services',
+    title: "Professional Services",
+    description: "Strategic growth and operational excellence for professional service firms.",
+    image: "https://images.unsplash.com/photo-1552664730-d307ca884978?q=80&w=2070&auto=format&fit=crop"
   },
   {
-    id: 'energy',
-    title: "Energy & Sustainability",
-    description: "Transitioning to green energy while maintaining profitability.",
+    id: 'startups-emerging-businesses',
+    title: "Startups & Emerging Businesses",
+    description: "Supporting rapid growth, scaling operations, and building sustainable business models.",
+    image: "https://images.unsplash.com/photo-1559136555-9303baea8ebd?q=80&w=2070&auto=format&fit=crop"
+  },
+  {
+    id: 'sustainability-esg',
+    title: "Sustainability & ESG-Focused Sectors",
+    description: "Transitioning to sustainable practices while maintaining profitability and compliance.",
     image: "https://images.unsplash.com/photo-1466611653911-95081537e5b7?q=80&w=2070&auto=format&fit=crop"
   }
 ]

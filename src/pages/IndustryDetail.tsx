@@ -4,7 +4,7 @@ import AnimatedButton from '../components/AnimatedButton'
 
 const INDUSTRY_DATA: Record<string, any> = {
   'consumer-products': {
-    title: "Consumer Products",
+    title: "Consumer Products & Retail",
     heroImage: "https://images.unsplash.com/photo-1556740738-b6a63e27c4df?q=80&w=2070",
     subtitle: "Navigating shifting behaviors in a digital-first world.",
     content: "Consumer brands face unprecedented volatility. From supply chain disruptions to the rise of direct-to-consumer models, we help companies adapt their value propositions and go-to-market strategies to meet the modern consumer where they are.",
@@ -13,19 +13,31 @@ const INDUSTRY_DATA: Record<string, any> = {
       { label: "Market Reach", value: "Global" },
       { label: "Efficiency Gain", value: "30%" }
     ],
-    related: ["retail", "technology-media"]
+    related: ["technology-digital-services", "manufacturing-industrial"]
   },
-  'financial-services': {
-    title: "Financial Services",
-    heroImage: "https://images.unsplash.com/photo-1559526324-4b87b5e36e44?q=80&w=2071&auto=format&fit=crop",
-    subtitle: "Resilience and innovation in a regulated market.",
-    content: "The financial sector is undergoing a fundamental restructuring driven by fintech challengers and changing regulatory landscapes. We assist banks, insurers, and asset managers in modernizing their legacy infrastructure and exploring new revenue streams.",
+  'technology-digital-services': {
+    title: "Technology & Digital Services",
+    heroImage: "https://images.unsplash.com/photo-1519389950473-47ba0277781c?q=80&w=2070",
+    subtitle: "Scaling platforms and monetizing digital assets.",
+    content: "In the fast-paced tech sector, agility is key. We support software companies, digital service providers, and tech platforms in scaling their operations, refining their pricing models, and navigating complex M&A landscapes.",
     stats: [
-      { label: "Risk Reduction", value: "40%" },
-      { label: "Compliance", value: "100%" },
-      { label: "Digital Adoption", value: "85%" }
+      { label: "User Growth", value: "3x" },
+      { label: "Churn Rate", value: "-10%" },
+      { label: "Revenue", value: "+45%" }
     ],
-    related: ["technology-media", "energy"]
+    related: ["startups-emerging-businesses", "professional-services"]
+  },
+  'manufacturing-industrial': {
+    title: "Manufacturing & Industrial",
+    heroImage: "https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?q=80&w=2070",
+    subtitle: "Optimizing manufacturing for the Industry 4.0 era.",
+    content: "Industrial leaders must balance efficiency with sustainability. We help manufacturers implement smart factory technologies, optimize global supply chains, and transition to green energy sources.",
+    stats: [
+      { label: "Productivity", value: "+15%" },
+      { label: "Energy Use", value: "-30%" },
+      { label: "Uptime", value: "99.9%" }
+    ],
+    related: ["sustainability-esg", "consumer-products"]
   },
   'healthcare-life-sciences': {
     title: "Healthcare & Life Sciences",
@@ -37,43 +49,55 @@ const INDUSTRY_DATA: Record<string, any> = {
       { label: "Cost Savings", value: "$50M+" },
       { label: "Time to Market", value: "-20%" }
     ],
-    related: ["consumer-products", "technology-media"]
+    related: ["technology-digital-services", "professional-services"]
   },
-  'industrials': {
-    title: "Industrials",
-    heroImage: "https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?q=80&w=2070",
-    subtitle: "Optimizing manufacturing for the Industry 4.0 era.",
-    content: "Industrial leaders must balance efficiency with sustainability. We help manufacturers implement smart factory technologies, optimize global supply chains, and transition to green energy sources.",
+  'hospitality-travel': {
+    title: "Hospitality & Travel",
+    heroImage: "https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?q=80&w=2070&auto=format&fit=crop",
+    subtitle: "Enhancing guest experiences and optimizing operations.",
+    content: "The hospitality and travel sectors require exceptional customer experiences and operational efficiency. We help hotels, restaurants, and travel companies optimize their operations, improve guest satisfaction, and adapt to changing market demands.",
     stats: [
-      { label: "Productivity", value: "+15%" },
-      { label: "Energy Use", value: "-30%" },
-      { label: "Uptime", value: "99.9%" }
+      { label: "Guest Satisfaction", value: "+35%" },
+      { label: "Operational Efficiency", value: "+20%" },
+      { label: "Revenue Growth", value: "+28%" }
     ],
-    related: ["energy", "consumer-products"]
+    related: ["consumer-products", "technology-digital-services"]
   },
-  'technology-media': {
-    title: "Technology & Media",
-    heroImage: "https://images.unsplash.com/photo-1519389950473-47ba0277781c?q=80&w=2070",
-    subtitle: "Scaling platforms and monetizing digital assets.",
-    content: "In the fast-paced tech sector, agility is key. We support software companies, media platforms, and telcos in scaling their operations, refining their pricing models, and navigating complex M&A landscapes.",
+  'professional-services': {
+    title: "Professional Services",
+    heroImage: "https://images.unsplash.com/photo-1552664730-d307ca884978?q=80&w=2070&auto=format&fit=crop",
+    subtitle: "Strategic growth and operational excellence for professional service firms.",
+    content: "Professional service firms face unique challenges in scaling, talent management, and client retention. We help law firms, consulting companies, and other professional services optimize their operations, improve profitability, and grow sustainably.",
     stats: [
-      { label: "User Growth", value: "3x" },
-      { label: "Churn Rate", value: "-10%" },
-      { label: "Revenue", value: "+45%" }
+      { label: "Client Retention", value: "+18%" },
+      { label: "Profitability", value: "+22%" },
+      { label: "Efficiency", value: "+25%" }
     ],
-    related: ["financial-services", "consumer-products"]
+    related: ["startups-emerging-businesses", "technology-digital-services"]
   },
-  'energy': {
-    title: "Energy & Sustainability",
+  'startups-emerging-businesses': {
+    title: "Startups & Emerging Businesses",
+    heroImage: "https://images.unsplash.com/photo-1559136555-9303baea8ebd?q=80&w=2070&auto=format&fit=crop",
+    subtitle: "Supporting rapid growth and building sustainable business models.",
+    content: "Startups and emerging businesses need agile strategies to scale quickly while building sustainable operations. We help early-stage companies develop growth strategies, optimize operations, secure funding, and navigate the challenges of rapid expansion.",
+    stats: [
+      { label: "Growth Rate", value: "5x" },
+      { label: "Funding Success", value: "85%" },
+      { label: "Time to Scale", value: "-40%" }
+    ],
+    related: ["technology-digital-services", "professional-services"]
+  },
+  'sustainability-esg': {
+    title: "Sustainability & ESG-Focused Sectors",
     heroImage: "https://images.unsplash.com/photo-1466611653911-95081537e5b7?q=80&w=2070&auto=format&fit=crop",
-    subtitle: "Powering the transition to a net-zero future.",
-    content: "The energy transition is the defining challenge of our time. We guide energy majors and utilities in diversifying their portfolios, investing in renewables, and operationalizing their decarbonization commitments.",
+    subtitle: "Transitioning to sustainable practices while maintaining profitability.",
+    content: "Sustainability and ESG are no longer optional—they're essential for long-term success. We help organizations across all sectors implement sustainable practices, meet ESG compliance requirements, and build responsible business models that drive both impact and profitability.",
     stats: [
       { label: "Carbon Reduced", value: "1M Tons" },
-      { label: "Renewable Mix", value: "60%" },
+      { label: "ESG Score", value: "+45%" },
       { label: "ROI", value: "18%" }
     ],
-    related: ["industrials", "financial-services"]
+    related: ["manufacturing-industrial", "consumer-products"]
   }
 }
 

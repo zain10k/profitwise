@@ -89,10 +89,10 @@ export default function JobApplication() {
   const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0]
     if (file) {
-      // Check file size (5MB limit)
-      const maxSize = 5 * 1024 * 1024 // 5MB in bytes
+      // Check file size (25MB limit - Formspree's maximum)
+      const maxSize = 25 * 1024 * 1024 // 25MB in bytes
       if (file.size > maxSize) {
-        alert('File size exceeds 5MB limit. Please choose a smaller file.')
+        alert('File size exceeds 25MB limit. Please choose a smaller file.')
         e.target.value = '' // Reset the input
         return
       }
@@ -109,10 +109,22 @@ export default function JobApplication() {
     e.preventDefault()
     setSubmitStatus('idle')
     
+    // Debug: Log form data before submission
+    console.log('Submitting form with data:', {
+      ...formData,
+      cv: formData.cv ? `${formData.cv.name} (${(formData.cv.size / 1024 / 1024).toFixed(2)} MB)` : 'No file'
+    })
+    
+    // Check if file is present
+    if (!formData.cv) {
+      console.warn('No CV file selected')
+    }
+    
     try {
       // Formspree's handleSubmit will automatically serialize the form
       // Make sure all inputs have proper name attributes
-      await handleSubmit(e)
+      const result = await handleSubmit(e)
+      console.log('Form submission result:', result)
     } catch (error) {
       console.error('Form submission error:', error)
       setSubmitStatus('error')
@@ -412,7 +424,7 @@ export default function JobApplication() {
                 {/* CV Upload */}
                 <div>
                   <label htmlFor="cv" className="label-pw text-xs uppercase tracking-wide font-bold mb-2 block">
-                    Upload your CV/Resume * (PDF, DOC, DOCX - Max 5MB)
+                    Upload your CV/Resume (PDF, DOC, DOCX - Max 25MB) - Optional
                   </label>
                   <div className="relative">
                     <input
@@ -421,7 +433,6 @@ export default function JobApplication() {
                       name="cv"
                       accept=".pdf,.doc,.docx"
                       onChange={handleFileChange}
-                      required
                       className="hidden"
                     />
                     <label

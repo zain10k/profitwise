@@ -124,7 +124,7 @@ export default function JobApplication() {
         </motion.div>
 
         <AnimatedCard delay={0.2} variant="slideUp" className="!bg-pw-glass backdrop-blur-xl border border-pw-glass-border">
-          <form onSubmit={onSubmit} className="p-8 md:p-12" encType="multipart/form-data">
+          <form onSubmit={handleSubmit} className="p-8 md:p-12" encType="multipart/form-data">
             
             {/* Success Message Indicator */}
             <AnimatePresence>

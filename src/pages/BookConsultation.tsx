@@ -1,5 +1,5 @@
-import { useState } from 'react'
-import { motion } from 'framer-motion'
+import { useState, useEffect } from 'react'
+import { motion, AnimatePresence } from 'framer-motion'
 import { useForm } from '@formspree/react'
 import AnimatedButton from '../components/AnimatedButton'
 
@@ -19,6 +19,13 @@ export default function BookConsultation() {
     setSelectedDate(e.target.value)
   }
 
+  // Show success/error messages
+  useEffect(() => {
+    if (state.succeeded) {
+      // Success is already handled by the full-screen success view
+    }
+  }, [state.succeeded, state.errors])
+
   if (state.succeeded) {
     return (
         <div className="min-h-screen pt-32 px-6 pb-20 flex items-center justify-center">
@@ -28,8 +35,8 @@ export default function BookConsultation() {
                   animate={{ opacity: 1, scale: 1 }}
                   className="bg-pw-glass border border-pw-glass-border rounded-2xl overflow-hidden shadow-2xl backdrop-blur-xl p-12 text-center"
                 >
-                  <div className="w-20 h-20 bg-pw-primary/20 rounded-full flex items-center justify-center mx-auto mb-6">
-                    <span className="text-4xl">✓</span>
+                  <div className="w-20 h-20 bg-green-500/20 rounded-full flex items-center justify-center mx-auto mb-6 border-2 border-green-500/50">
+                    <span className="text-4xl text-green-400">✓</span>
                   </div>
                   <h3 className="text-3xl font-bold text-white mb-4">Request Received</h3>
                   <p className="text-pw-text-muted max-w-lg mx-auto mb-8">
@@ -68,6 +75,43 @@ export default function BookConsultation() {
           animate={{ opacity: 1, scale: 1 }}
           className="bg-pw-glass border border-pw-glass-border rounded-2xl overflow-hidden shadow-2xl backdrop-blur-xl p-8 md:p-12"
         >
+          {/* Success Message Indicator */}
+          <AnimatePresence>
+            {state.succeeded && (
+              <motion.div
+                initial={{ opacity: 0, y: -20 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -20 }}
+                className="mb-6 p-4 rounded-lg bg-green-500/20 border border-green-500/50 flex items-center gap-3"
+              >
+                <div className="w-6 h-6 rounded-full bg-green-500 flex items-center justify-center flex-shrink-0">
+                  <span className="text-white text-sm font-bold">✓</span>
+                </div>
+                <p className="text-green-400 font-medium">Form submitted successfully! Your request has been received.</p>
+              </motion.div>
+            )}
+          </AnimatePresence>
+
+          {/* Error Message Indicator */}
+          <AnimatePresence>
+            {state.errors && (
+              <motion.div
+                initial={{ opacity: 0, y: -20 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -20 }}
+                className="mb-6 p-4 rounded-lg bg-red-500/20 border border-red-500/50 flex items-start gap-3"
+              >
+                <div className="w-6 h-6 rounded-full bg-red-500 flex items-center justify-center flex-shrink-0 mt-0.5">
+                  <span className="text-white text-sm font-bold">✕</span>
+                </div>
+                <div className="flex-1">
+                  <p className="text-red-400 font-medium mb-2">Failed to submit form. Please try again.</p>
+                  <p className="text-red-300 text-sm">An error occurred. Please check your connection and try again.</p>
+                </div>
+              </motion.div>
+            )}
+          </AnimatePresence>
+
           {step === 1 && (
             <div className="space-y-8">
               <div>

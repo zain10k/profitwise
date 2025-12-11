@@ -30,8 +30,8 @@ const contactMethods = [
 
 export default function Contact() {
   // Formspree form endpoint for project-based form
-  // Format: p/{projectId}/f/{formKey}
-  const [state, handleSubmit] = useForm("p/2889903189895675495/f/contactForm");
+  // Using the form key format: f/{formKey}
+  const [state, handleSubmit] = useForm("f/contactForm");
 
   const [formData, setFormData] = useState({
     firstName: '',

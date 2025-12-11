@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { motion } from 'framer-motion'
+import { useForm } from '@formspree/react'
 import AnimatedCard from '../components/AnimatedCard'
 import AnimatedButton from '../components/AnimatedButton'
 
@@ -28,6 +29,8 @@ const contactMethods = [
 ]
 
 export default function Contact() {
+  const [state, handleSubmit] = useForm("YOUR_CONTACT_FORM_ID");
+
   const [formData, setFormData] = useState({
     firstName: '',
     lastName: '',
@@ -37,19 +40,23 @@ export default function Contact() {
     subject: '',
     message: '',
   })
-  const [isSubmitting, setIsSubmitting] = useState(false)
 
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault()
-    setIsSubmitting(true)
-    
-    // Simulate form submission
-    await new Promise(resolve => setTimeout(resolve, 1000))
-    
-    console.log('Form submitted:', formData)
-    alert('Thank you for your message! We\'ll get back to you soon.')
-    setFormData({ firstName: '', lastName: '', email: '', company: '', role: '', subject: '', message: '' })
-    setIsSubmitting(false)
+  if (state.succeeded) {
+    return (
+      <div className="min-h-screen px-6 py-20 flex items-center justify-center">
+        <div className="max-w-2xl w-full">
+          <AnimatedCard className="!bg-pw-glass backdrop-blur-xl border border-pw-glass-border p-12 text-center">
+            <h3 className="text-3xl font-bold text-white mb-4">Message Sent!</h3>
+            <p className="text-pw-text-muted mb-8 leading-relaxed">
+              Thank you for reaching out. We have received your inquiry and will be in touch shortly.
+            </p>
+            <AnimatedButton onClick={() => window.location.href='/'}>
+              Back to Home
+            </AnimatedButton>
+          </AnimatedCard>
+        </div>
+      </div>
+    )
   }
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
@@ -257,10 +264,10 @@ export default function Contact() {
                   </p>
                     <AnimatedButton 
                       type="submit" 
-                    className="w-full md:w-auto px-10"
-                      onClick={isSubmitting ? () => {} : undefined}
+                      className="w-full md:w-auto px-10"
+                      disabled={state.submitting}
                     >
-                    {isSubmitting ? 'Sending...' : 'Submit Inquiry'}
+                    {state.submitting ? 'Sending...' : 'Submit Inquiry'}
                     </AnimatedButton>
                 </div>
               </form>

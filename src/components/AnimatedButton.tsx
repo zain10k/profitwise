@@ -7,6 +7,7 @@ interface AnimatedButtonProps {
   variant?: 'primary' | 'secondary' | 'outline'
   className?: string
   type?: 'button' | 'submit' | 'reset'
+  disabled?: boolean
 }
 
 export default function AnimatedButton({
@@ -15,6 +16,7 @@ export default function AnimatedButton({
   variant = 'primary',
   className = '',
   type = 'button',
+  disabled = false,
 }: AnimatedButtonProps) {
   // Use CSS variables for colors to ensure consistency
   const baseClasses = 'relative px-8 py-3 rounded-full font-semibold text-sm tracking-wide uppercase transition-all duration-300 overflow-hidden group'
@@ -53,9 +55,10 @@ export default function AnimatedButton({
     <motion.button
       type={type}
       onClick={onClick}
-      whileHover={{ scale: 1.02, y: -2 }}
-      whileTap={{ scale: 0.98 }}
-      className={`${baseClasses} ${className}`}
+      disabled={disabled}
+      whileHover={disabled ? {} : { scale: 1.02, y: -2 }}
+      whileTap={disabled ? {} : { scale: 0.98 }}
+      className={`${baseClasses} ${className} ${disabled ? 'opacity-50 cursor-not-allowed' : ''}`}
       style={getVariantStyles()}
     >
       {/* Hover Glow Effect */}

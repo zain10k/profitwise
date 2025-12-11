@@ -275,7 +275,7 @@ export default function ServiceDetail() {
   }
 
   return (
-    <div className="min-h-screen bg-pw-bg-dark">
+    <div className="min-h-screen">
       {/* Hero Section with Background Image */}
       <div className="relative h-[60vh] w-full overflow-hidden">
         <div className="absolute inset-0">

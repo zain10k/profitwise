@@ -1,5 +1,6 @@
 import { motion, AnimatePresence } from 'framer-motion'
 import { useState } from 'react'
+import { useNavigate } from 'react-router-dom'
 import AnimatedButton from '../components/AnimatedButton'
 
 const roles = [
@@ -115,6 +116,7 @@ const roles = [
 ]
 
 export default function CareersRoles() {
+  const navigate = useNavigate()
   const [expandedIndex, setExpandedIndex] = useState<number | null>(null)
 
   const toggleExpand = (index: number) => {
@@ -260,7 +262,7 @@ export default function CareersRoles() {
 
                       {/* Apply Button */}
                       <div className="pt-4">
-                        <AnimatedButton onClick={() => window.location.href=`/apply?position=${encodeURIComponent(role.title)}`}>
+                        <AnimatedButton onClick={() => navigate(`/apply?position=${encodeURIComponent(role.title)}`)}>
                           Apply for this Position
                         </AnimatedButton>
                       </div>
@@ -277,7 +279,7 @@ export default function CareersRoles() {
           <p className="text-pw-text-muted mb-8">
             We are always looking for talented individuals. Send us your resume and we'll keep it on file.
           </p>
-          <AnimatedButton onClick={() => window.location.href='/apply?position=General Application'}>
+          <AnimatedButton onClick={() => navigate('/apply?position=General Application')}>
             Send General Application
           </AnimatedButton>
         </div>

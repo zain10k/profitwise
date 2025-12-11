@@ -1,11 +1,14 @@
 import { useState } from 'react'
 import { motion } from 'framer-motion'
+import { useForm } from '@formspree/react'
 import AnimatedButton from '../components/AnimatedButton'
 
 export default function BookConsultation() {
   const [step, setStep] = useState(1)
   const [selectedDate, setSelectedDate] = useState('')
   const [selectedTime, setSelectedTime] = useState('')
+  // Replace with your actual Formspree ID
+  const [state, handleSubmit] = useForm("YOUR_CONSULTATION_FORM_ID");
   
   const availableTimes = [
     "09:00 AM", "10:00 AM", "11:30 AM", 
@@ -16,13 +19,44 @@ export default function BookConsultation() {
     setSelectedDate(e.target.value)
   }
 
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault()
-    setStep(3)
+  const handleFormSubmit = (e: React.FormEvent) => {
+    // This handles the visual step transition only, the actual submission happens via Formspree
+    if (step === 2) {
+        // We don't prevent default here because Formspree's handleSubmit handles it
+        // But we need to wrap it to update our UI state
+        handleSubmit(e)
+    }
+  }
+
+  if (state.succeeded) {
+    return (
+        <div className="min-h-screen pt-32 px-6 pb-20 flex items-center justify-center">
+            <div className="max-w-3xl w-full">
+                <motion.div
+                  initial={{ opacity: 0, scale: 0.95 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  className="bg-pw-glass border border-pw-glass-border rounded-2xl overflow-hidden shadow-2xl backdrop-blur-xl p-12 text-center"
+                >
+                  <div className="w-20 h-20 bg-pw-primary/20 rounded-full flex items-center justify-center mx-auto mb-6">
+                    <span className="text-4xl">✓</span>
+                  </div>
+                  <h3 className="text-3xl font-bold text-white mb-4">Request Received</h3>
+                  <p className="text-pw-text-muted max-w-lg mx-auto mb-8">
+                    Thank you for your interest. We have received your request for <strong>{selectedDate}</strong> at <strong>{selectedTime}</strong>. 
+                    <br /><br />
+                    One of our senior consultants will review your request and send a calendar invitation to your email shortly.
+                  </p>
+                  <AnimatedButton onClick={() => window.location.href = '/'}>
+                    Return Home
+                  </AnimatedButton>
+                </motion.div>
+            </div>
+        </div>
+    )
   }
 
   return (
-    <div className="min-h-screen bg-pw-bg-dark pt-32 px-6 pb-20">
+    <div className="min-h-screen pt-32 px-6 pb-20">
       <div className="max-w-3xl mx-auto">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -95,30 +129,34 @@ export default function BookConsultation() {
             <form onSubmit={handleSubmit} className="space-y-6">
               <h3 className="text-2xl font-bold text-white mb-6">2. Your Details</h3>
               
+              {/* Hidden inputs for custom data */}
+              <input type="hidden" name="selectedDate" value={selectedDate} />
+              <input type="hidden" name="selectedTime" value={selectedTime} />
+              
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 <div>
                   <label className="block text-pw-text-muted text-sm font-bold uppercase tracking-wider mb-2">First Name</label>
-                  <input required type="text" className="w-full bg-pw-bg-dark border border-pw-glass-border rounded-lg px-4 py-3 text-white focus:border-pw-primary outline-none" />
+                  <input required type="text" name="firstName" className="w-full bg-pw-bg-dark border border-pw-glass-border rounded-lg px-4 py-3 text-white focus:border-pw-primary outline-none" />
                 </div>
                 <div>
                   <label className="block text-pw-text-muted text-sm font-bold uppercase tracking-wider mb-2">Last Name</label>
-                  <input required type="text" className="w-full bg-pw-bg-dark border border-pw-glass-border rounded-lg px-4 py-3 text-white focus:border-pw-primary outline-none" />
+                  <input required type="text" name="lastName" className="w-full bg-pw-bg-dark border border-pw-glass-border rounded-lg px-4 py-3 text-white focus:border-pw-primary outline-none" />
                 </div>
               </div>
 
               <div>
                 <label className="block text-pw-text-muted text-sm font-bold uppercase tracking-wider mb-2">Work Email</label>
-                <input required type="email" className="w-full bg-pw-bg-dark border border-pw-glass-border rounded-lg px-4 py-3 text-white focus:border-pw-primary outline-none" />
+                <input required type="email" name="email" className="w-full bg-pw-bg-dark border border-pw-glass-border rounded-lg px-4 py-3 text-white focus:border-pw-primary outline-none" />
               </div>
 
               <div>
                 <label className="block text-pw-text-muted text-sm font-bold uppercase tracking-wider mb-2">Topic of Interest</label>
-                <select className="w-full bg-pw-bg-dark border border-pw-glass-border rounded-lg px-4 py-3 text-white focus:border-pw-primary outline-none appearance-none">
-                  <option>Strategy Solutions</option>
-                  <option>Digital Transformation</option>
-                  <option>Data & Analytics</option>
-                  <option>Marketing Growth</option>
-                  <option>Other</option>
+                <select name="topic" className="w-full bg-pw-bg-dark border border-pw-glass-border rounded-lg px-4 py-3 text-white focus:border-pw-primary outline-none appearance-none">
+                  <option value="Strategy Solutions">Strategy Solutions</option>
+                  <option value="Digital Transformation">Digital Transformation</option>
+                  <option value="Data & Analytics">Data & Analytics</option>
+                  <option value="Marketing Growth">Marketing Growth</option>
+                  <option value="Other">Other</option>
                 </select>
               </div>
 
@@ -130,28 +168,11 @@ export default function BookConsultation() {
                 >
                   ← Back
                 </button>
-                <AnimatedButton type="submit">
-                  Confirm Request
+                <AnimatedButton type="submit" disabled={state.submitting}>
+                  {state.submitting ? 'Submitting...' : 'Confirm Request'}
                 </AnimatedButton>
               </div>
             </form>
-          )}
-
-          {step === 3 && (
-            <div className="text-center py-12">
-              <div className="w-20 h-20 bg-pw-primary/20 rounded-full flex items-center justify-center mx-auto mb-6">
-                <span className="text-4xl">✓</span>
-              </div>
-              <h3 className="text-3xl font-bold text-white mb-4">Request Received</h3>
-              <p className="text-pw-text-muted max-w-lg mx-auto mb-8">
-                Thank you for your interest. We have received your request for <strong>{selectedDate}</strong> at <strong>{selectedTime}</strong>. 
-                <br /><br />
-                One of our senior consultants will review your request and send a calendar invitation to your email shortly.
-              </p>
-              <AnimatedButton onClick={() => window.location.href = '/'}>
-                Return Home
-              </AnimatedButton>
-            </div>
           )}
         </motion.div>
       </div>

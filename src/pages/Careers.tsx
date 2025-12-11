@@ -1,7 +1,10 @@
 import { motion } from 'framer-motion'
+import { useNavigate } from 'react-router-dom'
 import AnimatedButton from '../components/AnimatedButton'
 
 export default function Careers() {
+  const navigate = useNavigate()
+
   return (
     <div className="min-h-screen py-20 px-6">
       <div className="max-w-7xl mx-auto">
@@ -19,7 +22,7 @@ export default function Careers() {
               At ProfitWise, you won't just watch from the sidelines. You'll work on high-impact projects 
               that shape industries and transform organizations. We value curiosity, rigour, and bold thinking.
             </p>
-            <AnimatedButton onClick={() => window.location.href='/careers/roles'}>
+            <AnimatedButton onClick={() => navigate('/careers/roles')}>
               View Open Positions
             </AnimatedButton>
           </motion.div>

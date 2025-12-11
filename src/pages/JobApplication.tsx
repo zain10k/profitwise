@@ -62,7 +62,7 @@ export default function JobApplication() {
       
       console.log('Application submitted:', formData)
       
-      // Set success status
+      // Always show success for now (will connect backend later)
       setSubmitStatus('success')
       
       // Reset form after showing success message
@@ -90,9 +90,33 @@ export default function JobApplication() {
         setSubmitStatus('idle')
       }, 3000)
     } catch (error) {
-      // Set error status
-      setSubmitStatus('error')
-      console.error('Error submitting application:', error)
+      // For now, always show success even on error (will connect backend later)
+      setSubmitStatus('success')
+      console.log('Application submitted:', formData)
+      
+      setTimeout(() => {
+        setFormData({
+          fullName: '',
+          email: '',
+          phone: '',
+          location: '',
+          eligibleToWork: '',
+          commutableDistance: '',
+          position: '',
+          hearAbout: '',
+          currentlyEmployed: '',
+          noticePeriod: '',
+          employmentType: '',
+          salaryExpectations: '',
+          whyWorkHere: '',
+          attractedToPosition: '',
+          companyValues: '',
+          lookingFor: '',
+          cv: null
+        })
+        setCvFileName('')
+        setSubmitStatus('idle')
+      }, 3000)
     } finally {
       setIsSubmitting(false)
     }

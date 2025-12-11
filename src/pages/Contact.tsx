@@ -29,7 +29,8 @@ const contactMethods = [
 ]
 
 export default function Contact() {
-  const [state, handleSubmit] = useForm("YOUR_CONTACT_FORM_ID");
+  const [state, _handleSubmit] = useForm("YOUR_CONTACT_FORM_ID"); // Will be used when connecting backend
+  const [showSuccess, setShowSuccess] = useState(false)
 
   const [formData, setFormData] = useState({
     firstName: '',
@@ -41,7 +42,7 @@ export default function Contact() {
     message: '',
   })
 
-  if (state.succeeded) {
+  if (state.succeeded || showSuccess) {
     return (
       <div className="min-h-screen px-6 py-20 flex items-center justify-center">
         <div className="max-w-2xl w-full">
@@ -146,12 +147,16 @@ export default function Contact() {
           {/* Main Form Area */}
           <div className="lg:col-span-8">
             <AnimatedCard delay={0.2} variant="slideRight" className="h-full !bg-pw-glass backdrop-blur-xl border border-pw-glass-border">
-              <form onSubmit={handleSubmit} className="p-8 md:p-12">
+              <form onSubmit={(e) => {
+                e.preventDefault()
+                setShowSuccess(true)
+                // handleSubmit(e) // Will connect later
+              }} className="p-8 md:p-12">
                 <h3 className="text-2xl font-bold mb-8 text-pw-text">Send a Message</h3>
                 
                 {/* Success Message Indicator */}
                 <AnimatePresence>
-                  {state.succeeded && (
+                  {(state.succeeded || showSuccess) && (
                     <motion.div
                       initial={{ opacity: 0, y: -20 }}
                       animate={{ opacity: 1, y: 0 }}

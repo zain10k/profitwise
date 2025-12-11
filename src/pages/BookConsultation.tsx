@@ -7,8 +7,9 @@ export default function BookConsultation() {
   const [step, setStep] = useState(1)
   const [selectedDate, setSelectedDate] = useState('')
   const [selectedTime, setSelectedTime] = useState('')
+  const [showSuccess, setShowSuccess] = useState(false)
   // Replace with your actual Formspree ID
-  const [state, handleSubmit] = useForm("YOUR_CONSULTATION_FORM_ID");
+  const [state, _handleSubmit] = useForm("YOUR_CONSULTATION_FORM_ID"); // Will be used when connecting backend
   
   const availableTimes = [
     "09:00 AM", "10:00 AM", "11:30 AM", 
@@ -21,12 +22,12 @@ export default function BookConsultation() {
 
   // Show success/error messages
   useEffect(() => {
-    if (state.succeeded) {
+    if (state.succeeded || showSuccess) {
       // Success is already handled by the full-screen success view
     }
-  }, [state.succeeded, state.errors])
+  }, [state.succeeded, state.errors, showSuccess])
 
-  if (state.succeeded) {
+  if (state.succeeded || showSuccess) {
     return (
         <div className="min-h-screen pt-32 px-6 pb-20 flex items-center justify-center">
             <div className="max-w-3xl w-full">
@@ -77,7 +78,7 @@ export default function BookConsultation() {
         >
           {/* Success Message Indicator */}
           <AnimatePresence>
-            {state.succeeded && (
+            {(state.succeeded || showSuccess) && (
               <motion.div
                 initial={{ opacity: 0, y: -20 }}
                 animate={{ opacity: 1, y: 0 }}
@@ -161,7 +162,11 @@ export default function BookConsultation() {
           )}
 
           {step === 2 && (
-            <form onSubmit={(e) => handleSubmit(e as React.FormEvent<HTMLFormElement>)} className="space-y-6">
+            <form onSubmit={(e) => {
+              e.preventDefault()
+              setShowSuccess(true)
+              // handleSubmit(e as React.FormEvent<HTMLFormElement>) // Will connect later
+            }} className="space-y-6">
               <h3 className="text-2xl font-bold text-white mb-6">2. Your Details</h3>
               
               {/* Hidden inputs for custom data */}

@@ -1,6 +1,7 @@
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { useLocation, useNavigate } from 'react-router-dom'
+import { useForm } from '@formspree/react'
 import AnimatedCard from '../components/AnimatedCard'
 import AnimatedButton from '../components/AnimatedButton'
 
@@ -8,6 +9,10 @@ export default function JobApplication() {
   const location = useLocation()
   const navigate = useNavigate()
   const position = new URLSearchParams(location.search).get('position') || ''
+
+  // Formspree form endpoint
+  // Form ID: xqargqoj
+  const [state, handleSubmit] = useForm("xqargqoj")
 
   const [formData, setFormData] = useState({
     fullName: '',
@@ -29,42 +34,13 @@ export default function JobApplication() {
     cv: null as File | null
   })
 
-  const [isSubmitting, setIsSubmitting] = useState(false)
   const [cvFileName, setCvFileName] = useState('')
   const [submitStatus, setSubmitStatus] = useState<'idle' | 'success' | 'error'>('idle')
 
-  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
-    setFormData({
-      ...formData,
-      [e.target.name]: e.target.value,
-    })
-  }
-
-  const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const file = e.target.files?.[0]
-    if (file) {
-      setFormData({
-        ...formData,
-        cv: file
-      })
-      setCvFileName(file.name)
-    }
-  }
-
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault()
-    setIsSubmitting(true)
-    setSubmitStatus('idle')
-    
-    try {
-      // Simulate form submission
-      await new Promise(resolve => setTimeout(resolve, 1500))
-      
-      console.log('Application submitted:', formData)
-      
-      // Always show success for now (will connect backend later)
+  // Update submit status based on Formspree state
+  useEffect(() => {
+    if (state.succeeded) {
       setSubmitStatus('success')
-      
       // Reset form after showing success message
       setTimeout(() => {
         setFormData({
@@ -89,37 +65,43 @@ export default function JobApplication() {
         setCvFileName('')
         setSubmitStatus('idle')
       }, 3000)
-    } catch (error) {
-      // For now, always show success even on error (will connect backend later)
-      setSubmitStatus('success')
-      console.log('Application submitted:', formData)
-      
-      setTimeout(() => {
-        setFormData({
-          fullName: '',
-          email: '',
-          phone: '',
-          location: '',
-          eligibleToWork: '',
-          commutableDistance: '',
-          position: '',
-          hearAbout: '',
-          currentlyEmployed: '',
-          noticePeriod: '',
-          employmentType: '',
-          salaryExpectations: '',
-          whyWorkHere: '',
-          attractedToPosition: '',
-          companyValues: '',
-          lookingFor: '',
-          cv: null
-        })
-        setCvFileName('')
-        setSubmitStatus('idle')
-      }, 3000)
-    } finally {
-      setIsSubmitting(false)
+    } else if (state.errors) {
+      setSubmitStatus('error')
     }
+  }, [state.succeeded, state.errors])
+
+  // Log errors for debugging
+  useEffect(() => {
+    if (state.errors) {
+      console.error('Formspree submission error:', state.errors)
+    }
+  }, [state.errors])
+
+  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
+    setFormData({
+      ...formData,
+      [e.target.name]: e.target.value,
+    })
+  }
+
+  const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0]
+    if (file) {
+      setFormData({
+        ...formData,
+        cv: file
+      })
+      setCvFileName(file.name)
+    }
+  }
+
+  const onSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault()
+    setSubmitStatus('idle')
+    
+    // Formspree's handleSubmit will automatically serialize the form
+    // Make sure all inputs have proper name attributes
+    await handleSubmit(e)
   }
 
   return (
@@ -138,7 +120,7 @@ export default function JobApplication() {
         </motion.div>
 
         <AnimatedCard delay={0.2} variant="slideUp" className="!bg-pw-glass backdrop-blur-xl border border-pw-glass-border">
-          <form onSubmit={handleSubmit} className="p-8 md:p-12">
+          <form onSubmit={onSubmit} className="p-8 md:p-12" encType="multipart/form-data">
             
             {/* Success Message Indicator */}
             <AnimatePresence>
@@ -519,9 +501,9 @@ export default function JobApplication() {
                 <AnimatedButton 
                   type="submit" 
                   className="px-8"
-                  onClick={isSubmitting ? () => {} : undefined}
+                  disabled={state.submitting}
                 >
-                  {isSubmitting ? 'Submitting...' : 'Submit Application'}
+                  {state.submitting ? 'Submitting...' : 'Submit Application'}
                 </AnimatedButton>
               </div>
             </div>

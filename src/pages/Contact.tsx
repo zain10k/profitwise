@@ -29,9 +29,9 @@ const contactMethods = [
 ]
 
 export default function Contact() {
-  // Formspree form endpoint for project-based form
-  // Using the form key format: f/{formKey}
-  const [state, handleSubmit] = useForm("contactForm");
+  // Formspree form endpoint
+  // Form ID: movgpdbq
+  const [state, handleSubmit] = useForm("movgpdbq");
 
   const [formData, setFormData] = useState({
     firstName: '',

@@ -24,7 +24,7 @@ export default function Home() {
             transition={{ duration: 0.8 }}
             className="max-w-3xl"
           >
-            <p className="text-pw-primary font-bold uppercase tracking-widest mb-4">Strategy • Growth • Innovation</p>
+            <p className="text-pw-primary font-bold uppercase tracking-widest mb-4">Wisdom-Powered Business Solutions</p>
             <h1 className="text-5xl md:text-7xl font-extrabold leading-tight mb-8 tracking-tight text-white">
               Unlock Better <br />
               <span className="text-pw-primary">
@@ -46,62 +46,62 @@ export default function Home() {
         </div>
       </div>
 
-      {/* What's New / Insights Grid (Simon-Kucher Style) */}
+      {/* Open Positions Section */}
       <div className="bg-transparent py-24 border-t border-white/5">
         <div className="max-w-7xl mx-auto px-6">
           <div className="flex justify-between items-end mb-12">
             <div>
-              <h2 className="text-4xl font-bold text-white mb-4">Latest Insights</h2>
-              <p className="text-pw-text-muted max-w-2xl">Leading thinking on pricing, marketing, and commercial strategy.</p>
+              <h2 className="text-4xl font-bold text-white mb-4">Open Positions</h2>
+              <p className="text-pw-text-muted max-w-2xl">Join our team and help shape the future of strategic consulting.</p>
             </div>
-            <Link to="/articles" className="text-pw-primary text-sm font-bold uppercase tracking-wider hover:text-white transition-colors hidden md:block">
-              View All Insights →
+            <Link to="/careers/roles" className="text-pw-primary text-sm font-bold uppercase tracking-wider hover:text-white transition-colors hidden md:block">
+              View All Positions →
             </Link>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            {/* Featured Large Article */}
-            <div className="md:col-span-2 relative group cursor-pointer rounded-none overflow-hidden h-[500px] bg-pw-glass border border-pw-glass-border">
+            {/* Featured Position */}
+            <Link to="/careers/roles" className="md:col-span-2 relative group cursor-pointer rounded-none overflow-hidden h-[500px] bg-pw-glass border border-pw-glass-border hover:border-pw-primary/30 transition-colors">
               <div className="h-3/5 overflow-hidden">
                  <img 
-                  src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=2070" 
-                  alt="Data Analytics"
+                  src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?q=80&w=2070" 
+                  alt="Team Collaboration"
                   className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
                 />
               </div>
               <div className="p-8 h-2/5 flex flex-col justify-center bg-pw-bg-dark border-t border-pw-primary/20">
-                <span className="text-pw-primary text-xs font-bold uppercase tracking-widest mb-3">Featured Report</span>
+                <span className="text-pw-primary text-xs font-bold uppercase tracking-widest mb-3">Featured Role</span>
                 <h3 className="text-2xl font-bold text-white mb-3 group-hover:text-pw-primary transition-colors">
-                  The Future of Pricing: AI-Driven Dynamic Models
+                  Intelligence Analyst
                 </h3>
                 <p className="text-pw-text-muted line-clamp-2">
-                  How leading firms are using artificial intelligence to optimize pricing in real-time without alienating customers.
+                  Support our consulting projects and contribute to the firm's growth through research and strategic analysis.
                 </p>
               </div>
-            </div>
+            </Link>
 
-            {/* Side Articles */}
+            {/* Side Positions */}
             <div className="flex flex-col gap-8">
-              <div className="bg-pw-bg-dark border border-pw-glass-border p-8 h-full hover:border-pw-primary/30 transition-colors cursor-pointer group flex flex-col">
-                <span className="text-pw-primary text-xs font-bold uppercase tracking-widest mb-3 block">Sustainability</span>
+              <Link to="/careers/roles" className="bg-pw-bg-dark border border-pw-glass-border p-8 h-full hover:border-pw-primary/30 transition-colors cursor-pointer group flex flex-col">
+                <span className="text-pw-primary text-xs font-bold uppercase tracking-widest mb-3 block">Technology</span>
                 <h3 className="text-xl font-bold text-white mb-3 group-hover:text-pw-primary transition-colors">
-                  Green Premium or Green Discount?
+                  Application Developer Intern
                 </h3>
                 <p className="text-sm text-pw-text-muted mb-4 flex-grow">
-                  Analyzing consumer willingness to pay for sustainable products in 2025.
+                  Hands-on experience working on real projects for both internal systems and client applications.
                 </p>
-                 <span className="text-xs font-bold uppercase tracking-wider text-white group-hover:text-pw-primary">Read More →</span>
-              </div>
-              <div className="bg-pw-bg-dark border border-pw-glass-border p-8 h-full hover:border-pw-primary/30 transition-colors cursor-pointer group flex flex-col">
-                <span className="text-pw-primary text-xs font-bold uppercase tracking-widest mb-3 block">Healthcare</span>
+                 <span className="text-xs font-bold uppercase tracking-wider text-white group-hover:text-pw-primary">View Role →</span>
+              </Link>
+              <Link to="/careers" className="bg-pw-bg-dark border border-pw-glass-border p-8 h-full hover:border-pw-primary/30 transition-colors cursor-pointer group flex flex-col">
+                <span className="text-pw-primary text-xs font-bold uppercase tracking-widest mb-3 block">Careers</span>
                 <h3 className="text-xl font-bold text-white mb-3 group-hover:text-pw-primary transition-colors">
-                  Value-Based Care Models
+                  Explore All Opportunities
                 </h3>
                 <p className="text-sm text-pw-text-muted mb-4 flex-grow">
-                  Transitioning from fee-for-service to outcome-based reimbursement.
+                  Discover why ProfitWise is the right place to build your consulting career.
                 </p>
-                <span className="text-xs font-bold uppercase tracking-wider text-white group-hover:text-pw-primary">Read More →</span>
-              </div>
+                <span className="text-xs font-bold uppercase tracking-wider text-white group-hover:text-pw-primary">Learn More →</span>
+              </Link>
             </div>
           </div>
         </div>
@@ -117,16 +117,13 @@ export default function Home() {
             </p>
           </div>
           
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-1">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-1 mb-12">
             {[
-              { name: "Consumer Products", img: "https://images.unsplash.com/photo-1556740738-b6a63e27c4df?q=80&w=2070", desc: "Retail, Fashion, FMCG" },
-              { name: "Financial Services", img: "https://images.unsplash.com/photo-1559526324-4b87b5e36e44?q=80&w=2071", desc: "Banking, Insurance, Fintech" },
-              { name: "Industrials", img: "https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?q=80&w=2070", desc: "Manufacturing, Logistics" },
-              { name: "Healthcare", img: "https://images.unsplash.com/photo-1516549655169-df83a0774514?q=80&w=2070", desc: "Pharma, MedTech, Providers" },
-              { name: "Technology", img: "https://images.unsplash.com/photo-1519389950473-47ba0277781c?q=80&w=2070", desc: "Software, Media, Telecom" },
-              { name: "Energy", img: "https://images.unsplash.com/photo-1466611653911-95081537e5b7?q=80&w=2070", desc: "Oil & Gas, Renewables, Utilities" }
+              { name: "Consumer Products & Retail", id: "consumer-products", img: "https://images.unsplash.com/photo-1556740738-b6a63e27c4df?q=80&w=2070&auto=format&fit=crop", desc: "Navigating shifting consumer behaviors and digital disruption" },
+              { name: "Technology & Digital Services", id: "technology-digital-services", img: "https://images.unsplash.com/photo-1519389950473-47ba0277781c?q=80&w=2070&auto=format&fit=crop", desc: "Scaling platforms and monetizing digital assets" },
+              { name: "Healthcare & Life Sciences", id: "healthcare-life-sciences", img: "https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?q=80&w=2070&auto=format&fit=crop", desc: "Improving outcomes through operational excellence" }
             ].map((ind, i) => (
-              <Link to="/industries" key={i} className="group relative h-80 overflow-hidden block">
+              <Link to={`/industries/${ind.id}`} key={i} className="group relative h-80 overflow-hidden block">
                 <img 
                   src={ind.img} 
                   alt={ind.name}
@@ -144,6 +141,16 @@ export default function Home() {
                 </div>
               </Link>
             ))}
+          </div>
+          
+          <div className="text-center">
+            <Link 
+              to="/industries" 
+              className="inline-flex items-center px-8 py-4 rounded-full border border-pw-glass-border hover:bg-pw-glass-light transition-colors font-bold uppercase tracking-wider text-xs text-white group"
+            >
+              View the Industries We Serve
+              <span className="ml-2 group-hover:translate-x-1 transition-transform">→</span>
+            </Link>
           </div>
         </div>
       </div>

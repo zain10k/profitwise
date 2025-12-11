@@ -46,18 +46,6 @@ const navStructure = [
   },
   { 
     type: 'dropdown', 
-    label: 'Insights', 
-    path: '/articles',
-    items: [
-      { label: 'Latest Articles', path: '/articles' },
-      { label: 'Case Studies', path: '/case-studies' },
-      { label: 'Events & Webinars', path: '/events' },
-      { label: 'Client Testimonials', path: '/testimonials' },
-      { label: 'Resources / Reports', path: '/resources' },
-    ]
-  },
-  { 
-    type: 'dropdown', 
     label: 'Careers', 
     path: '/careers',
     items: [

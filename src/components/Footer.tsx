@@ -7,7 +7,7 @@ export default function Footer() {
   return (
     <footer className="relative z-10 border-t border-white/10 bg-transparent py-12 text-sm text-pw-subtle font-sans">
       <div className="max-w-7xl mx-auto px-6">
-        <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-8 mb-8">
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-8 mb-8">
           {/* Brand Section */}
           <div className="col-span-2 lg:col-span-2 space-y-4">
             <Link to="/" className="flex items-center gap-3 group w-fit">
@@ -23,7 +23,7 @@ export default function Footer() {
               </div>
             </Link>
             <p className="max-w-sm leading-relaxed text-pw-text-muted text-xs">
-              Global consultancy delivering strategic clarity and operational excellence for the accelerated future.
+              Wisdom-Powered Business Solutions
             </p>
           </div>
 
@@ -55,16 +55,6 @@ export default function Footer() {
             </nav>
           </div>
 
-          {/* Links Column 3 */}
-          <div className="space-y-4">
-            <h4 className="font-bold text-white tracking-widest uppercase text-xs">Insights</h4>
-            <nav className="flex flex-col space-y-2 text-sm">
-              <Link to="/articles" className="text-pw-text-muted hover:text-pw-primary transition-colors">Articles</Link>
-              <Link to="/case-studies" className="text-pw-text-muted hover:text-pw-primary transition-colors">Case Studies</Link>
-              <Link to="/events" className="text-pw-text-muted hover:text-pw-primary transition-colors">Events</Link>
-              <Link to="/resources" className="text-pw-text-muted hover:text-pw-primary transition-colors">Resources</Link>
-            </nav>
-          </div>
         </div>
 
         <div className="pt-6 border-t border-white/5 flex flex-col md:flex-row justify-between items-center gap-4 text-xs text-pw-text-subtle">

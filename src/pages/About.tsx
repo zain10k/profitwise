@@ -59,7 +59,7 @@ export default function About() {
             About ProfitWise
           </h1>
           <p className="text-xl max-w-3xl mx-auto text-pw-muted leading-relaxed">
-            Helping businesses grow with clarity, confidence, and practical guidance.
+            Wisdom-Powered Business Solutions
           </p>
         </motion.div>
 

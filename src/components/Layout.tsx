@@ -34,12 +34,14 @@ const navStructure = [
     label: 'Industries', 
     path: '/industries',
     items: [
-      { label: 'Consumer Products', path: '/industries/consumer-products' },
-      { label: 'Financial Services', path: '/industries/financial-services' },
+      { label: 'Consumer Products & Retail', path: '/industries/consumer-products' },
+      { label: 'Technology & Digital Services', path: '/industries/technology-digital-services' },
+      { label: 'Manufacturing & Industrial', path: '/industries/manufacturing-industrial' },
       { label: 'Healthcare & Life Sciences', path: '/industries/healthcare-life-sciences' },
-      { label: 'Industrials', path: '/industries/industrials' },
-      { label: 'Technology & Media', path: '/industries/technology-media' },
-      { label: 'Energy', path: '/industries/energy' },
+      { label: 'Hospitality & Travel', path: '/industries/hospitality-travel' },
+      { label: 'Professional Services', path: '/industries/professional-services' },
+      { label: 'Startups & Emerging Businesses', path: '/industries/startups-emerging-businesses' },
+      { label: 'Sustainability & ESG-Focused Sectors', path: '/industries/sustainability-esg' },
     ]
   },
   { 

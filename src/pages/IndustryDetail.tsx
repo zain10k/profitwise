@@ -118,7 +118,7 @@ export default function IndustryDetail() {
   }
 
   return (
-    <div className="min-h-screen bg-pw-bg-dark">
+    <div className="min-h-screen bg-transparent">
       {/* Hero Section */}
       <div className="relative h-[60vh] w-full overflow-hidden">
         <div className="absolute inset-0">

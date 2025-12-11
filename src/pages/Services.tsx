@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion'
-import { Link } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
 import AnimatedButton from '../components/AnimatedButton'
 
 // Matches the routes defined in Layout.tsx / App.tsx
@@ -55,6 +55,7 @@ const SERVICES = [
 ]
 
 export default function Services() {
+  const navigate = useNavigate()
   return (
     <div className="min-h-screen py-20 px-6">
       <div className="max-w-7xl mx-auto">
@@ -118,7 +119,7 @@ export default function Services() {
           <p className="text-lg text-pw-text-muted mb-8">
             We'll solve your business challenges fast.
           </p>
-          <AnimatedButton onClick={() => window.location.href='/book-consultation'}>
+          <AnimatedButton onClick={() => navigate('/book-consultation')}>
             Book a Consultation
           </AnimatedButton>
         </div>

@@ -1,4 +1,4 @@
-import { useParams, Link } from 'react-router-dom'
+import { useParams, Link, useNavigate } from 'react-router-dom'
 import { motion } from 'framer-motion'
 import AnimatedButton from '../components/AnimatedButton'
 
@@ -79,6 +79,7 @@ const INDUSTRY_DATA: Record<string, any> = {
 
 export default function IndustryDetail() {
   const { id } = useParams()
+  const navigate = useNavigate()
   const industry = INDUSTRY_DATA[id || '']
 
   if (!industry) {
@@ -143,7 +144,7 @@ export default function IndustryDetail() {
               ))}
             </div>
 
-            <AnimatedButton onClick={() => window.location.href='/book-consultation'}>
+            <AnimatedButton onClick={() => navigate('/book-consultation')}>
               Consult Our Experts
             </AnimatedButton>
           </div>

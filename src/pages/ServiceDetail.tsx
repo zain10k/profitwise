@@ -1,4 +1,4 @@
-import { useParams, Link } from 'react-router-dom'
+import { useParams, Link, useNavigate } from 'react-router-dom'
 import { motion } from 'framer-motion'
 import AnimatedButton from '../components/AnimatedButton'
 
@@ -261,6 +261,7 @@ const CAPABILITY_DATA: Record<string, any> = {
 
 export default function ServiceDetail() {
   const { id } = useParams()
+  const navigate = useNavigate()
   const service = CAPABILITY_DATA[id || '']
 
   if (!service) {
@@ -419,7 +420,7 @@ export default function ServiceDetail() {
               </div>
             )}
 
-            <AnimatedButton onClick={() => window.location.href='/book-consultation'}>
+            <AnimatedButton onClick={() => navigate('/book-consultation')}>
               Speak with an Expert
             </AnimatedButton>
           </div>

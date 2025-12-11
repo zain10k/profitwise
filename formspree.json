@@ -1,0 +1,44 @@
+{
+  "project": "2889903189895675495",
+  "forms": {
+    "contactForm": {
+      "name": "Contact Form - Get in Touch",
+      "actions": [
+        {
+          "type": "email",
+          "to": "info@profitwiseconsultants.com"
+        }
+      ],
+      "fields": {
+        "firstName": {
+          "type": "text",
+          "required": true
+        },
+        "lastName": {
+          "type": "text",
+          "required": true
+        },
+        "email": {
+          "type": "email",
+          "required": true
+        },
+        "company": {
+          "type": "text",
+          "required": false
+        },
+        "role": {
+          "type": "text",
+          "required": false
+        },
+        "subject": {
+          "type": "text",
+          "required": true
+        },
+        "message": {
+          "type": "text",
+          "required": true
+        }
+      }
+    }
+  }
+}

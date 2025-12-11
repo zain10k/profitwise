@@ -105,31 +105,8 @@ export default function JobApplication() {
     }
   }
 
-  const onSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
-    e.preventDefault()
-    setSubmitStatus('idle')
-    
-    // Debug: Log form data before submission
-    console.log('Submitting form with data:', {
-      ...formData,
-      cv: formData.cv ? `${formData.cv.name} (${(formData.cv.size / 1024 / 1024).toFixed(2)} MB)` : 'No file'
-    })
-    
-    // Check if file is present
-    if (!formData.cv) {
-      console.warn('No CV file selected')
-    }
-    
-    try {
-      // Formspree's handleSubmit will automatically serialize the form
-      // Make sure all inputs have proper name attributes
-      const result = await handleSubmit(e)
-      console.log('Form submission result:', result)
-    } catch (error) {
-      console.error('Form submission error:', error)
-      setSubmitStatus('error')
-    }
-  }
+  // Formspree's handleSubmit will automatically serialize the form
+  // We use it directly on the form's onSubmit, just like the Contact form
 
   return (
     <div className="min-h-screen py-20 px-6">

@@ -89,30 +89,47 @@ const roles = [
     ]
   },
   {
-    title: "Advertising & Marketing Associate",
-    location: "London, UK",
+    title: "Business Advisory Consultant",
+    location: "Unit 6a, 4 Creek Road, Barking, IG11 0JH (UK client travel as required)",
     type: "Full-time",
     salary: null,
-    dept: "Marketing & Advertising",
+    dept: "Consulting",
     expanded: false,
     about: null,
-    overview: "We are seeking a strategic and hands-on Advertising & Marketing Associate to drive our campaigns. You will take the lead on client-facing projects while supporting Visionary's internal brand growth.",
+    overview: "The Business Consultant will partner directly with clients to understand their unique business needs, analyse challenges, and deliver high-quality consulting solutions. This client-facing role requires strong advisory skills, clear communication, and the ability to provide actionable recommendations that enhance client performance, efficiency, and growth.",
     responsibilities: [
-      "Develop marketing strategies & campaigns",
-      "Manage paid advertising (Google/Meta)",
-      "Conduct market research & analysis",
-      "Oversee social media & content",
-      "Analyze performance & report to clients"
+      "Engage with clients to understand their business objectives, operational requirements, and challenges.",
+      "Provide tailored recommendations and expert guidance that enable informed decision-making.",
+      "Deliver consultancy solutions that enhance efficiency, profitability, and strategic direction.",
+      "Build and maintain trust-based, long-term client relationships.",
+      "Serve as the primary point of contact for client queries, support, and project updates.",
+      "Analyse client processes, data, and structures to identify inefficiencies, gaps, or opportunities.",
+      "Contribute to the development and improvement of Profitwise Consultants' tools, methodologies, and service offerings.",
+      "Support internal business development initiatives as required.",
+      "Assist in creating new templates, frameworks, or solutions to enhance consultancy services."
     ],
     qualifications: [
-      "Master's degree in relevant field",
-      "Experience in digital marketing/ads",
-      "Strong analytical & creative skills",
-      "Excellent communication skills",
-      "Proactive & organized mindset"
+      "Strong communication and client-facing skills.",
+      "Ability to confidently advise clients at all levels.",
+      "Excellent analytical and problem-solving abilities.",
+      "High-level report-writing and presentation skills.",
+      "Ability to manage multiple projects and deadlines.",
+      "Experience in consulting, advisory, or professional services.",
+      "Understanding of UK business operations and market trends.",
+      "Proficiency with analysis tools (e.g., Power BI, Excel).",
+      "A degree in Business, Engineering, Technology, or a related field."
     ],
     benefits: [
-      "Ideally positioned for someone who wants to blend strategy with execution and see the direct impact of their work on client success."
+      "Professional, client-focused, and service-oriented environment.",
+      "Opportunity to work with diverse clients and build long-term relationships.",
+      "Support for professional development and growth in consulting.",
+      "Competitive compensation package."
+    ],
+    personalAttributes: [
+      "Professional, client-focused, and service-oriented.",
+      "Confident, proactive, and solution-driven.",
+      "High attention to detail and commitment to quality.",
+      "Able to represent Profitwise Consultants Ltd professionally at all times."
     ]
   }
 ]
@@ -261,6 +278,21 @@ export default function CareersRoles() {
                           </ul>
                         )}
                       </div>
+
+                      {/* Personal Attributes */}
+                      {(role as any).personalAttributes && (
+                        <div>
+                          <h4 className="text-xl font-bold text-white mb-4">Personal Attributes</h4>
+                          <ul className="space-y-2">
+                            {(role as any).personalAttributes.map((attribute: string, idx: number) => (
+                              <li key={idx} className="text-pw-text-muted leading-relaxed flex items-start">
+                                <span className="text-pw-primary mr-2 mt-1">•</span>
+                                <span>{attribute}</span>
+                              </li>
+                            ))}
+                          </ul>
+                        </div>
+                      )}
 
                       {/* Apply Button */}
                       <div className="pt-4">

@@ -51,7 +51,6 @@ const navStructure = [
     items: [
       { label: 'Why Join Us', path: '/careers' },
       { label: 'Open Roles', path: '/careers/roles' },
-      { label: 'Life at ProfitWise', path: '/careers/life' },
     ]
   },
   { 
@@ -60,8 +59,6 @@ const navStructure = [
     path: '/about',
     items: [
       { label: 'Who We Are', path: '/about' },
-      { label: 'Leadership', path: '/leadership' },
-      { label: 'Global Locations', path: '/locations' },
       { label: 'Contact Us', path: '/contact' },
     ]
   }

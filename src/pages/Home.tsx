@@ -24,11 +24,11 @@ export default function Home() {
             transition={{ duration: 0.8 }}
             className="max-w-3xl"
           >
-            <p className="text-pw-primary font-bold uppercase tracking-widest mb-4">Wisdom-Powered Business Solutions</p>
+            <p className="text-pw-primary font-bold uppercase tracking-widest mb-4">Unlock Better Growth</p>
             <h1 className="text-5xl md:text-7xl font-extrabold leading-tight mb-8 tracking-tight text-white">
-              Unlock Better <br />
+            Wisdom-Powered <br />
               <span className="text-pw-primary">
-                Growth
+                Business Solutions
               </span>
             </h1>
             <p className="text-xl md:text-2xl text-pw-text-muted mb-10 max-w-2xl leading-relaxed">

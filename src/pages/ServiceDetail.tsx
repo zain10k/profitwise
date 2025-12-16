@@ -297,7 +297,9 @@ export default function ServiceDetail() {
               transition={{ duration: 0.8 }}
             >
               <p className="text-pw-primary font-bold uppercase tracking-widest mb-4">Capabilities</p>
-              <h1 className="text-5xl md:text-7xl font-extrabold text-white mb-6">{service.title}</h1>
+              <h1 className="text-4xl md:text-6xl lg:text-7xl font-extrabold leading-tight tracking-tight text-white mb-6 drop-shadow-[0_10px_40px_rgba(0,0,0,0.9)]">
+                {service.title}
+              </h1>
               <p className="text-xl md:text-2xl text-pw-text-muted max-w-3xl leading-relaxed">
                 {service.subtitle}
               </p>

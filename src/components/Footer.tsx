@@ -47,6 +47,7 @@ export default function Footer() {
             <h4 className="font-bold text-white tracking-widest uppercase text-xs">Company</h4>
             <nav className="flex flex-col space-y-2 text-sm">
               <Link to="/about" className="text-pw-text-muted hover:text-pw-primary transition-colors">About Us</Link>
+              <Link to="/faq" className="text-pw-text-muted hover:text-pw-primary transition-colors">FAQ</Link>
               <Link to="/careers" className="text-pw-text-muted hover:text-pw-primary transition-colors">Careers</Link>
               <Link to="/contact" className="text-pw-text-muted hover:text-pw-primary transition-colors">Contact</Link>
               <Link to="/book-consultation" className="text-pw-text-muted hover:text-pw-primary transition-colors">Book Consultation</Link>

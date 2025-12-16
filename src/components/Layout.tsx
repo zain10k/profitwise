@@ -59,6 +59,7 @@ const navStructure = [
     path: '/about',
     items: [
       { label: 'Who We Are', path: '/about' },
+      { label: 'FAQ', path: '/faq' },
       { label: 'Contact Us', path: '/contact' },
     ]
   }

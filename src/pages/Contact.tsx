@@ -26,6 +26,13 @@ const contactMethods = [
     desc: 'Visit our main office.',
     link: null,
   },
+  {
+    icon: '💼',
+    title: 'LinkedIn',
+    value: 'Connect with us on LinkedIn',
+    desc: 'Follow our company updates.',
+    link: 'https://www.linkedin.com/company/profitwise-consultants-ltd/posts/?feedView=all',
+  },
 ]
 
 export default function Contact() {

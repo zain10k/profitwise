@@ -51,6 +51,7 @@ export default function Footer() {
               <Link to="/careers" className="text-pw-text-muted hover:text-pw-primary transition-colors">Careers</Link>
               <Link to="/contact" className="text-pw-text-muted hover:text-pw-primary transition-colors">Contact</Link>
               <Link to="/book-consultation" className="text-pw-text-muted hover:text-pw-primary transition-colors">Book Consultation</Link>
+              <a href="https://www.linkedin.com/company/profitwise-consultants-ltd/posts/?feedView=all" target="_blank" rel="noopener noreferrer" className="text-pw-text-muted hover:text-pw-primary transition-colors">LinkedIn</a>
             </nav>
           </div>
 

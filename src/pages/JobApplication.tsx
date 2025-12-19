@@ -301,6 +301,7 @@ export default function JobApplication() {
                     <option value="Intelligence Analyst">Intelligence Analyst</option>
                     <option value="Application Developer Intern (Associate Level)">Application Developer Intern (Associate Level)</option>
                     <option value="Business Advisory Consultant">Business Advisory Consultant</option>
+                    <option value="Marketing and Commercial Manager">Marketing and Commercial Manager</option>
                     <option value="General Application">General Application</option>
                   </select>
                 </div>

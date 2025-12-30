@@ -5,47 +5,6 @@ import AnimatedButton from '../components/AnimatedButton'
 
 const roles = [
   {
-    title: "Intelligence Analyst",
-    location: "Hybrid / On-site",
-    type: "Full-time",
-    salary: "Competitive + Performance Bonus",
-    dept: "Intelligence & Analysis",
-    expanded: false,
-    about: "At Profitwise, we are a growing consultancy and solutions-driven startup focused on helping businesses operate smarter through insight, technology, and strategic guidance. We support organisations in identifying opportunities, managing risks, and making informed decisions, all while strengthening our own internal capabilities as we scale.",
-    overview: "We are looking for a proactive and analytical Intelligence Analyst to support our consulting projects and contribute to the firm's growth. This role is ideal for someone who enjoys research, strategic thinking, and turning complex information into clear and actionable insights. You will work closely with consultants to support client engagements, build internal capabilities, and help shape business development efforts.",
-    responsibilities: [
-      "Conduct focused, high-quality research using open-source data, industry reports, and financial information to support client projects and internal strategy.",
-      "Analyse industry trends, competitor activity, customer behaviour, and emerging opportunities to strengthen client strategies and identify growth areas for the consultancy.",
-      "Translate complex quantitative and qualitative data into clear insights, summaries, and visual dashboards that guide confident decision-making.",
-      "Identify and assess business, regulatory, market, and operational risks. Provide clients and consultants with practical recommendations to mitigate risks or turn them into opportunities.",
-      "Work alongside consultants to shape proposals, build strategies, and present business solutions.",
-      "Offer insights that directly contribute to measurable improvements in client performance and growth.",
-      "Prepare professional, client-ready reports and deliver presentations that clearly communicate key findings and strategic recommendations.",
-      "Work hands-on with the team to deliver client work and enhance internal processes.",
-      "Support the development of new tools, frameworks, and service offerings as the company expands.",
-      "Identify new markets, opportunities, and potential client sectors using research and intelligence.",
-      "Contribute ideas that help strengthen our service portfolio and improve Profitwise Consultants' market position."
-    ],
-    qualifications: [
-      "Strong analytical, research, and problem-solving skills.",
-      "Ability to interpret data and identify trends or patterns.",
-      "Clear written and verbal communication, especially for reporting and presentations.",
-      "Comfortable using digital tools such as Excel, dashboards, or research platforms.",
-      "High attention to detail and the ability to manage and organise large amounts of information.",
-      "Understanding of business, risk, or market analysis (can be developed on the job).",
-      "Ability to work independently and handle multiple tasks with accuracy.",
-      "A degree in Business, International Management, Engineering, Technology, Data Analysis, or a related field."
-    ],
-    benefits: [
-      "Competitive salary with performance-based bonuses.",
-      "A chance to contribute directly to a fast-growing startup where your work has visible impact.",
-      "Opportunities to advance into senior analysis, strategy, or service development roles.",
-      "Flexible working options (remote/hybrid).",
-      "A supportive and collaborative work environment.",
-      "Involvement in shaping new intelligence services, tools, and internal systems."
-    ]
-  },
-  {
     title: "Application Developer Intern (Associate Level)",
     location: "Remote / Hybrid",
     type: "Internship (Part-time or Full-time)",
@@ -130,44 +89,6 @@ const roles = [
       "Confident, proactive, and solution-driven.",
       "High attention to detail and commitment to quality.",
       "Able to represent Profitwise Consultants Ltd professionally at all times."
-    ]
-  },
-  {
-    title: "Marketing and Commercial Manager",
-    location: "United Kingdom",
-    type: "Full-time, Permanent",
-    salary: "£35,000 – £42,000 per annum",
-    dept: "Marketing & Commercial",
-    expanded: false,
-    about: null,
-    overview: "The Marketing and Commercial Manager will play a key role in shaping and delivering the company's marketing and commercial strategy. Working closely with the Director, the successful candidate will promote consultancy and business services, identify new growth opportunities, and support client acquisition and retention. This role requires a combination of marketing expertise, commercial awareness, strategic thinking, and strong stakeholder management skills.",
-    responsibilities: [
-      "Liaise closely with the Director to define the range of consultancy and business services to be promoted and contribute to the development and delivery of marketing and commercial strategies.",
-      "Participate in setting revenue, client acquisition, and growth targets, and develop strategies to attract new clients, retain existing clients, and expand service uptake.",
-      "Conduct market research on industry trends, client demand, competitor offerings, pricing models, and target sectors to inform service development and commercial decision-making.",
-      "Compile and analyse marketing performance data, sales leads, enquiries, and client feedback, producing detailed reports and actionable recommendations for the Director.",
-      "Plan, coordinate, and implement integrated marketing campaigns, including digital marketing, website content, online advertising, email marketing, social media, and professional networking activities.",
-      "Oversee and coordinate marketing and promotional activities, managing any internal or external resources involved in marketing delivery to ensure objectives are met efficiently.",
-      "Build and maintain strong relationships with clients, referral partners, professional networks, and stakeholders to enhance brand awareness and generate new business opportunities.",
-      "Support the preparation and negotiation of commercial proposals, consultancy agreements, and service packages, ensuring clear communication of scope, pricing, and deliverables.",
-      "Prepare and present regular reports on marketing effectiveness, pipeline development, conversion rates, and overall commercial performance, with recommendations for continuous improvement."
-    ],
-    qualifications: [
-      "Proven experience in a marketing, or business development role.",
-      "Strong understanding of marketing strategy, digital marketing, and commercial growth.",
-      "Experience conducting market research and analysing performance data.",
-      "Excellent communication, reporting, and stakeholder management skills.",
-      "Ability to work strategically and collaboratively in a consultancy or professional services environment.",
-      "Experience within management consultancy, business services, or a professional services firm.",
-      "Relevant professional qualifications in marketing or business."
-    ],
-    benefits: [
-      "Competitive salary package (£35,000 – £42,000 per annum).",
-      "Full-time permanent position with 37.5 hours per week.",
-      "Opportunity to shape marketing and commercial strategy at a growing consultancy.",
-      "Work closely with Director on strategic initiatives.",
-      "Professional development opportunities in marketing and commercial management.",
-      "Exposure to diverse client base and business development activities."
     ]
   }
 ]

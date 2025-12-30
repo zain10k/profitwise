@@ -298,10 +298,8 @@ export default function JobApplication() {
                     className="input-pw w-full bg-pw-bg/50 border-pw-glass-border focus:border-pw-primary transition-colors rounded-lg px-4 py-3 text-pw-text appearance-none cursor-pointer"
                   >
                     <option value="">Select a position</option>
-                    <option value="Intelligence Analyst">Intelligence Analyst</option>
                     <option value="Application Developer Intern (Associate Level)">Application Developer Intern (Associate Level)</option>
                     <option value="Business Advisory Consultant">Business Advisory Consultant</option>
-                    <option value="Marketing and Commercial Manager">Marketing and Commercial Manager</option>
                     <option value="General Application">General Application</option>
                   </select>
                 </div>

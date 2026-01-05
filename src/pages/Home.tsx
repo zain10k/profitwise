@@ -120,8 +120,7 @@ export default function Home() {
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-1 mb-12">
             {[
               { name: "Consumer Products & Retail", id: "consumer-products", img: "https://images.unsplash.com/photo-1556740738-b6a63e27c4df?q=80&w=2070&auto=format&fit=crop", desc: "Navigating shifting consumer behaviors and digital disruption" },
-              { name: "Technology & Digital Services", id: "technology-digital-services", img: "https://images.unsplash.com/photo-1519389950473-47ba0277781c?q=80&w=2070&auto=format&fit=crop", desc: "Scaling platforms and monetizing digital assets" },
-              { name: "Healthcare & Life Sciences", id: "healthcare-life-sciences", img: "https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?q=80&w=2070&auto=format&fit=crop", desc: "Improving outcomes through operational excellence" }
+              { name: "Technology & Digital Services", id: "technology-digital-services", img: "https://images.unsplash.com/photo-1519389950473-47ba0277781c?q=80&w=2070&auto=format&fit=crop", desc: "Scaling platforms and monetizing digital assets" }
             ].map((ind, i) => (
               <Link to={`/industries/${ind.id}`} key={i} className="group relative h-80 overflow-hidden block">
                 <img 

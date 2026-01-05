@@ -37,7 +37,6 @@ const navStructure = [
       { label: 'Consumer Products & Retail', path: '/industries/consumer-products' },
       { label: 'Technology & Digital Services', path: '/industries/technology-digital-services' },
       { label: 'Manufacturing & Industrial', path: '/industries/manufacturing-industrial' },
-      { label: 'Healthcare & Life Sciences', path: '/industries/healthcare-life-sciences' },
       { label: 'Hospitality & Travel', path: '/industries/hospitality-travel' },
       { label: 'Professional Services', path: '/industries/professional-services' },
       { label: 'Startups & Emerging Businesses', path: '/industries/startups-emerging-businesses' },

@@ -7,6 +7,7 @@ export default function BookConsultation() {
   const [step, setStep] = useState(1)
   const [selectedDate, setSelectedDate] = useState('')
   const [selectedTime, setSelectedTime] = useState('')
+  const [dateError, setDateError] = useState('')
   // Formspree form endpoint
   // Form ID: xldqowwy
   const [state, handleSubmit] = useForm("xldqowwy")
@@ -16,8 +17,35 @@ export default function BookConsultation() {
     "01:00 PM", "02:30 PM", "04:00 PM"
   ]
 
+  // Get today's date in YYYY-MM-DD format
+  const getTodayDate = () => {
+    const today = new Date()
+    return today.toISOString().split('T')[0]
+  }
+
+  // Check if a date is a weekend (Saturday = 6, Sunday = 0)
+  const isWeekend = (dateString: string) => {
+    // Parse date string (YYYY-MM-DD) in local time to avoid timezone issues
+    const [year, month, day] = dateString.split('-').map(Number)
+    const date = new Date(year, month - 1, day) // month is 0-indexed in Date constructor
+    const dayOfWeek = date.getDay()
+    return dayOfWeek === 0 || dayOfWeek === 6 // Sunday (0) or Saturday (6)
+  }
+
   const handleDateSelect = (e: React.ChangeEvent<HTMLInputElement>) => {
-    setSelectedDate(e.target.value)
+    const dateValue = e.target.value
+    if (dateValue) {
+      if (isWeekend(dateValue)) {
+        setDateError('Please select a weekday. We are closed on weekends.')
+        setSelectedDate('')
+      } else {
+        setDateError('')
+        setSelectedDate(dateValue)
+      }
+    } else {
+      setDateError('')
+      setSelectedDate('')
+    }
   }
 
   // Log errors for debugging
@@ -124,9 +152,25 @@ export default function BookConsultation() {
                     <label className="block text-pw-text-muted text-sm font-bold uppercase tracking-wider mb-3">Select Date</label>
                     <input 
                       type="date" 
-                      className="w-full bg-pw-bg-dark border border-pw-glass-border rounded-lg px-4 py-3 text-white focus:border-pw-primary outline-none transition-colors"
+                      min={getTodayDate()}
+                      value={selectedDate}
+                      className={`w-full bg-pw-bg-dark border rounded-lg px-4 py-3 text-white focus:border-pw-primary outline-none transition-colors ${
+                        dateError ? 'border-red-500' : 'border-pw-glass-border'
+                      }`}
                       onChange={handleDateSelect}
+                      onInvalid={(e) => {
+                        e.preventDefault()
+                        const input = e.target as HTMLInputElement
+                        if (input.value && isWeekend(input.value)) {
+                          setDateError('Please select a weekday. We are closed on weekends.')
+                          setSelectedDate('')
+                        }
+                      }}
                     />
+                    {dateError && (
+                      <p className="mt-2 text-sm text-red-400">{dateError}</p>
+                    )}
+                    <p className="mt-2 text-xs text-pw-text-muted">Business days only (Monday - Friday)</p>
                   </div>
                   <div>
                     <label className="block text-pw-text-muted text-sm font-bold uppercase tracking-wider mb-3">Select Time</label>

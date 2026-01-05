@@ -24,7 +24,7 @@ const contactMethods = [
     title: 'Headquarters',
     value: 'Unit 6A, Firtree House, 4 Creek Road, IG11 0JH',
     desc: 'Visit our main office.',
-    link: null,
+    link: 'https://maps.app.goo.gl/zzh3fEKVDSgMVUPK6?g_st=com.google.maps.preview.copy',
   },
   {
     icon: '💼',
@@ -335,17 +335,38 @@ export default function Contact() {
           </div>
         </div>
         
-        {/* Global Office Map Placeholder / Additional Info */}
+        {/* Office Hours */}
         <motion.div 
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          className="mt-24 p-12 rounded-3xl border border-pw-glass-border bg-pw-glass backdrop-blur-sm text-center"
+          className="mt-24 p-12 rounded-3xl border border-pw-glass-border bg-pw-glass backdrop-blur-sm"
         >
-          <h3 className="text-2xl font-bold mb-4 text-pw-text">Global Presence</h3>
-          <p className="text-pw-muted max-w-2xl mx-auto">
-            ProfitWise operates globally, with experts positioned in key markets to serve our international clientele with local insights and global strategies.
-          </p>
+          <h3 className="text-2xl font-bold mb-6 text-pw-text text-center">Office Hours</h3>
+          <div className="max-w-2xl mx-auto">
+            <div className="grid grid-cols-1 md:grid-cols-5 gap-4">
+              <div className="text-center p-4 bg-pw-bg-dark/50 rounded-lg border border-pw-glass-border">
+                <p className="text-pw-primary font-bold text-sm mb-2">Monday</p>
+                <p className="text-pw-text-muted text-sm">9:00 AM - 5:30 PM</p>
+              </div>
+              <div className="text-center p-4 bg-pw-bg-dark/50 rounded-lg border border-pw-glass-border">
+                <p className="text-pw-primary font-bold text-sm mb-2">Tuesday</p>
+                <p className="text-pw-text-muted text-sm">9:00 AM - 5:30 PM</p>
+              </div>
+              <div className="text-center p-4 bg-pw-bg-dark/50 rounded-lg border border-pw-glass-border">
+                <p className="text-pw-primary font-bold text-sm mb-2">Wednesday</p>
+                <p className="text-pw-text-muted text-sm">9:00 AM - 5:30 PM</p>
+              </div>
+              <div className="text-center p-4 bg-pw-bg-dark/50 rounded-lg border border-pw-glass-border">
+                <p className="text-pw-primary font-bold text-sm mb-2">Thursday</p>
+                <p className="text-pw-text-muted text-sm">9:00 AM - 5:30 PM</p>
+              </div>
+              <div className="text-center p-4 bg-pw-bg-dark/50 rounded-lg border border-pw-glass-border">
+                <p className="text-pw-primary font-bold text-sm mb-2">Friday</p>
+                <p className="text-pw-text-muted text-sm">9:00 AM - 5:30 PM</p>
+              </div>
+            </div>
+          </div>
         </motion.div>
       </div>
     </div>

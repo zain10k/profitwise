@@ -22,12 +22,6 @@ const industries = [
     image: "https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?q=80&w=2070&auto=format&fit=crop"
   },
   {
-    id: 'healthcare-life-sciences',
-    title: "Healthcare & Life Sciences",
-    description: "Improving outcomes through operational excellence and strategic healthcare solutions.",
-    image: "https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?q=80&w=2070&auto=format&fit=crop"
-  },
-  {
     id: 'hospitality-travel',
     title: "Hospitality & Travel",
     description: "Enhancing guest experiences and optimizing operations in the hospitality and travel sectors.",

@@ -54,18 +54,6 @@ const INDUSTRY_DATA: Record<string, any> = {
     ],
     related: ["sustainability-esg", "consumer-products"]
   },
-  'healthcare-life-sciences': {
-    title: "Healthcare & Life Sciences",
-    heroImage: "https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?q=80&w=2070",
-    subtitle: "Improving outcomes through operational excellence and smart strategy.",
-    content: "Healthcare and life sciences organisations operate in highly regulated, complex environments where performance, efficiency, and outcomes matter. ProfitWise partners with leaders to improve operational performance, strengthen strategy, and support sustainable growth—without compromising quality or compliance. Our focus areas include operational excellence and performance improvement, commercial and growth strategy, cost optimisation and resource allocation, change management and transformation, and data-driven decision-making.",
-    stats: [
-      { label: "Patient Satisfaction", value: "+25%" },
-      { label: "Cost Savings", value: "$50M+" },
-      { label: "Time to Market", value: "-20%" }
-    ],
-    related: ["technology-digital-services", "professional-services"]
-  },
   'hospitality-travel': {
     title: "Hospitality & Travel",
     heroImage: "https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?q=80&w=2070&auto=format&fit=crop",

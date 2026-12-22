@@ -6,13 +6,6 @@ import AnimatedButton from '../components/AnimatedButton'
 
 const contactMethods = [
   {
-    icon: '📞',
-    title: 'Office No.',
-    value: '+44 (0) 20 8150 1689',
-    desc: 'Call us during business hours.',
-    link: null,
-  },
-  {
     icon: '📧',
     title: 'Email Address',
     value: 'info@profitwiseconsultants.com',
